@@ -6,19 +6,21 @@
 <title>Safe Space</title>
 <style>
   body { font-family: Arial, sans-serif; background: #f3eefc; margin: 0; padding: 20px; }
-  .card { background: white; max-width: 500px; margin: auto; padding: 20px; border-radius: 15px; }
+  .card { background: white; max-width: 500px; margin: auto; padding: 20px; border-radius: 15px; margin-bottom: 20px; }
   h1 { color: #6a4bc3; }
   button { background: #6a4bc3; color: white; border: none; padding: 10px 15px; border-radius: 20px; cursor: pointer; margin: 5px; }
   button.active { background: #ff8fab; }
   input, textarea, select { width: 100%; padding: 10px; margin: 8px 0; border-radius: 10px; border: 1px solid #ddd; box-sizing: border-box; }
   .section { background: #f9f5ff; padding: 15px; border-radius: 12px; margin-top: 15px; }
-  #mood-message { background: #fff3cd; padding: 12px; border-radius: 10px; margin-top: 10px; display: none; }
+  #mood-message, #mood-message-2 { background: #fff3cd; padding: 12px; border-radius: 10px; margin-top: 10px; display: none; }
   nav { display: flex; justify-content: space-around; margin-top: 20px; font-weight: bold; color: #6a4bc3; }
   nav span { cursor: pointer; }
+  .event-box { background: white; padding: 12px; border-radius: 10px; margin-top: 10px; }
 </style>
 </head>
 <body>
 
+<!-- PAGE 1 : WELCOME -->
 <div class="card" id="page-home">
   <h1>Safe Space 💜</h1>
   <p>Welcome to Safe Space. A safe place for people who are feeling mentally not okay. You are not alone here.</p>
@@ -47,12 +49,12 @@
   <button class="mood-btn" onclick="selectMood(this,'Anxious')">Anxious</button>
   <button class="mood-btn" onclick="selectMood(this,'Okay')">Okay</button>
   <button class="mood-btn" onclick="selectMood(this,'Good')">Good</button>
-
   <p id="mood-message"></p>
 
   <button onclick="showPage('page-main')" style="width:100%; margin-top:15px;">Create My Safe Space</button>
 </div>
 
+<!-- PAGE 2 : MAIN -->
 <div class="card" id="page-main" style="display:none;">
   <p id="welcomeText"></p>
 
@@ -63,14 +65,14 @@
   <button class="mood-btn" onclick="selectMood(this,'Good')">Good</button>
   <p id="mood-message-2"></p>
 
-  <div class="section">
+  <div class="section" id="activity-section">
     <h3>Today's Activity - Monday</h3>
     <p>Cook / make tea for yourself like you love yourself.</p>
     <button onclick="completeActivity(this)">I did it - even a little counts</button>
     <p id="activity-msg" style="display:none;">Proud of you. Even 1% counts. You did something today ❤️</p>
   </div>
 
-  <div class="section">
+  <div class="section" id="notebook-section">
     <h3>Notebook Day</h3>
     <p>Write on real paper OR type here. Then take a photo if you want, keep it or let it go.</p>
     <textarea id="notebookText" placeholder="Write how you feel..."></textarea>
@@ -78,7 +80,7 @@
     <p id="notebook-msg" style="display:none;">Your words are saved here. Only you can see them.</p>
   </div>
 
-  <div class="section">
+  <div class="section" id="vent-section">
     <h3>Vent - No Judgement</h3>
     <p>Type how you feel in your own words. Mean words are blocked.</p>
     <textarea id="ventText" placeholder="Write how you feel in your own words..."></textarea>
@@ -86,71 +88,85 @@
     <div id="vent-list"></div>
   </div>
 
-  <div class="section">
+  <div class="section" id="food-section">
     <h3>Give Food - What to Eat?</h3>
     <p>Give 1 plate / mandazi / soda to someone hungry in your area.</p>
-    <button onclick="alert('Thank you for giving! You made someone\\'s day.')">I want to give</button>
+    <button onclick="giveFood()">I want to give</button>
+    <p id="food-msg" style="display:none;">Thank you for giving! You made someone's day ❤️</p>
   </div>
 
   <nav>
-    <span onclick="showPage('page-main')">Home</span>
-    <span onclick="showPage('page-main')">Vent</span>
-    <span onclick="showPage('page-main')">Notebook</span>
-    <span>Events</span>
+    <span onclick="showSection('main')">Home</span>
+    <span onclick="goToSection('vent-section')">Vent</span>
+    <span onclick="goToSection('notebook-section')">Notebook</span>
+    <span onclick="showSection('events')">Events</span>
+  </nav>
+</div>
+
+<!-- PAGE 3 : EVENTS -->
+<div class="card" id="page-events" style="display:none;">
+  <h1>Events - County Only 💜</h1>
+  <p>Only events in your county. Free, safe, no pressure.</p>
+
+  <div class="event-box">
+    <h3>Free Art Day</h3>
+    <p><b>Where:</b> Nairobi Art Centre, Westlands<br><b>When:</b> Sat 10am-12pm<br><b>Cost:</b> FREE ENTRY<br>Come draw, paint, or just sit and talk</p>
+    <button onclick="joinEvent(this)">I want to go</button>
+  </div>
+
+  <div class="event-box">
+    <h3>Community Clean-up</h3>
+    <p><b>Where:</b> Koinange Street<br><b>When:</b> Sun 9am-11am<br>Walk, clean, eat, feel good</p>
+    <button onclick="joinEvent(this)">I want to go</button>
+  </div>
+
+  <div class="event-box">
+    <h3>Free Tea + Talk</h3>
+    <p><b>Where:</b> All Nations Church, Ngong Rd<br><b>When:</b> Sat 10am<br>No signup needed, just show up</p>
+    <button onclick="joinEvent(this)">I want to go</button>
+  </div>
+
+  <nav>
+    <span onclick="showSection('main')">Home</span>
+    <span onclick="showSection('main'); setTimeout(()=>goToSection('vent-section'),100)">Vent</span>
+    <span onclick="showSection('main'); setTimeout(()=>goToSection('notebook-section'),100)">Notebook</span>
+    <span onclick="showSection('events')">Events</span>
   </nav>
 </div>
 
 <script>
-let currentMood = "";
-
 function selectMood(btn, mood) {
-  currentMood = mood;
-  // highlight clicked button
   document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-
   const messages = {
     Empty: "It's okay to feel empty. You don't have to fix it today. Just breathe with me. You are safe here.",
     Anxious: "You're safe here. Let's breathe slowly together - in for 4, hold for 4, out for 4. You are doing well.",
     Okay: "Okay is enough. You don't have to be perfect today. Okay is a win.",
     Good: "I'm so happy you're feeling good! Hold onto this feeling. You deserve this."
   };
-
-  const msg1 = document.getElementById('mood-message');
-  const msg2 = document.getElementById('mood-message-2');
-  if (msg1) { msg1.textContent = messages[mood]; msg1.style.display = 'block'; }
-  if (msg2) { msg2.textContent = messages[mood]; msg2.style.display = 'block'; }
+  const m1 = document.getElementById('mood-message');
+  const m2 = document.getElementById('mood-message-2');
+  if (m1) { m1.textContent = messages[mood]; m1.style.display = 'block'; }
+  if (m2) { m2.textContent = messages[mood]; m2.style.display = 'block'; }
 }
 
 function showPage(pageId) {
   document.getElementById('page-home').style.display = 'none';
   document.getElementById('page-main').style.display = 'none';
+  document.getElementById('page-events').style.display = 'none';
   document.getElementById(pageId).style.display = 'block';
   const name = document.getElementById('userName').value || "friend";
   document.getElementById('welcomeText').textContent = "Hi " + name + " 💜 Welcome back to your Safe Space.";
 }
 
-function completeActivity(btn) {
-  document.getElementById('activity-msg').style.display = 'block';
-  btn.textContent = "Done! ❤️";
-}
-
-function saveNote() {
-  document.getElementById('notebook-msg').style.display = 'block';
-}
-
-function postVent() {
-  const text = document.getElementById('ventText').value.trim();
-  if (!text) { alert("Please write something first."); return; }
-  const div = document.createElement('div');
-  div.style.background = 'white';
-  div.style.padding = '10px';
-  div.style.borderRadius = '10px';
-  div.style.marginTop = '10px';
-  div.textContent = "Anonymous: " + text;
-  document.getElementById('vent-list').appendChild(div);
-  document.getElementById('ventText').value = "";
-}
-</script>
-</body>
-</html>
+function showSection(which) {
+  if (which === 'events') {
+    document.getElementById('page-home').style.display = 'none';
+    document.getElementById('page-main').style.display = 'none';
+    document.getElementById('page-events').style.display = 'block';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  } else {
+    document.getElementById('page-events').style.display = 'none';
+    document.getElementById('page-home').style.display = 'none';
+    document.getElementById('page-main').style.display = 'block';
+    window.scrollTo({top: 0, behavior
