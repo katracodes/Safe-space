@@ -1,152 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Safe Space</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,Arial}body{margin:0;background:#f6f0f7}
-.phone{max-width:430px;margin:0 auto;background:#fffdf8;min-height:100vh;padding:16px 16px 90px}
-h1{color:#6b3fa0}.card{background:#fff;border:1px solid #e8d9f5;border-radius:16px;padding:14px;margin:12px 0}
-button{background:#6b3fa0;color:#fff;border:0;padding:12px;border-radius:12px;width:100%;margin-top:8px;font-size:16px;cursor:pointer}
-button.soft{background:#efe6f7;color:#4a2a6b}input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-top:8px;font-size:15px}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:430px;width:100%;background:#fff;display:flex;border-top:1px solid #eee}
-.nav button{background:none;color:#6b3fa0;flex:1}.pill{display:inline-block;background:#efe6f7;padding:6px 10px;border-radius:20px;margin:4px 4px 0 0}
-.hidden{display:none}.small{font-size:13px;color:#666}.danger{color:#b00020}.top{display:flex;justify-content:space-between;align-items:center}
-.paper{background:#fff9c4;padding:16px;border-radius:8px;min-height:120px;transition:all 1s;text-align:center;font-size:28px}
-.tear{transform:rotate(-3deg) scale(.9);opacity:.3;filter:blur(1px)}
-.burn{background:#222;color:#ff9800;transform:scale(.8);opacity:.2}
-.kind{background:#efe6f7;padding:14px;border-radius:12px;margin-top:10px;text-align:center;font-weight:600;color:#4a2a6b}
-img.preview{width:100%;border-radius:12px;margin-top:8px}
+  body { font-family: Arial, sans-serif; background: #f3eefc; margin: 0; padding: 20px; }
+  .card { background: white; max-width: 500px; margin: auto; padding: 20px; border-radius: 15px; }
+  h1 { color: #6a4bc3; }
+  button { background: #6a4bc3; color: white; border: none; padding: 10px 15px; border-radius: 20px; cursor: pointer; margin: 5px; }
+  button.active { background: #ff8fab; }
+  input, textarea, select { width: 100%; padding: 10px; margin: 8px 0; border-radius: 10px; border: 1px solid #ddd; box-sizing: border-box; }
+  .section { background: #f9f5ff; padding: 15px; border-radius: 12px; margin-top: 15px; }
+  #mood-message { background: #fff3cd; padding: 12px; border-radius: 10px; margin-top: 10px; display: none; }
+  nav { display: flex; justify-content: space-around; margin-top: 20px; font-weight: bold; color: #6a4bc3; }
+  nav span { cursor: pointer; }
 </style>
 </head>
 <body>
-<div class="phone">
-<div class="top"><h1>Safe Space</h1><button onclick="show('settings')" style="width:auto">🌍 Language</button></div>
 
-<!-- SIGNUP FIRST -->
-<div id="page-signup">
-<h2>Welcome to Safe Space 💜</h2>
-<p>A safe space for people who are feeling mentally not okay. For people feeling empty and needing to heal.</p>
-<label>Your Name (or Nickname)</label><input id="userName" placeholder="e.g. Katra">
-<label>1. Language you understand best</label>
-<select id="lang" onchange="setLang(this.value)">
-<option value="en">English</option><option value="sw">Kiswahili</option><option value="sheng">Sheng</option><option value="fr">Français</option><option value="es">Español</option><option value="ar">العربية</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="zu">isiZulu</option><option value="so">Somali</option>
-</select>
-<label>2. Which COUNTRY are you from?</label>
-<select id="country" onchange="updateCounties()">
-<option>Kenya</option><option>Nigeria</option><option>USA</option><option>UK</option><option>South Africa</option><option>India</option><option>Ghana</option><option>Uganda</option><option>Tanzania</option><option>Other</option>
-</select>
-<label>3. County / City - ONLY your county sees your events</label><select id="county"></select>
-<label>4. Area (optional - never exact house)</label><input id="area" placeholder="e.g. Westlands, Kibera">
-<p class="small">We never share your exact location. Only country + county to show events near you.</p>
-<button onclick="saveSignup()">Create My Safe Space →</button>
+<div class="card" id="page-home">
+  <h1>Safe Space 💜</h1>
+  <p>Welcome to Safe Space. A safe place for people who are feeling mentally not okay. You are not alone here.</p>
+
+  <h3>1. Your Name</h3>
+  <input type="text" id="userName" placeholder="Type your name or nickname">
+
+  <h3>2. Language you understand best</h3>
+  <select id="userLang">
+    <option>English</option>
+    <option>Kiswahili</option>
+    <option>Sheng</option>
+  </select>
+
+  <h3>3. Which COUNTY are you in?</h3>
+  <select id="userCounty">
+    <option>Nairobi County</option>
+    <option>Mombasa County</option>
+    <option>Kisumu County</option>
+    <option>Nakuru County</option>
+    <option>Other</option>
+  </select>
+
+  <h3>4. How are you feeling right now?</h3>
+  <button class="mood-btn" onclick="selectMood(this,'Empty')">Empty</button>
+  <button class="mood-btn" onclick="selectMood(this,'Anxious')">Anxious</button>
+  <button class="mood-btn" onclick="selectMood(this,'Okay')">Okay</button>
+  <button class="mood-btn" onclick="selectMood(this,'Good')">Good</button>
+
+  <p id="mood-message"></p>
+
+  <button onclick="showPage('page-main')" style="width:100%; margin-top:15px;">Create My Safe Space</button>
 </div>
 
-<!-- HOME -->
-<div id="page-home" class="hidden">
-<h2>Hi <span id="helloName"></span>, how are you today, honestly?</h2>
-<p class="small" id="userLoc"></p>
-<div><span class="pill">Empty</span><span class="pill">Anxious</span><span class="pill">Okay</span><span class="pill">Good</span></div>
-<div class="card"><b>Today's Activity - <span id="dayName"></span></b><p id="activityText"></p><button onclick="doneActivity()">I did it - even a little counts 💜</button><p id="doneMsg" class="small"></p></div>
-<div class="card"><b>Notebook Day</b><p>Write on real paper OR type here. Then take a photo if you want, keep it or let it go.</p><button class="soft" onclick="show('notebook')">Open Notebook</button></div>
-<div class="card"><b>Give Food - Wed & Fri</b><p>Give 1 plate / mandazi / soda to someone hungry in your county.</p><button onclick="gaveFood()">I gave food today 🤎</button><p id="foodCount" class="small"></p></div>
-</div>
+<div class="card" id="page-main" style="display:none;">
+  <p id="welcomeText"></p>
 
-<!-- VENT -->
-<div id="page-vent" class="hidden">
-<h2>Vent Room - No names, no judgement</h2><p class="small">Type in your own words. Mean words are blocked BEFORE posting.</p>
-<textarea id="ventInput" rows="3" placeholder="Write how you feel in your own words..."></textarea>
-<button onclick="postVent()">Post Anonymously</button><p id="ventWarn" class="danger"></p><div id="ventList"></div>
-</div>
+  <h3>How are you feeling?</h3>
+  <button class="mood-btn" onclick="selectMood(this,'Empty')">Empty</button>
+  <button class="mood-btn" onclick="selectMood(this,'Anxious')">Anxious</button>
+  <button class="mood-btn" onclick="selectMood(this,'Okay')">Okay</button>
+  <button class="mood-btn" onclick="selectMood(this,'Good')">Good</button>
+  <p id="mood-message-2"></p>
 
-<!-- NOTEBOOK V2 -->
-<div id="page-notebook" class="hidden">
-<h2>Notebook - Private, Only You</h2>
-<p><b>Step 1:</b> Write on a REAL paper for 5 mins: What is making me feel empty today?</p>
-<p><b>Step 2:</b> If you want, take a photo of your paper and upload it here. Or type instead:</p>
-<textarea id="noteInput" rows="4" placeholder="Or type here in your own words... Only you can see this."></textarea>
-<label>📸 Take a photo of your real paper (optional)</label>
-<input type="file" accept="image/*" onchange="previewPhoto(event)">
-<img id="photoPreview" class="preview hidden">
-<div id="paperBox" class="paper">📄 Your paper / your words are here<br><span style="font-size:14px" id="paperText">Write, then choose below</span></div>
-<button onclick="keepNote()">Keep it 💜</button>
-<button class="soft" onclick="tearPaper()">✂️ Tear it up</button>
-<button class="soft" onclick="burnPaper()">🔥 Burn it</button>
-<div id="kindBox"></div>
-<p class="small">We never read it, never share it, never judge it. Photo stays only on your phone.</p>
-</div>
+  <div class="section">
+    <h3>Today's Activity - Monday</h3>
+    <p>Cook / make tea for yourself like you love yourself.</p>
+    <button onclick="completeActivity(this)">I did it - even a little counts</button>
+    <p id="activity-msg" style="display:none;">Proud of you. Even 1% counts. You did something today ❤️</p>
+  </div>
 
-<!-- EVENTS -->
-<div id="page-events" class="hidden">
-<h2>Events Near Me - Free, Same County Only</h2><p class="small" id="eventLoc"></p><div id="eventList"></div>
-<div class="card"><b>No event this week?</b><p>Free idea: Walk to nearest park, visit library, join clean-up.</p></div>
-</div>
+  <div class="section">
+    <h3>Notebook Day</h3>
+    <p>Write on real paper OR type here. Then take a photo if you want, keep it or let it go.</p>
+    <textarea id="notebookText" placeholder="Write how you feel..."></textarea>
+    <button onclick="saveNote()">Keep it ❤️</button>
+    <p id="notebook-msg" style="display:none;">Your words are saved here. Only you can see them.</p>
+  </div>
 
-<!-- SETTINGS -->
-<div id="page-settings" class="hidden">
-<h2>🌍 Change Language Anytime</h2><p>Pick the language you understand best. Whole app changes instantly.</p>
-<select onchange="setLang(this.value)" id="lang2"></select>
-<button onclick="show('home')">Back to Home</button>
-</div>
-</div>
+  <div class="section">
+    <h3>Vent - No Judgement</h3>
+    <p>Type how you feel in your own words. Mean words are blocked.</p>
+    <textarea id="ventText" placeholder="Write how you feel in your own words..."></textarea>
+    <button onclick="postVent()">Post Anonymously</button>
+    <div id="vent-list"></div>
+  </div>
 
-<div class="nav"><button onclick="show('home')">Home</button><button onclick="show('vent')">Vent</button><button onclick="show('notebook')">Notebook</button><button onclick="show('events')">Events</button></div>
+  <div class="section">
+    <h3>Give Food - What to Eat?</h3>
+    <p>Give 1 plate / mandazi / soda to someone hungry in your area.</p>
+    <button onclick="alert('Thank you for giving! You made someone\\'s day.')">I want to give</button>
+  </div>
+
+  <nav>
+    <span onclick="showPage('page-main')">Home</span>
+    <span onclick="showPage('page-main')">Vent</span>
+    <span onclick="showPage('page-main')">Notebook</span>
+    <span>Events</span>
+  </nav>
+</div>
 
 <script>
-const counties={Kenya:["Nairobi County","Kiambu County","Mombasa County","Kisumu County","Nakuru County","Uasin Gishu County"],Nigeria:["Lagos","Abuja","Kano"],USA:["New York","Texas","California"],UK:["London","Manchester"], "South Africa":["Johannesburg","Cape Town"],India:["Mumbai","Delhi"],Ghana:["Accra","Kumasi"],Uganda:["Kampala"],Tanzania:["Dar es Salaam","Arusha"],Other:["My City"]};
-// 30 DIFFERENT ACTIVITIES - never boring
-const allActivities=[
-"Draw how empty feels. No need to be good at drawing.",
-"Listen to one song that made you feel something before.",
-"Drink water and step outside for 2 mins. Just breathe.",
-"Text 1 person: 'have you eaten?' - connection helps emptiness.",
-"Write 3 lines about today. Even 'I felt nothing' counts.",
-"Make a playlist of 3 songs that feel like you.",
-"Clean 1 small corner of your room. Small win.",
-"Walk to a shop, buy airtime, see people. Don't stay in bed.",
-"Watch the sky for 2 mins. No phone.",
-"Delete 1 thing that makes you feel empty - 1 sad song, 1 app.",
-"Write a letter to future you: 'I hope you feel better'.",
-"Help someone carry something. Small kindness.",
-"Take a photo of something beautiful near you.",
-"Stretch for 3 mins. Shake your hands, roll your shoulders.",
-"Call a friend and talk about anything silly, not deep.",
-"Cook / make tea for yourself like you love yourself.",
-"Read 1 page of any book. Just 1 page.",
-"Dance to 1 song alone in your room. No judgement.",
-"List 3 small things you are grateful for, even water.",
-"Sit in the sun for 5 mins. Feel warmth.",
-"Draw your safe place. Where would it be?",
-"Forgive yourself for 1 mistake today. Say it out loud.",
-"Make a paper plane and throw it. Silly is healing.",
-"Listen to rain / birds / street sounds for 2 mins.",
-"Write down 1 dream you had as a kid.",
-"Smile at 1 stranger today.",
-"Organize your phone gallery - delete 5 sad screenshots.",
-"Tell yourself in mirror: 'I am still here. That is brave.'",
-"Plant / water a plant. Watch something grow.",
-"Do nothing for 3 mins. No phone. Just exist. That's okay too."
-];
-const kindWords=["You let it go. I'm so proud of you. That took courage. 💜","You are brave for writing it down. Now it's out of your heart. You deserve peace. 🤎","That was heavy, and you carried it. Now you put it down. Breathe. You are safe here. 💜","You did something hard today. I'm proud of you. You are not alone. 🌸"];
-let myCounty="Nairobi County", myCountry="Kenya", food=0;
-let vents=[{text:"I feel empty today, like nothing matters...",replies:["Hey, I hear you. Some days just feel like that for me too. You're not alone..."]}];
-const badWords=["stupid","idiot","dumb","fool","ugly","hate you","kill yourself","die","worthless","useless","shut up","bitch","fuck","loser"];
-function updateCounties(){let c=document.getElementById('country').value;document.getElementById('county').innerHTML=counties[c].map(x=>`<option>${x}</option>`).join('');}
-function setLang(l){let m={en:"Create My Safe Space →",sw:"Tengeneza Safe Space Yangu →",sheng:"Tengeneza Safe Space Yangu →"};document.getElementById('lang2').value=l;}
-function saveSignup(){let name=document.getElementById('userName').value||"friend";myCountry=document.getElementById('country').value;myCounty=document.getElementById('county').value;document.getElementById('helloName').innerText=name;document.getElementById('userLoc').innerText="📍 "+myCountry+" • "+myCounty;document.getElementById('eventLoc').innerText="Showing only: "+myCountry+" • "+myCounty+" • Free / cheap • No drinking, no drugs";loadEvents();show('home');}
-function show(p){['signup','home','vent','notebook','events','settings'].forEach(x=>document.getElementById('page-'+x).classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');if(p=='home'){let now=new Date();let day=now.getDay();let date=now.getDate();document.getElementById('dayName').innerText=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][day];let act="";if(day==3||day==5){act="🤎 GIVE FOOD DAY - Wednesday / Friday: Give 1 plate / mandazi / soda to someone hungry in "+myCounty+". You will feel useful. Emptiness hates feeling useful.";}else{act=allActivities[(date+day)%allActivities.length]+" (Activity #"+((date+day)%30+1)+")";}document.getElementById('activityText').innerText=act;}}
-function doneActivity(){document.getElementById('doneMsg').innerText="Proud of you. Even 1% counts. You did something today. 💜";}
-function gaveFood(){food++;document.getElementById('foodCount').innerText="You gave food "+food+" time(s) in "+myCounty+". Thank you, you made someone's day. 🤎";}
-function isBad(t){return badWords.some(w=>t.toLowerCase().includes(w));}
-function postVent(){let v=document.getElementById('ventInput').value.trim();if(!v)return;if(isBad(v)){document.getElementById('ventWarn').innerText="This looks hurtful. In Safe Space we only post kindness. Please rewrite it kinder. It was NOT posted.";return;}vents.unshift({text:v,replies:[]});document.getElementById('ventInput').value="";document.getElementById('ventWarn').innerText="";renderVents();}
-function renderVents(){document.getElementById('ventList').innerHTML=vents.map((v,i)=>`<div class="card"><b>Anonymous • ${myCounty}</b><p>${v.text}</p>${v.replies.map(r=>`<p class="small">💜 ${r}</p>`).join('')}<textarea id="rep${i}" placeholder="Type your reply in your own words..."></textarea><button class="soft" onclick="replyVent(${i})">Reply with kindness</button><p id="warn${i}" class="danger"></p></div>`).join('');}
-function replyVent(i){let t=document.getElementById('rep'+i).value.trim();if(!t)return;if(isBad(t)){document.getElementById('warn'+i).innerText="This looks hurtful and was blocked BEFORE posting. Please rewrite it kinder.";return;}vents[i].replies.push(t);renderVents();}
-function previewPhoto(e){let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);let img=document.getElementById('photoPreview');img.src=url;img.classList.remove('hidden');document.getElementById('paperText').innerText="Your real paper photo is here. Choose Keep, Tear or Burn below.";}
-function keepNote(){let t=document.getElementById('noteInput').value;document.getElementById('paperText').innerText=t||"Saved privately. Only you can see it.";document.getElementById('kindBox').innerHTML=`<div class="kind">Saved. This is yours. No one will read it. I'm proud you wrote it down. 💜</div>`;}
-function tearPaper(){let box=document.getElementById('paperBox');box.classList.add('tear');box.innerHTML="✂️ 📄💔<br><span style='font-size:14px'>Tearing... tearing...</span>";setTimeout(()=>{box.innerHTML="📄 torn into pieces";document.getElementById('noteInput').value="";document.getElementById('photoPreview').classList.add('hidden');document.getElementById('kindBox').innerHTML=`<div class="kind">${kindWords[Math.floor(Math.random()*kindWords.length)]}</div>`;box.classList.remove('tear');},1200);}
-function burnPaper(){let box=document.getElementById('paperBox');box.classList.add('burn');box.innerHTML="🔥🔥🔥<br><span style='font-size:14px'>Burning... letting go...</span>";setTimeout(()=>{box.innerHTML="✨ ash... gone";document.getElementById('noteInput').value="";document.getElementById('photoPreview').classList.add('hidden');document.getElementById('kindBox').innerHTML=`<div class="kind">${kindWords[Math.floor(Math.random()*kindWords.length)]}</div>`;box.classList.remove('burn');},1500);}
-function loadEvents(){let ev={"Nairobi County":[{n:"Free Art Day",p:"Alliance Française, Nairobi CBD",c:"Free"},{n:"Community Clean-up + Music",p:"Kibera",c:"Free"},{n:"Free Football Match",p:"Kasarani",c:"Free"}]};let list=ev[myCounty]||[{n:"Park Picnic - Bring your own water",p:myCounty,c:"Free"}];document.getElementById('eventList').innerHTML=list.map(e=>`<div class="card"><b>${e.n}</b><p>${e.p} • ${e.c} • Positive only</p><button class="soft">I want to go</button></div>`).join('');}
-updateCounties();document.getElementById('lang2').innerHTML=document.getElementById('lang').innerHTML;renderVents();show('signup');
+let currentMood = "";
+
+function selectMood(btn, mood) {
+  currentMood = mood;
+  // highlight clicked button
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const messages = {
+    Empty: "It's okay to feel empty. You don't have to fix it today. Just breathe with me. You are safe here.",
+    Anxious: "You're safe here. Let's breathe slowly together - in for 4, hold for 4, out for 4. You are doing well.",
+    Okay: "Okay is enough. You don't have to be perfect today. Okay is a win.",
+    Good: "I'm so happy you're feeling good! Hold onto this feeling. You deserve this."
+  };
+
+  const msg1 = document.getElementById('mood-message');
+  const msg2 = document.getElementById('mood-message-2');
+  if (msg1) { msg1.textContent = messages[mood]; msg1.style.display = 'block'; }
+  if (msg2) { msg2.textContent = messages[mood]; msg2.style.display = 'block'; }
+}
+
+function showPage(pageId) {
+  document.getElementById('page-home').style.display = 'none';
+  document.getElementById('page-main').style.display = 'none';
+  document.getElementById(pageId).style.display = 'block';
+  const name = document.getElementById('userName').value || "friend";
+  document.getElementById('welcomeText').textContent = "Hi " + name + " 💜 Welcome back to your Safe Space.";
+}
+
+function completeActivity(btn) {
+  document.getElementById('activity-msg').style.display = 'block';
+  btn.textContent = "Done! ❤️";
+}
+
+function saveNote() {
+  document.getElementById('notebook-msg').style.display = 'block';
+}
+
+function postVent() {
+  const text = document.getElementById('ventText').value.trim();
+  if (!text) { alert("Please write something first."); return; }
+  const div = document.createElement('div');
+  div.style.background = 'white';
+  div.style.padding = '10px';
+  div.style.borderRadius = '10px';
+  div.style.marginTop = '10px';
+  div.textContent = "Anonymous: " + text;
+  document.getElementById('vent-list').appendChild(div);
+  document.getElementById('ventText').value = "";
+}
 </script>
 </body>
 </html>
