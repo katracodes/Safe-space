@@ -1,35 +1,172 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Safe Space 💜 - You Are Not Alone</title>
+<title>Safe Space - You Are Not Alone</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f6f0ff;color:#2d2d2d}
-.hero{background:linear-gradient(135deg,#6a4bc3,#a78bfa,#ff8fab);color:#fff;padding:45px 20px 55px;text-align:center;border-radius:0 0 35px 35px}
-.hero h1{font-size:42px;margin:0} .hero p{font-size:18px;opacity:.95;max-width:520px;margin:15px auto}
-.hero button{background:#fff;color:#6a4bc3;font-weight:800;border:none;padding:15px 28px;border-radius:30px;font-size:17px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.wrap{max-width:560px;margin:-20px auto 30px;padding:0 15px}
-.card{background:#fff;padding:22px;border-radius:20px;box-shadow:0 6px 20px rgba(106,75,195,.12);margin-bottom:18px}
-h2{color:#6a4bc3;margin-top:0} h3{color:#6a4bc3}
-input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid #e5ddff;margin:8px 0;font-size:15px}
-.mood{display:flex;gap:8px;flex-wrap:wrap} .mood button{flex:1;background:#f1ebff;color:#6a4bc3;border:2px solid #e5ddff;padding:12px;border-radius:15px;font-weight:700;cursor:pointer}
-.mood button.active{background:#ff8fab;color:#fff;border-color:#ff8fab}
-.btn{background:#6a4bc3;color:#fff;border:none;padding:13px 20px;border-radius:25px;font-weight:700;cursor:pointer;width:100%;font-size:15px}
-.btn2{background:#ff8fab} .msg{background:#fff3cd;padding:12px;border-radius:12px;display:none;margin-top:10px}
-.pill{display:inline-block;background:#f1ebff;color:#6a4bc3;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;margin:3px}
-.event{background:#f9f5ff;padding:15px;border-radius:15px;margin-top:12px;border-left:5px solid #6a4bc3}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:14px 0;box-shadow:0 -4px 20px rgba(0,0,0,.08);font-weight:800;color:#6a4bc3;z-index:99}
-nav span{cursor:pointer} .spacer{height:70px} .center{text-align:center}
-.breathe{width:80px;height:80px;background:#ff8fab;border-radius:50%;margin:15px auto;display:flex;align-items:center;justify-content:center;font-size:30px;animation:breathe 4s infinite}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
-.vent-post{background:#f6f0ff;padding:12px;border-radius:12px;margin-top:10px}
+body{margin:0;font-family:Arial,sans-serif;background:#f6f0ff;color:#333}
+.top{background:linear-gradient(135deg,#6a4bc3,#ff8fab);color:#fff;text-align:center;padding:40px 20px}
+.top h1{font-size:40px;margin:10px 0}
+.top p{font-size:17px}
+.top button{background:#fff;color:#6a4bc3;border:none;padding:14px 25px;border-radius:30px;font-weight:bold;font-size:16px;cursor:pointer}
+.box{max-width:550px;margin:20px auto;padding:0 15px}
+.card{background:#fff;padding:20px;border-radius:18px;margin-bottom:18px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+h2{color:#6a4bc3;margin-top:0}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:8px 0;font-size:15px;box-sizing:border-box}
+button.main{background:#6a4bc3;color:#fff;border:none;padding:13px;border-radius:25px;width:100%;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
+button.pink{background:#ff8fab}
+.moodbtn{background:#f1ebff;color:#6a4bc3;border:2px solid #ddd;padding:10px;border-radius:12px;font-weight:bold;cursor:pointer;margin:3px}
+.msg{background:#fff3cd;padding:12px;border-radius:10px;display:none;margin-top:10px}
+.post{background:#f6f0ff;padding:12px;border-radius:10px;margin-top:10px}
+.event{background:#f9f5ff;padding:14px;border-radius:12px;margin-top:12px;border-left:5px solid #6a4bc3}
 </style>
 </head>
 <body>
 
-<div class="hero" id="top">
-  <div style="font-size:55px">💜</div>
-  <h1>Safe Space</h1>
-  <p>You are not alone. A safe, calm place for Kenyans who are feeling mentally not okay.</p>
-  <p>
+<div class="top">
+<div style="font-size:50px">💜</div>
+<h1>Safe Space</h1>
+<p>You are not alone. A safe, calm place for Kenyans who are feeling mentally not okay.</p>
+<p>100% Free | No Judgement | All 47 Counties</p>
+<button onclick="document.getElementById('start').scrollIntoView({behavior:'smooth'})">Enter My Safe Space</button>
+</div>
+
+<div class="box">
+
+<div class="card">
+<h2>How it works</h2>
+<p>1. Tell us how you feel<br>2. Get a calming activity<br>3. Vent, write, or join an event near you</p>
+<p><b>Breathe with me:</b> In 4 seconds, Hold 4, Out 4. You are safe here.</p>
+</div>
+
+<div class="card" id="start">
+<h2>1. Create Your Safe Space</h2>
+<label>Your Name / Nickname</label>
+<input id="userName" placeholder="e.g. Katra">
+<label>Language</label>
+<select id="userLang"><option>English</option><option>Kiswahili</option><option>Sheng</option><option>Kikuyu</option><option>Luo</option><option>Luhya</option><option>Kamba</option><option>Kalenjin</option><option>Kisii</option><option>Meru</option><option>Somali</option><option>Other</option></select>
+<label>Which COUNTY are you in?</label>
+<select id="userCounty" onchange="showEvents()"><option>Nairobi</option><option>Mombasa</option><option>Kisumu</option><option>Nakuru</option><option>Kiambu</option><option>Kakamega</option><option>Uasin Gishu</option><option>Nyeri</option><option>Machakos</option><option>Meru</option><option>Other</option></select>
+<p id="welcomeText" style="font-weight:bold;color:#6a4bc3"></p>
+<button class="main" onclick="createSpace()">Create My Safe Space</button>
+</div>
+
+<div class="card">
+<h2>2. How are you feeling?</h2>
+<button class="moodbtn" onclick="setMood('Empty')">Empty</button>
+<button class="moodbtn" onclick="setMood('Anxious')">Anxious</button>
+<button class="moodbtn" onclick="setMood('Okay')">Okay</button>
+<button class="moodbtn" onclick="setMood('Good')">Good</button>
+<div id="moodMsg" class="msg"></div>
+</div>
+
+<div class="card">
+<h2>Today's Activity</h2>
+<p><b>Cook / make tea for yourself like you love yourself.</b><br>Small steps count. You do not have to do it perfectly.</p>
+<button class="main" onclick="document.getElementById('actMsg').style.display='block'">I did it - even a little counts</button>
+<div id="actMsg" class="msg">Proud of you! Even 1% counts. You did something today.</div>
+</div>
+
+<div class="card">
+<h2>Notebook Day</h2>
+<p>Write how you feel. Keep it or let it go - your choice.</p>
+<textarea id="noteText" rows="4" placeholder="Write how you feel..."></textarea>
+<button class="main" onclick="saveNote()">Keep it</button>
+<div id="noteMsg" class="msg">Saved! Only you can see it.</div>
+<div id="savedNotes"></div>
+</div>
+
+<div class="card">
+<h2>Vent - No Judgement</h2>
+<p>Type how you feel. Posts stay even if you refresh.</p>
+<textarea id="ventText" rows="3" placeholder="Write how you feel..."></textarea>
+<button class="main pink" onclick="postVent()">Post Anonymously</button>
+<div id="ventList"></div>
+</div>
+
+<div class="card">
+<h2>Give Food - What to Eat?</h2>
+<p>Give 1 plate / mandazi / soda to someone hungry in your area.</p>
+<button class="main" onclick="document.getElementById('foodMsg').style.display='block'">I want to give</button>
+<div id="foodMsg" class="msg">Thank you for giving! You made someone's day.</div>
+</div>
+
+<div class="card">
+<h2>Events - County Only</h2>
+<p>Only shows events in <b id="countyLabel">Nairobi</b>. Free, safe, no pressure.</p>
+<div id="eventsList"></div>
+</div>
+
+<div class="card" style="text-align:center">
+<h2>About Safe Space</h2>
+<p>Built in Kenya, for Kenya. By <b>Katra Codes</b> - a young developer who believes no one should feel alone.</p>
+<p>Need help now? Talk to someone you trust. You matter.</p>
+</div>
+
+</div>
+
+<script>
+function createSpace(){
+var n=document.getElementById('userName').value;
+if(n===""){n="friend";}
+document.getElementById('welcomeText').innerHTML="Hi "+n+"! Welcome back to your Safe Space. You are safe here.";
+showEvents();
+}
+function setMood(m){
+var msg="";
+if(m==="Empty"){msg="It is okay to feel empty. You do not have to fix it today. Just breathe. You are safe here.";}
+if(m==="Anxious"){msg="You are safe here. Breathe in 4, hold 4, out 4. You are doing so well.";}
+if(m==="Okay"){msg="Okay is enough. You do not have to be perfect today. Okay is a win.";}
+if(m==="Good"){msg="I am so happy you are feeling good! Hold onto this feeling. You deserve this.";}
+var el=document.getElementById('moodMsg');
+el.innerHTML=msg; el.style.display='block';
+}
+function saveNote(){
+var t=document.getElementById('noteText').value;
+if(t===""){alert("Please write something first");return;}
+var notes=JSON.parse(localStorage.getItem('notes')||"[]");
+notes.push(t);
+localStorage.setItem('notes',JSON.stringify(notes));
+document.getElementById('noteMsg').style.display='block';
+document.getElementById('noteText').value="";
+showNotes();
+}
+function showNotes(){
+var notes=JSON.parse(localStorage.getItem('notes')||"[]");
+var html="";
+for(var i=0;i<notes.length;i++){html=html+"<div class='post'>"+notes[i]+"</div>";}
+document.getElementById('savedNotes').innerHTML=html;
+}
+function postVent(){
+var t=document.getElementById('ventText').value;
+if(t===""){alert("Please write something first");return;}
+var v=JSON.parse(localStorage.getItem('vents')||"[]");
+v.unshift(t);
+localStorage.setItem('vents',JSON.stringify(v));
+document.getElementById('ventText').value="";
+showVents();
+}
+function showVents(){
+var v=JSON.parse(localStorage.getItem('vents')||"[]");
+var html="";
+if(v.length===0){html="<p>No vents yet. Be the first to share.</p>";}
+for(var i=0;i<v.length;i++){html=html+"<div class='post'><b>Anonymous:</b> "+v[i]+"</div>";}
+document.getElementById('ventList').innerHTML=html;
+}
+function showEvents(){
+var c=document.getElementById('userCounty').value;
+document.getElementById('countyLabel').innerHTML=c;
+var html="";
+if(c==="Nairobi"){html="<div class='event'><b>Free Art Day</b><br>Where: Nairobi Art Centre, Westlands<br>When: Sat 10am-12pm<br>Draw, paint, or just sit and talk. FREE.</div><div class='event'><b>Free Tea + Talk</b><br>Where: All Nations Church, Ngong Rd<br>When: Sat 10am<br>Just show up. Tea provided.</div><div class='event'><b>Community Clean-up</b><br>Where: Koinange Street<br>When: Sun 9am-11am<br>Walk, clean, eat, feel good.</div>";}
+else if(c==="Mombasa"){html="<div class='event'><b>Beach Walk + Talk</b><br>Where: Nyali Beach<br>When: Sat 8am-10am<br>Walk, breathe, talk. Free.</div>";}
+else if(c==="Kisumu"){html="<div class='event'><b>Lakeside Chill</b><br>Where: Dunga Beach<br>When: Sat 10am-12pm<br>Sit by the lake, talk, relax.</div>";}
+else if(c==="Nakuru"){html="<div class='event'><b>Park Walk</b><br>Where: Lake Nakuru Viewpoint<br>When: Sat 9am-11am<br>Nature walk + talk.</div>";}
+else if(c==="Kiambu"){html="<div class='event'><b>Tea + Talk</b><br>Where: Kiambu Town Hall<br>When: Sat 10am<br>Free tea, no judgement.</div>";}
+else{html="<div class='event'><b>Online Safe Space Chat</b><br>Where: Online - WhatsApp<br>When: Every Sat 7pm<br>Join online from anywhere in Kenya.</div>";}
+document.getElementById('eventsList').innerHTML=html;
+}
+showNotes(); showVents(); showEvents();
+</script>
+</body>
+</html>
