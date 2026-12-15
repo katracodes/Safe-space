@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Safe Space — Anonymous Peer Support, Weekly Care & Real Local Events</title>
+  <title>Safe Space — Anonymous Peer Support, Weekly Care &amp; Available Events</title>
   <style>
     :root {
       --bg: #f6f4fa;
@@ -56,7 +56,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -229,12 +229,8 @@
       padding: 3px 9px; border-radius: var(--radius-pill);
       font-size: 0.76rem; font-weight: 600; color: var(--primary);
     }
-    .chip-live {
-      background: var(--success-soft); border-color: #b7e4cc; color: var(--success);
-    }
-    .chip-soon {
-      background: var(--warn-soft); border-color: #f6d59f; color: var(--warn);
-    }
+    .chip-live { background: var(--success-soft); border-color: #b7e4cc; color: var(--success); }
+    .chip-soon { background: var(--warn-soft); border-color: #f6d59f; color: var(--warn); }
 
     .reply-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
     .reply-item {
@@ -270,8 +266,8 @@
       <div class="brand">
         <div class="brand-badge" aria-hidden="true">💜</div>
         <div>
-          <h1>Safe Space</h1>
-          <p>Zero-judgement peer support, weekly rotating care &amp; real local events</p>
+          <h1 id="t-appTitle">Safe Space</h1>
+          <p id="t-appSubtitle">Zero-judgement peer support, weekly rotating care &amp; available events</p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -282,10 +278,10 @@
 
     <!-- Desktop Navigation -->
     <nav class="desktop-nav" aria-label="Main sections">
-      <button type="button" class="nav-btn active" data-tab="home">Home &amp; Weekly Care</button>
-      <button type="button" class="nav-btn" data-tab="vent">Anonymous Vent &amp; Kindness</button>
-      <button type="button" class="nav-btn" data-tab="notebook">Daily Notebook</button>
-      <button type="button" class="nav-btn" data-tab="events">Real Local Events</button>
+      <button type="button" class="nav-btn active" data-tab="home" id="nav-d-home">Home &amp; Weekly Care</button>
+      <button type="button" class="nav-btn" data-tab="vent" id="nav-d-vent">Anonymous Vent &amp; Kindness</button>
+      <button type="button" class="nav-btn" data-tab="notebook" id="nav-d-notebook">Daily Notebook</button>
+      <button type="button" class="nav-btn" data-tab="events" id="nav-d-events">Available Events</button>
     </nav>
 
     <!-- Daily Activity & Auto-Rotating Notification Banner -->
@@ -312,33 +308,33 @@
             <div class="card-header">
               <div>
                 <h2 id="welcomeHeading">Welcome to Safe Space 💜</h2>
-                <p class="muted">Set your county and preferred language so events and support match where you live.</p>
+                <p class="muted" id="t-welcomeSub">Choose your language and county—the whole space adapts to your language.</p>
               </div>
               <button type="button" class="btn btn-ghost btn-sm" id="toggleSetupBtn">Edit Profile</button>
             </div>
 
             <div id="setupFields">
               <div class="field">
-                <label for="nameInput">Your Name or Nickname</label>
-                <input type="text" id="nameInput" placeholder="Type your name or nickname (optional)" />
-              </div>
-
-              <div class="field">
-                <label for="languageSelect">Best Language to Express Your Feelings</label>
+                <label for="languageSelect" id="t-lblLanguage">1. Language You Understand &amp; Express Best</label>
                 <select id="languageSelect"></select>
               </div>
 
               <div class="field hidden" id="customLanguageWrap">
-                <label for="customLanguageInput">Type Your Preferred Language</label>
-                <input type="text" id="customLanguageInput" placeholder="e.g., Kimeru, Taita, Luganda, Kikuyu..." />
+                <label for="customLanguageInput" id="t-lblCustomLang">Type Your Preferred Language</label>
+                <input type="text" id="customLanguageInput" placeholder="e.g., Kimeru, Taita, Luganda..." />
               </div>
 
               <div class="field">
-                <label for="countySelect">County Where You Live</label>
+                <label for="nameInput" id="t-lblName">2. Your Name or Nickname</label>
+                <input type="text" id="nameInput" placeholder="Type your name or nickname (optional)" />
+              </div>
+
+              <div class="field">
+                <label for="countySelect" id="t-lblCounty">3. County Where You Live</label>
                 <select id="countySelect"></select>
               </div>
 
-              <button type="button" class="btn btn-primary btn-block" id="saveProfileBtn">Save My Space &amp; Load Local Events</button>
+              <button type="button" class="btn btn-primary btn-block" id="saveProfileBtn">Save My Safe Space</button>
             </div>
 
             <div id="profileSavedMsg" class="feedback-box feedback-success hidden"></div>
@@ -346,8 +342,8 @@
 
           <!-- Mood Check-In -->
           <section class="card">
-            <h2>How are you feeling right now?</h2>
-            <p class="muted small">Tap how you feel—no pressure, no judgement.</p>
+            <h2 id="t-moodHeading">How are you feeling right now?</h2>
+            <p class="muted small" id="t-moodSub">Tap how you feel—no pressure, no judgement.</p>
             <div class="mood-grid" id="moodButtons">
               <button type="button" class="mood-btn" data-mood="Empty">🌫️ Empty</button>
               <button type="button" class="mood-btn" data-mood="Anxious">💓 Anxious</button>
@@ -367,17 +363,17 @@
               <span class="chip" id="wedFriBadge">Wednesday &amp; Friday Kindness</span>
               <span class="small muted" id="givingCountLabel">0 acts of giving logged</span>
             </div>
-            <h3 style="margin-top: 10px; font-size: 1.06rem;">Give Whatever Small Thing You Can Afford to Hungry People or Kids</h3>
-            <p class="muted small" style="margin-top: 4px;">
-              Every <strong>Wednesday</strong> and <strong>Friday</strong>, share anything small within your reach—a mandazi, warm tea, fruit, clean water, or a plate of food for someone hungry nearby.
+            <h3 style="margin-top: 10px; font-size: 1.06rem;" id="t-givingTitle">Give Whatever Small Thing You Can Afford to Hungry People or Kids</h3>
+            <p class="muted small" style="margin-top: 4px;" id="t-givingDesc">
+              Every Wednesday and Friday, share anything small within your reach—a mandazi, warm tea, fruit, clean water, or a plate of food for someone hungry nearby.
             </p>
             <div class="field" style="margin-top: 12px;">
-              <label for="givingInput">What did you share or plan to give?</label>
+              <label for="givingInput" id="t-lblGivingInput">What did you share or plan to give?</label>
               <input type="text" id="givingInput" placeholder="e.g., 2 mandazis and tea for a kid near the stage..." />
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button type="button" class="btn btn-pink btn-sm" id="logGivingBtn">❤️ Log Act of Giving</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="goEventsBtn">See Real Local Events →</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="goEventsBtn">See Available Events →</button>
             </div>
             <div id="givingFeedback" class="feedback-box feedback-success hidden"></div>
           </section>
@@ -406,8 +402,8 @@
           </section>
 
           <section class="card">
-            <h2>Free 24/7 Helplines in Kenya</h2>
-            <p class="muted small">Real confidential support lines you can call or text anytime:</p>
+            <h2 id="t-helplineHeading">Free 24/7 Helplines in Kenya</h2>
+            <p class="muted small" id="t-helplineSub">Confidential support lines you can call or text anytime:</p>
             <ul style="list-style: none; margin-top: 10px; display: grid; gap: 8px; font-size: 0.9rem;">
               <li>📞 <strong>Befrienders Kenya:</strong> <code>0722 178 177</code> (Call / SMS / WhatsApp)</li>
               <li>📞 <strong>Emergency Medicine Kenya (EMKF):</strong> <code>0800 723 253</code> (24/7 Toll-Free)</li>
@@ -422,1083 +418,22 @@
     <!-- TAB 2: ANONYMOUS VENT & KINDNESS -->
     <section id="tab-vent" class="hidden">
       <div class="card">
-        <h2>Post Anonymously — No Judgement</h2>
-        <p class="muted small">
-          Share what you are going through in your preferred language. Others can tap <strong>"I feel this too"</strong> or write kind replies. Mean words are automatically blocked.
+        <h2 id="t-ventHeading">Post Anonymously — No Judgement</h2>
+        <p class="muted small" id="t-ventSub">
+          Share what you are going through in your preferred language. Others can tap "I feel this too" or write kind replies. Mean words are automatically blocked.
         </p>
 
         <div class="field" style="margin-top: 12px;">
-          <label for="ventTextarea">What is on your heart today?</label>
+          <label for="ventTextarea" id="t-lblVentInput">What is on your heart today?</label>
           <textarea id="ventTextarea" placeholder="Write how you feel in your own words..."></textarea>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">
-          <span class="small muted">Posted as <strong>Anonymous</strong> • Language: <span id="ventLangLabel">English</span></span>
+          <span class="small muted"><span id="t-postedAs">Posted as Anonymous • Language:</span> <span id="ventLangLabel">English</span></span>
           <button type="button" class="btn btn-primary" id="postVentBtn">Post Anonymously</button>
         </div>
 
         <div id="ventAlert" class="feedback-box hidden"></div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2>Community Vent &amp; Kind Replies</h2>
-            <p class="muted small">Reply with kindness and solidarity.</p>
-          </div>
-          <select id="ventFilterSelect" style="max-width: 190px;">
-            <option value="ALL">All Feelings</option>
-            <option value="Empty">Empty</option>
-            <option value="Anxious">Anxious</option>
-            <option value="Okay">Okay</option>
-            <option value="Good">Good</option>
-            <option value="Heavy">Heavy</option>
-            <option value="Hopeful">Hopeful</option>
-          </select>
-        </div>
-        <div id="ventFeed"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: DAILY NOTEBOOK -->
-    <section id="tab-notebook" class="hidden">
-      <div class="card">
-        <h2>Everyday Feeling Notebook</h2>
-        <p class="muted small">
-          Write down your everyday feelings here, or attach a photo of a handwritten note. Keep it privately or let it go.
-        </p>
-
-        <div class="field" style="margin-top: 12px;">
-          <label for="notebookDate">Date</label>
-          <input type="date" id="notebookDate" />
-        </div>
-
-        <div class="field">
-          <label for="notebookTextarea">Your Everyday Feeling Entry</label>
-          <textarea id="notebookTextarea" placeholder="How did today really feel? Write freely..."></textarea>
-        </div>
-
-        <div class="field">
-          <label for="notebookPhotoInput">Optional: Attach Photo of Handwritten Page</label>
-          <input type="file" id="notebookPhotoInput" accept="image/*" />
-          <img id="notebookPhotoPreview" class="photo-preview hidden" alt="Preview of attached paper note" />
-        </div>
-
-        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-          <button type="button" class="btn btn-primary" id="saveNotebookBtn">💾 Keep Entry</button>
-          <button type="button" class="btn btn-ghost" id="letItGoBtn">🍃 Let It Go (Clear Draft)</button>
-        </div>
-
-        <div id="notebookFeedback" class="feedback-box hidden"></div>
-      </div>
-
-      <div class="card">
-        <h2>Saved Notebook Entries</h2>
-        <div id="notebookList" style="margin-top: 10px;"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: REAL LOCAL EVENTS (AUTO-UPDATING BY COUNTY & DATE) -->
-    <section id="tab-events" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 id="eventsHeading">Real Upcoming Events &amp; Places in Your County</h2>
-            <p class="muted small">
-              Automatically filtered to your county and updated in real time—expired events automatically clear or roll forward to the next scheduled session.
-            </p>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <select id="eventCountyFilter" style="max-width: 210px;"></select>
-            <button type="button" class="btn btn-ghost btn-sm" id="refreshEventsBtn">↻ Refresh Live Dates</button>
-          </div>
-        </div>
-
-        <div id="eventsAutoStatus" class="small muted" style="margin-bottom: 8px;"></div>
-        <div id="eventsList"></div>
-      </div>
-
-      <div class="card">
-        <h2>Add a Real Upcoming Event or Safe Place Nearby</h2>
-        <p class="muted small">Once the event date passes, it will automatically clear itself from upcoming listings.</p>
-
-        <div class="field" style="margin-top: 12px;">
-          <label for="newEventTitle">Event or Place Name</label>
-          <input type="text" id="newEventTitle" placeholder="e.g., Free Saturday Morning Community Walk" />
-        </div>
-
-        <div class="field">
-          <label for="newEventCounty">County</label>
-          <select id="newEventCounty"></select>
-        </div>
-
-        <div class="field">
-          <label for="newEventDateTime">Event Date &amp; Start Time (Used to Auto-Update After Event Ends)</label>
-          <input type="datetime-local" id="newEventDateTime" />
-        </div>
-
-        <div class="field">
-          <label for="newEventPlace">Exact Venue / Contact</label>
-          <input type="text" id="newEventPlace" placeholder="e.g., Karura Forest Gate A / Community Hall • Free Entry" />
-        </div>
-
-        <div class="field">
-          <label for="newEventDesc">Details</label>
-          <textarea id="newEventDesc" placeholder="What happens there and who can attend..."></textarea>
-        </div>
-
-        <button type="button" class="btn btn-primary" id="addEventBtn">+ Publish Real Event</button>
-        <div id="eventFormMsg" class="feedback-box hidden"></div>
-      </div>
-    </section>
-  </div>
-
-  <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-nav" aria-label="Mobile navigation">
-    <button type="button" class="active" data-tab="home">
-      <span>🏠</span><span>Home</span>
-    </button>
-    <button type="button" data-tab="vent">
-      <span>💬</span><span>Vent</span>
-    </button>
-    <button type="button" data-tab="notebook">
-      <span>📓</span><span>Notebook</span>
-    </button>
-    <button type="button" data-tab="events">
-      <span>📍</span><span>Events</span>
-    </button>
-  </nav>
-
-  <script>
-    (function () {
-      const STORAGE_KEY = "safespace_v3_live";
-
-      const LANGUAGES = [
-        "English", "Kiswahili", "Sheng", "Kikuyu", "Dholuo", "Luhya", "Kikamba",
-        "Kalenjin", "Ekegusii", "Kimeru", "Somali", "Maasai", "Turkana", "Pokot",
-        "Samburu", "Borana", "Teso", "Embu", "Taita", "Giriama", "Mijikenda",
-        "Rendille", "Gabra", "Sabaot", "Kuria", "Suba", "Oromo", "Amharic",
-        "Arabic", "French", "Spanish", "Portuguese", "Hausa", "Yoruba", "Igbo",
-        "Zulu", "Xhosa", "Luganda", "Kinyarwanda", "Kirundi", "Hindi", "Bengali",
-        "Urdu", "Mandarin Chinese", "Japanese", "Korean", "German", "Italian",
-        "Russian", "Turkish", "Tagalog", "Indonesian", "Other (Type below)"
-      ];
-
-      const COUNTIES = [
-        "Nairobi", "Mombasa", "Kisumu", "Nakuru", "Kiambu", "Uasin Gishu",
-        "Machakos", "Kilifi", "Nyeri", "Kakamega", "Bungoma", "Meru", "Kisii",
-        "Kajiado", "Kwale", "Taita-Taveta", "Garissa", "Wajir", "Mandera", "Marsabit",
-        "Isiolo", "Tharaka-Nithi", "Embu", "Kitui", "Makueni", "Nyandarua",
-        "Kirinyaga", "Murang'a", "Turkana", "West Pokot", "Samburu", "Trans Nzoia",
-        "Elgeyo-Marakwet", "Nandi", "Baringo", "Laikipia", "Narok", "Kericho",
-        "Bomet", "Vihiga", "Busia", "Siaya", "Homa Bay", "Migori", "Nyamira",
-        "Tana River", "Lamu", "Other"
-      ];
-
-      // 3 rotating weekly activity themes that automatically switch every week unless saved by user
-      const WEEKLY_THEMES = [
-        {
-          name: "Week Pack A — Gentle Grounding & Care",
-          days: {
-            0: { day: "Sunday", title: "Quiet Reset & One Small Plan", desc: "Choose one tiny, realistic thing to look forward to this week." },
-            1: { day: "Monday", title: "Cook or Make Warm Tea for Yourself", desc: "Take 10 quiet minutes to prepare something warm just for you." },
-            2: { day: "Tuesday", title: "10-Minute Sunlight & Fresh Air Step", desc: "Step outside and name 3 calm things you see or hear." },
-            3: { day: "Wednesday", title: "Wednesday Giving Day: Share Anything Small", desc: "Give a mandazi, tea, fruit, or clean water to someone hungry or kids nearby if you can afford it." },
-            4: { day: "Thursday", title: "Unload One Heavy Thought in Your Notebook", desc: "Write down what is weighing on your mind so you don't carry it alone." },
-            5: { day: "Friday", title: "Friday Giving & Kindness Day", desc: "Share a small bite or snack with someone in need nearby, or send an encouraging message." },
-            6: { day: "Saturday", title: "Low-Pressure Rest or Local Community Walk", desc: "Listen to calming music, rest, or attend a free local community event." }
-          }
-        },
-        {
-          name: "Week Pack B — Body Ease & Connection",
-          days: {
-            0: { day: "Sunday", title: "Unplug from Noise for 30 Minutes", desc: "Put your phone on silent for half an hour and let your shoulders drop." },
-            1: { day: "Monday", title: "Drink 2 Full Glasses of Water & Stretch", desc: "Slowly stretch your neck, back, and arms while breathing deeply." },
-            2: { day: "Tuesday", title: "Listen to One Song That Brings Peace", desc: "Sit still and listen to a favorite uplifting or comforting song from start to finish." },
-            3: { day: "Wednesday", title: "Wednesday Giving Day: Small Act of Generosity", desc: "Offer a small snack, fruit, or coin you can spare to a hungry child or neighbor." },
-            4: { day: "Thursday", title: "Write 3 Things You Survived This Month", desc: "Remind yourself of quiet moments where you kept going even when it was hard." },
-            5: { day: "Friday", title: "Friday Giving Day: Feed or Encourage Someone", desc: "Share a plate, mandazi, or warm drink with someone hungry nearby if you are able." },
-            6: { day: "Saturday", title: "Step Out to a Safe Green Space or Park", desc: "Visit a nearby park, open field, or community center for fresh air." }
-          }
-        },
-        {
-          name: "Week Pack C — Emotional Relief & Hope",
-          days: {
-            0: { day: "Sunday", title: "Tidy One Small Corner Around You", desc: "Clear just your bedside, desk, or bag so your space feels lighter." },
-            1: { day: "Monday", title: "Prepare a Nourishing Meal or Warm Drink", desc: "Eat slowly without rushing or judging yourself." },
-            2: { day: "Tuesday", title: "Leave a Kind Reply on the Vent Wall", desc: "Read someone's anonymous post and leave one warm, supportive sentence." },
-            3: { day: "Wednesday", title: "Wednesday Giving Day: Share What You Have", desc: "Give anything small you can afford to hungry kids or someone struggling nearby." },
-            4: { day: "Thursday", title: "Let Go of One Worry in Your Notebook", desc: "Write out what you cannot control today and use 'Let It Go' if you want a clean slate." },
-            5: { day: "Friday", title: "Friday Giving Day: Kindness Without Expectations", desc: "Offer food, water, or a helping hand to someone who needs it today." },
-            6: { day: "Saturday", title: "Celebrate Making It Through the Week", desc: "Acknowledge every small effort you made from Monday to today." }
-          }
-        }
-      ];
-
-      const MOOD_MESSAGES = {
-        Empty: "Feeling numb or empty doesn't mean you are broken. Even sitting quietly here is enough for right now.",
-        Anxious: "Take a slow breath in for 4 seconds, hold for 4, and breathe out for 6. You don't have to solve everything this minute.",
-        Okay: "Okay is a solid place to stand. Notice what helped bring you to okay today.",
-        Good: "Glad you're feeling good today. Hold onto that steadiness—and share warmth if you have extra to give.",
-        Heavy: "When everything feels heavy, shrink your goal to the next small step. You are allowed to go slow.",
-        Hopeful: "Even a small spark of hope counts. Keep tending to it gently."
-      };
-
-      const BLOCKED_WORDS = [
-        "stupid", "idiot", "dumb", "loser", "worthless", "kill yourself", "kys",
-        "shut up", "pathetic", "trash", "ugly", "moron", "fool", "nobody likes you"
-      ];
-
-      // Real Kenyan events & recurring community wellness programs
-      // type: "dated" (auto-removes after endISO passes) | "weekly" (auto-advances to next weekday/time after session ends)
-      const REAL_SEED_EVENTS = [
-        {
-          id: "real-nbi-1",
-          title: "Free Community Wellness & Medical Check-Up Camp",
-          county: "Nairobi",
-          type: "dated",
-          startISO: "2026-12-19T08:00:00+03:00",
-          endISO: "2026-12-19T16:00:00+03:00",
-          place: "St. Joseph Mukasa Health Centre / PCEA Kahawa West Church, Market Rd, Kahawa West",
-          desc: "Free community wellness check-ups, health consultations, and support open to local residents.",
-          going: false
-        },
-        {
-          id: "real-nbi-2",
-          title: "YogaLink CBO — Free Weekly Community Yoga & Art Therapy",
-          county: "Nairobi",
-          type: "weekly",
-          weekday: 6, // Saturday
-          hour: 10,
-          minute: 0,
-          durationHours: 2,
-          place: "Kariobangi North, Nairobi • Contact: yogalinkkenya@gmail.com",
-          desc: "Free weekly trauma-informed yoga, peer mental health discussions, and creative art therapy for youth and community members.",
-          going: false
-        },
-        {
-          id: "real-nbi-3",
-          title: "Africa Yoga Project — Free Saturday Community Yoga Class",
-          county: "Nairobi",
-          type: "weekly",
-          weekday: 6, // Saturday
-          hour: 10,
-          minute: 0,
-          durationHours: 2,
-          place: "Diamond Plaza, 4th Floor, Masari Rd, Parklands • Tel: +254 708 372 767",
-          desc: "Free open community yoga and mindfulness session every Saturday morning—no experience or mat required.",
-          going: false
-        },
-        {
-          id: "real-nbi-4",
-          title: "Kamili Mental Health — Free Outpatient Clinic & Peer Support",
-          county: "Nairobi",
-          type: "weekly",
-          weekday: 3, // Wednesday
-          hour: 9,
-          minute: 0,
-          durationHours: 4,
-          place: "Lower Kabete Dispensary & Partner Clinics • Tel: +254 700 327 701",
-          desc: "Free mental health diagnosis, counseling, and peer support sessions.",
-          going: false
-        },
-        {
-          id: "real-mba-1",
-          title: "Amani Counselling Centre — Mombasa Peer & Emotional Support",
-          county: "Mombasa",
-          type: "weekly",
-          weekday: 5, // Friday
-          hour: 10,
-          minute: 0,
-          durationHours: 3,
-          place: "Mombasa Trade Centre, Nkrumah Rd • Tel: +254 723 647 768",
-          desc: "Safe counseling and emotional wellbeing check-ins for individuals and families.",
-          going: false
-        },
-        {
-          id: "real-ksm-1",
-          title: "TINADA Youth Organisation — Weekly Mental Wellness Circle",
-          county: "Kisumu",
-          type: "weekly",
-          weekday: 6, // Saturday
-          hour: 10,
-          minute: 0,
-          durationHours: 2,
-          place: "Kisumu Town • Tel: +254 724 018 799",
-          desc: "Youth and community mental health peer support circle and open conversation.",
-          going: false
-        },
-        {
-          id: "real-nkr-1",
-          title: "PDO Kenya — Community Mental Health Support Session",
-          county: "Nakuru",
-          type: "weekly",
-          weekday: 6, // Saturday
-          hour: 10,
-          minute: 0,
-          durationHours: 2,
-          place: "Nakuru Town • Tel: +254 774 354 618",
-          desc: "Peer-led mental wellness gathering, shared stories, and local support.",
-          going: false
-        },
-        {
-          id: "real-kbu-1",
-          title: "Saturday Community Morning Walk & Peer Check-In",
-          county: "Kiambu",
-          type: "weekly",
-          weekday: 6, // Saturday
-          hour: 7,
-          minute: 0,
-          durationHours: 2,
-          place: "Kiambu / Thika Road Community Walking Route • Free Entry",
-          desc: "Low-pressure morning walk and open conversation for anyone wanting fresh air and company.",
-          going: false
-        },
-        {
-          id: "real-ug-1",
-          title: "Hopewell Counselling & Wellness Open Peer Circle",
-          county: "Uasin Gishu",
-          type: "weekly",
-          weekday: 6, // Saturday
-          hour: 10,
-          minute: 0,
-          durationHours: 2,
-          place: "Eldoret Town • Free Community Check-In",
-          desc: "Safe space peer conversation and emotional support in Eldoret.",
-          going: false
-        }
-      ];
-
-      const INITIAL_VENTS = [
-        {
-          id: "v-1",
-          author: "Anonymous",
-          mood: "Heavy",
-          language: "English",
-          text: "I've been trying to hold everything together for weeks and feel exhausted even when I haven't done much today.",
-          relates: 7,
-          userRelated: false,
-          replies: [
-            { id: "r-1", text: "You are not lazy for feeling tired when your mind is working overtime. Be gentle with yourself tonight." }
-          ]
-        },
-        {
-          id: "v-2",
-          author: "Anonymous",
-          mood: "Anxious",
-          language: "Kiswahili",
-          text: "Wakati mwingine moyo unadunda haraka bila sababu maalum na najihisi peke yangu.",
-          relates: 5,
-          userRelated: false,
-          replies: [
-            { id: "r-2", text: "Pole sana. Hujapweke—wengi wetu tunaelewa hisia hiyo. Pumua polepole." }
-          ]
-        }
-      ];
-
-      function getISOWeekNumber(date) {
-        const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-        const dayNum = d.getUTCDay() || 7;
-        d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-        return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-      }
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const p = JSON.parse(raw);
-            return {
-              profile: {
-                name: p.profile?.name || "",
-                language: p.profile?.language || "English",
-                customLanguage: p.profile?.customLanguage || "",
-                county: p.profile?.county || "Nairobi",
-                mood: p.profile?.mood || ""
-              },
-              savedRoutineIndex: typeof p.savedRoutineIndex === "number" ? p.savedRoutineIndex : null,
-              completedDays: p.completedDays || [],
-              givings: p.givings || [],
-              vents: Array.isArray(p.vents) && p.vents.length ? p.vents : INITIAL_VENTS,
-              notebook: p.notebook || [],
-              events: Array.isArray(p.events) && p.events.length ? p.events : REAL_SEED_EVENTS
-            };
-          }
-        } catch (e) {
-          console.warn("Storage error:", e);
-        }
-        return {
-          profile: { name: "", language: "English", customLanguage: "", county: "Nairobi", mood: "" },
-          savedRoutineIndex: null,
-          completedDays: [],
-          givings: [],
-          vents: INITIAL_VENTS,
-          notebook: [],
-          events: REAL_SEED_EVENTS
-        };
-      }
-
-      let state = loadState();
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          console.warn("Save error:", e);
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function containsMeanWords(text) {
-        const lower = text.toLowerCase();
-        return BLOCKED_WORDS.some((w) => lower.includes(w));
-      }
-
-      function getEffectiveLanguage() {
-        if (state.profile.language === "Other (Type below)" && state.profile.customLanguage.trim()) {
-          return state.profile.customLanguage.trim();
-        }
-        return state.profile.language || "English";
-      }
-
-      // Determine active weekly activity pack (auto-rotates every week unless user saved a routine)
-      function getActiveThemeIndex() {
-        if (typeof state.savedRoutineIndex === "number" && WEEKLY_THEMES[state.savedRoutineIndex]) {
-          return state.savedRoutineIndex;
-        }
-        const weekNum = getISOWeekNumber(new Date());
-        return weekNum % WEEKLY_THEMES.length;
-      }
-
-      // Compute next occurrence for weekly events & auto-prune expired dated events
-      function getNextOccurrence(ev, now) {
-        if (ev.type === "dated") {
-          const start = new Date(ev.startISO);
-          const end = new Date(ev.endISO || start.getTime() + 2 * 3600000);
-          if (now > end) return null; // Expired -> automatically removed!
-          return { start, end };
-        }
-        // Weekly recurring event: automatically rolls forward once today's session ends
-        const candidate = new Date(now);
-        const diffDays = (ev.weekday - now.getDay() + 7) % 7;
-        candidate.setDate(now.getDate() + diffDays);
-        candidate.setHours(ev.hour || 10, ev.minute || 0, 0, 0);
-        const end = new Date(candidate.getTime() + (ev.durationHours || 2) * 3600000);
-        if (now > end) {
-          candidate.setDate(candidate.getDate() + 7);
-          end.setDate(end.getDate() + 7);
-        }
-        return { start: candidate, end };
-      }
-
-      function pruneAndRefreshEvents() {
-        const now = new Date();
-        const beforeCount = state.events.length;
-        state.events = state.events.filter((ev) => getNextOccurrence(ev, now) !== null);
-        if (state.events.length !== beforeCount) {
-          saveState();
-        }
-      }
-
-      // Populate Select Controls
-      const langSelect = document.getElementById("languageSelect");
-      LANGUAGES.forEach((lang) => {
-        const opt = document.createElement("option");
-        opt.value = lang;
-        opt.textContent = lang;
-        langSelect.appendChild(opt);
-      });
-
-      const countySelect = document.getElementById("countySelect");
-      const eventCountyFilter = document.getElementById("eventCountyFilter");
-      const newEventCounty = document.getElementById("newEventCounty");
-
-      const allOpt = document.createElement("option");
-      allOpt.value = "ALL_COUNTIES";
-      allOpt.textContent = "All 47 Kenyan Counties";
-      eventCountyFilter.appendChild(allOpt);
-
-      COUNTIES.forEach((c) => {
-        [countySelect, eventCountyFilter, newEventCounty].forEach((sel) => {
-          const o = document.createElement("option");
-          o.value = c;
-          o.textContent = c;
-          sel.appendChild(o);
-        });
-      });
-
-      // Navigation
-      const tabs = ["home", "vent", "notebook", "events"];
-      function switchTab(tabName) {
-        if (!tabs.includes(tabName)) return;
-        tabs.forEach((t) => {
-          document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
-        });
-        document.querySelectorAll(".nav-btn, .mobile-nav button").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.tab === tabName);
-        });
-        if (tabName === "events") renderEvents();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      document.querySelectorAll(".nav-btn, .mobile-nav button").forEach((btn) => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
-      document.getElementById("goEventsBtn").addEventListener("click", () => switchTab("events"));
-
-      // Daily & Weekly Activities Render
-      const todayIdx = new Date().getDay();
-      const todayKey = new Date().toISOString().slice(0, 10);
-
-      function renderDailyAndWeeklyActivities() {
-        const themeIdx = getActiveThemeIndex();
-        const theme = WEEKLY_THEMES[themeIdx];
-        const act = theme.days[todayIdx];
-        const isLocked = typeof state.savedRoutineIndex === "number";
-
-        document.getElementById("todayBannerLabel").textContent =
-          `Today's Activity • ${act.day} (${isLocked ? "Saved Routine" : "Week " + getISOWeekNumber(new Date())})`;
-        document.getElementById("todayActivityTitle").textContent = act.title;
-        document.getElementById("todayActivityDesc").textContent = act.desc;
-
-        const doneBtn = document.getElementById("completeActivityBtn");
-        doneBtn.textContent = state.completedDays.includes(todayKey) ? "✓ Completed Today" : "✓ Mark Done";
-
-        document.getElementById("weeklyPlanHeading").textContent = theme.name;
-        document.getElementById("routineLockStatus").textContent = isLocked
-          ? "📌 Routine locked: This exact 7-day set will repeat every week until you unlock it."
-          : "🔄 Auto-update active: These 7 daily activities automatically refresh to a new set every week.";
-
-        document.getElementById("saveWeekRoutineBtn").classList.toggle("hidden", isLocked);
-        document.getElementById("unlockWeekRoutineBtn").classList.toggle("hidden", !isLocked);
-
-        const strip = document.getElementById("weekStrip");
-        strip.innerHTML = "";
-        [1, 2, 3, 4, 5, 6, 0].forEach((dIdx) => {
-          const item = theme.days[dIdx];
-          const pill = document.createElement("button");
-          pill.type = "button";
-          pill.className = "day-pill" + (dIdx === todayIdx ? " today" : "");
-          pill.innerHTML = `<strong>${escapeHtml(item.day)}${dIdx === todayIdx ? " (Today)" : ""}</strong><span>${escapeHtml(item.title)}</span>`;
-          pill.addEventListener("click", () => {
-            document.getElementById("previewDayBox").textContent = `${item.day}: ${item.title} — ${item.desc}`;
-          });
-          strip.appendChild(pill);
-        });
-
-        document.getElementById("previewDayBox").textContent = `${act.day} (Today): ${act.title} — ${act.desc}`;
-
-        // Wednesday & Friday special highlight
-        const wedFriCard = document.getElementById("wedFriCard");
-        const wedFriBadge = document.getElementById("wedFriBadge");
-        const isWedOrFri = todayIdx === 3 || todayIdx === 5;
-        wedFriCard.classList.toggle("is-today", isWedOrFri);
-        wedFriBadge.textContent = isWedOrFri
-          ? `Today is ${act.day} — Special Giving Day`
-          : "Wednesday & Friday Kindness";
-        document.getElementById("givingCountLabel").textContent = `${state.givings.length} act(s) of giving logged`;
-      }
-
-      document.getElementById("saveWeekRoutineBtn").addEventListener("click", () => {
-        state.savedRoutineIndex = getActiveThemeIndex();
-        saveState();
-        renderDailyAndWeeklyActivities();
-      });
-
-      document.getElementById("unlockWeekRoutineBtn").addEventListener("click", () => {
-        state.savedRoutineIndex = null;
-        saveState();
-        renderDailyAndWeeklyActivities();
-      });
-
-      document.getElementById("completeActivityBtn").addEventListener("click", () => {
-        if (!state.completedDays.includes(todayKey)) {
-          state.completedDays.push(todayKey);
-          saveState();
-        }
-        renderDailyAndWeeklyActivities();
-        const box = document.getElementById("moodResponse");
-        box.className = "feedback-box feedback-success";
-        box.textContent = "Proud of you. Even a small step today counts.";
-      });
-
-      document.getElementById("enableNotifyBtn").addEventListener("click", async () => {
-        const act = WEEKLY_THEMES[getActiveThemeIndex()].days[todayIdx];
-        if (!("Notification" in window)) {
-          alert(`Today's Activity (${act.day}): ${act.title}`);
-          return;
-        }
-        if (Notification.permission === "granted") {
-          new Notification(`Safe Space • ${act.day} Activity`, { body: act.title });
-          return;
-        }
-        const perm = await Notification.requestPermission();
-        if (perm === "granted") {
-          new Notification(`Safe Space • ${act.day} Activity`, { body: act.title });
-        } else {
-          alert(`Daily Reminder (${act.day}): ${act.title}`);
-        }
-      });
-
-      // Profile, Language & County Sync
-      function syncProfileUI() {
-        document.getElementById("nameInput").value = state.profile.name || "";
-        document.getElementById("languageSelect").value = state.profile.language || "English";
-        document.getElementById("customLanguageInput").value = state.profile.customLanguage || "";
-        document.getElementById("countySelect").value = state.profile.county || "Nairobi";
-        document.getElementById("customLanguageWrap").classList.toggle(
-          "hidden",
-          state.profile.language !== "Other (Type below)"
-        );
-
-        const effLang = getEffectiveLanguage();
-        const displayName = state.profile.name.trim() ? state.profile.name.trim() : "Friend";
-        document.getElementById("userBadge").textContent = `${displayName} • ${effLang} • ${state.profile.county}`;
-        document.getElementById("welcomeHeading").textContent = state.profile.name.trim()
-          ? `Hi ${state.profile.name.trim()}, welcome to your Safe Space 💜`
-          : "Welcome to Safe Space 💜";
-        document.getElementById("ventLangLabel").textContent = effLang;
-
-        // Default Events filter to user's home county
-        eventCountyFilter.value = state.profile.county || "Nairobi";
-        newEventCounty.value = state.profile.county || "Nairobi";
-
-        document.querySelectorAll(".mood-btn").forEach((b) => {
-          b.classList.toggle("selected", b.dataset.mood === state.profile.mood);
-        });
-        if (state.profile.mood && MOOD_MESSAGES[state.profile.mood]) {
-          const box = document.getElementById("moodResponse");
-          box.className = "feedback-box feedback-info";
-          box.textContent = `Feeling ${state.profile.mood}: ${MOOD_MESSAGES[state.profile.mood]}`;
-        }
-      }
-
-      langSelect.addEventListener("change", () => {
-        document.getElementById("customLanguageWrap").classList.toggle(
-          "hidden",
-          langSelect.value !== "Other (Type below)"
-        );
-      });
-
-      document.getElementById("saveProfileBtn").addEventListener("click", () => {
-        state.profile.name = document.getElementById("nameInput").value.trim();
-        state.profile.language = langSelect.value;
-        state.profile.customLanguage = document.getElementById("customLanguageInput").value.trim();
-        state.profile.county = countySelect.value;
-        saveState();
-        syncProfileUI();
-        renderEvents();
-
-        const msg = document.getElementById("profileSavedMsg");
-        msg.classList.remove("hidden");
-        msg.textContent = `Saved! Your events are now tuned to ${state.profile.county} and your language is ${getEffectiveLanguage()}.`;
-      });
-
-      document.getElementById("toggleSetupBtn").addEventListener("click", () => {
-        document.getElementById("setupFields").classList.toggle("hidden");
-      });
-
-      document.getElementById("openProfileBtn").addEventListener("click", () => {
-        switchTab("home");
-        document.getElementById("setupFields").classList.remove("hidden");
-        document.getElementById("profileCard").scrollIntoView({ behavior: "smooth" });
-      });
-
-      document.querySelectorAll(".mood-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.profile.mood = btn.dataset.mood;
-          saveState();
-          syncProfileUI();
-        });
-      });
-
-      // Giving Log
-      document.getElementById("logGivingBtn").addEventListener("click", () => {
-        const input = document.getElementById("givingInput");
-        const val = input.value.trim();
-        const fb = document.getElementById("givingFeedback");
-        if (!val) {
-          fb.className = "feedback-box feedback-warn";
-          fb.classList.remove("hidden");
-          fb.textContent = "Write what small thing you gave or plan to share today.";
-          return;
-        }
-        state.givings.unshift({ text: val, date: new Date().toLocaleDateString() });
-        saveState();
-        input.value = "";
-        fb.className = "feedback-box feedback-success";
-        fb.classList.remove("hidden");
-        fb.textContent = `Thank you for caring: "${val}". Even a small act brightens a life.`;
-        renderDailyAndWeeklyActivities();
-      });
-
-      // Anonymous Vent & Replies
-      function renderVents() {
-        const filter = document.getElementById("ventFilterSelect").value;
-        const feed = document.getElementById("ventFeed");
-        const list = filter === "ALL" ? state.vents : state.vents.filter((v) => v.mood === filter);
-
-        if (!list.length) {
-          feed.innerHTML = `<p class="muted small" style="margin-top: 10px;">No anonymous posts under this filter yet.</p>`;
-          return;
-        }
-
-        feed.innerHTML = list
-          .map((v) => {
-            const repliesHtml = (v.replies || [])
-              .map((r) => `<div class="reply-item">💜 <strong>Kind Reply:</strong> ${escapeHtml(r.text)}</div>`)
-              .join("");
-
-            return `
-              <article class="post-card" data-vent-id="${escapeHtml(v.id)}">
-                <div class="post-meta">
-                  <strong>Anonymous</strong>
-                  <span class="chip">${escapeHtml(v.mood || "Feeling")}</span>
-                  <span class="chip">${escapeHtml(v.language || "English")}</span>
-                </div>
-                <p style="font-size: 0.96rem;">${escapeHtml(v.text)}</p>
-                <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
-                  <button type="button" class="btn btn-secondary btn-sm relate-btn">
-                    🤍 I feel this too (${v.relates || 0})
-                  </button>
-                </div>
-                <div class="reply-box">
-                  <div class="small muted"><strong>Supportive Replies</strong> (kind words only)</div>
-                  ${repliesHtml}
-                  <div class="reply-form">
-                    <input type="text" class="reply-input" placeholder="Write a kind, supportive reply..." />
-                    <button type="button" class="btn btn-primary btn-sm send-reply-btn">Reply</button>
-                  </div>
-                </div>
-              </article>
-            `;
-          })
-          .join("");
-
-        feed.querySelectorAll(".relate-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const id = btn.closest(".post-card").dataset.ventId;
-            const item = state.vents.find((x) => x.id === id);
-            if (!item) return;
-            item.relates = (item.relates || 0) + (item.userRelated ? -1 : 1);
-            item.userRelated = !item.userRelated;
-            saveState();
-            renderVents();
-          });
-        });
-
-        feed.querySelectorAll(".send-reply-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const card = btn.closest(".post-card");
-            const input = card.querySelector(".reply-input");
-            const text = input.value.trim();
-            if (!text) {
-              alert("Please write a kind reply first.");
-              return;
-            }
-            if (containsMeanWords(text)) {
-              alert("Mean or hurtful words are not allowed here. Please share kind or supportive words.");
-              return;
-            }
-            const item = state.vents.find((x) => x.id === card.dataset.ventId);
-            if (!item) return;
-            item.replies = item.replies || [];
-            item.replies.push({ id: "r-" + Date.now(), text });
-            saveState();
-            input.value = "";
-            renderVents();
-          });
-        });
-      }
-
-      document.getElementById("postVentBtn").addEventListener("click", () => {
-        const ta = document.getElementById("ventTextarea");
-        const text = ta.value.trim();
-        const alertBox = document.getElementById("ventAlert");
-
-        if (!text) {
-          alertBox.className = "feedback-box feedback-warn";
-          alertBox.classList.remove("hidden");
-          alertBox.textContent = "Please write how you feel before posting.";
-          return;
-        }
-        if (containsMeanWords(text)) {
-          alertBox.className = "feedback-box feedback-danger";
-          alertBox.classList.remove("hidden");
-          alertBox.textContent = "Mean, insulting, or harmful words are blocked so this space stays safe for everyone.";
-          return;
-        }
-
-        state.vents.unshift({
-          id: "v-" + Date.now(),
-          author: "Anonymous",
-          mood: state.profile.mood || "Okay",
-          language: getEffectiveLanguage(),
-          text,
-          relates: 0,
-          userRelated: false,
-          replies: []
-        });
-        saveState();
-        ta.value = "";
-        alertBox.className = "feedback-box feedback-success";
-        alertBox.classList.remove("hidden");
-        alertBox.textContent = "Posted anonymously.";
-        renderVents();
-      });
-
-      document.getElementById("ventFilterSelect").addEventListener("change", renderVents);
-
-      // Daily Notebook
-      const notebookDateInput = document.getElementById("notebookDate");
-      notebookDateInput.value = new Date().toISOString().slice(0, 10);
-
-      let currentPhotoDataUrl = "";
-      const photoInput = document.getElementById("notebookPhotoInput");
-      const photoPreview = document.getElementById("notebookPhotoPreview");
-
-      photoInput.addEventListener("change", () => {
-        const file = photoInput.files && photoInput.files[0];
-        if (!file) {
-          currentPhotoDataUrl = "";
-          photoPreview.classList.add("hidden");
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-          currentPhotoDataUrl = String(reader.result || "");
-          photoPreview.src = currentPhotoDataUrl;
-          photoPreview.classList.remove("hidden");
-        };
-        reader.readAsDataURL(file);
-      });
-
-      function renderNotebook() {
-        const listEl = document.getElementById("notebookList");
-        if (!state.notebook.length) {
-          listEl.innerHTML = `<p class="muted small">No saved entries yet.</p>`;
-          return;
-        }
-        listEl.innerHTML = state.notebook
-          .map(
-            (entry) => `
-              <article class="post-card" data-entry-id="${escapeHtml(entry.id)}">
-                <div class="post-meta">
-                  <strong>${escapeHtml(entry.date)}</strong>
-                  ${entry.mood ? `<span class="chip">${escapeHtml(entry.mood)}</span>` : ""}
-                </div>
-                <p>${escapeHtml(entry.text)}</p>
-                ${entry.photo ? `<img src="${entry.photo}" class="photo-preview" alt="Attached notebook photo" />` : ""}
-                <div style="margin-top: 10px;">
-                  <button type="button" class="btn btn-ghost btn-sm delete-entry-btn">Remove Entry</button>
-                </div>
-              </article>
-            `
-          )
-          .join("");
-
-        listEl.querySelectorAll(".delete-entry-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const id = btn.closest(".post-card").dataset.entryId;
-            state.notebook = state.notebook.filter((e) => e.id !== id);
-            saveState();
-            renderNotebook();
-          });
-        });
-      }
-
-      document.getElementById("saveNotebookBtn").addEventListener("click", () => {
-        const ta = document.getElementById("notebookTextarea");
-        const text = ta.value.trim();
-        const fb = document.getElementById("notebookFeedback");
-        if (!text && !currentPhotoDataUrl) {
-          fb.className = "feedback-box feedback-warn";
-          fb.classList.remove("hidden");
-          fb.textContent = "Write a thought or attach a photo before saving.";
-          return;
-        }
-
-        state.notebook.unshift({
-          id: "nb-" + Date.now(),
-          date: notebookDateInput.value || new Date().toISOString().slice(0, 10),
-          mood: state.profile.mood || "",
-          text: text || "(Photo note attached)",
-          photo: currentPhotoDataUrl
-        });
-        saveState();
-        ta.value = "";
-        photoInput.value = "";
-        currentPhotoDataUrl = "";
-        photoPreview.classList.add("hidden");
-        fb.className = "feedback-box feedback-success";
-        fb.classList.remove("hidden");
-        fb.textContent = "Saved privately in your notebook.";
-        renderNotebook();
-      });
-
-      document.getElementById("letItGoBtn").addEventListener("click", () => {
-        document.getElementById("notebookTextarea").value = "";
-        photoInput.value = "";
-        currentPhotoDataUrl = "";
-        photoPreview.classList.add("hidden");
-        const fb = document.getElementById("notebookFeedback");
-        fb.className = "feedback-box feedback-info";
-        fb.classList.remove("hidden");
-        fb.textContent = "Cleared. You don't have to hold onto everything.";
-      });
-
-      // Real Local Events (Auto-Filtered by County & Auto-Updated After Every Event)
-      function formatUpcomingBadge(occ, now) {
-        const diffMs = occ.start - now;
-        if (diffMs <= 0 && now <= occ.end) return { label: "Happening Now", cls: "chip-live" };
-        const diffHours = Math.round(diffMs / 3600000);
-        if (diffHours < 24) return { label: `In ${Math.max(1, diffHours)} hr(s)`, cls: "chip-live" };
-        const diffDays = Math.ceil(diffMs / 86400000);
-        return { label: `In ${diffDays} day(s)`, cls: "chip-soon" };
-      }
-
-      function renderEvents() {
-        pruneAndRefreshEvents();
-        const now = new Date();
-        const selectedCounty = eventCountyFilter.value || state.profile.county || "Nairobi";
-        const container = document.getElementById("eventsList");
-
-        document.getElementById("eventsHeading").textContent =
-          selectedCounty === "ALL_COUNTIES"
-            ? "Real Upcoming Events Across Kenya"
-            : `Real Upcoming Events in ${selectedCounty} County`;
-
-        document.getElementById("eventsAutoStatus").textContent =
-          `Auto-updated at ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} • Past events clear or roll forward automatically.`;
-
-        const activeEvents = state.events
-          .map((ev) => ({ ev, occ: getNextOccurrence(ev, now) }))
-          .filter((item) => item.occ !== null)
-          .filter((item) => selectedCounty === "ALL_COUNTIES" || item.ev.county === selectedCounty)
-          .sort((a, b) => a.occ.start - b.occ.start);
-
-        if (!activeEvents.length) {
-          container.innerHTML = `
-            <div class="feedback-box feedback-info">
-              No scheduled local gatherings listed specifically for <strong>${escapeHtml(selectedCounty)}</strong> right now.
-              You can switch the dropdown to <strong>All 47 Kenyan Counties</strong>, add a local meetup below, or call <strong>0800 723 253</strong> / <strong>0722 178 177</strong> for free nationwide support.
-            </div>
-          `;
-          return;
-        }
-
-        container.innerHTML = activeEvents
-          .map(({ ev, occ }) => {
-            const badge = formatUpcomingBadge(occ, now);
-            const dateStr = occ.start.toLocaleDateString(undefined, {
-              weekday: "short",
-              month: "short",
-              day: "numeric",
-              year: "numeric"
-            });
-            const timeStr = occ.start.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
-            return `
-              <article class="event-card" data-ev-id="${escapeHtml(ev.id)}">
-                <div class="post-meta">
-                  <span class="chip">${escapeHtml(ev.county)}</span>
-                  <span class="chip ${badge.cls}">${escapeHtml(badge.label)}</span>
-                  <span>Next: <strong>${escapeHtml(dateStr)} at ${escapeHtml(timeStr)}</strong></span>
-                </div>
-                <h4>${escapeHtml(ev.title)}</h4>
-                <div class="small muted" style="margin-bottom: 6px;">📍 ${escapeHtml(ev.place)}</div>
-                <p class="small" style="margin-bottom: 10px;">${escapeHtml(ev.desc)}</p>
-                <button type="button" class="btn ${ev.going ? "btn-secondary" : "btn-primary"} btn-sm rsvp-btn">
-                  ${ev.going ? "✓ You're Going" : "I Want to Go"}
-                </button>
-              </article>
-            `;
-          })
-          .join("");
-
-        container.querySelectorAll(".rsvp-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const id = btn.closest(".event-card").dataset.evId;
-            const ev = state.events.find((x) => x.id === id);
-            if (!ev) return;
-            ev.going = !ev.going;
-            saveState();
-            renderEvents();
-          });
-        });
-      }
-
-      eventCountyFilter.addEventListener("change", renderEvents);
-      document.getElementById("refreshEventsBtn").addEventListener("click", renderEvents);
-
-      document.getElementById("addEventBtn").addEventListener("click", () => {
-        const title = document.getElementById("newEventTitle").value.trim();
-        const county = newEventCounty.value;
-        const dtVal = document.getElementById("newEventDateTime").value;
-        const place = document.getElementById("newEventPlace").value.trim();
-        const desc = document.getElementById("newEventDesc").value.trim();
-        const msg = document.getElementById("eventFormMsg");
-
-        if (!title || !place || !dtVal) {
-          msg.className = "feedback-box feedback-warn";
-          msg.classList.remove("hidden");
-          msg.textContent = "Please fill in the event name, county, date/time, and venue.";
-          return;
-        }
-
-        const start = new Date(dtVal);
-        const end = new Date(start.getTime() + 2 * 3600000);
-        if (end <= new Date()) {
-          msg.className = "feedback-box feedback-warn";
-          msg.classList.remove("hidden");
-          msg.textContent = "Please choose an upcoming date and time.";
-          return;
-        }
-
-        state.events.unshift({
-          id: "ev-" + Date.now(),
-          title,
-          county,
-          type: "dated",
-          startISO: start.toISOString(),
-          endISO: end.toISOString(),
-          place,
-          desc: desc || "Community event shared by a Safe Space member.",
-          going: true
-        });
-        saveState();
-        document.getElementById("newEventTitle").value = "";
-        document.getElementById("newEventDateTime").value = "";
-        document.getElementById("newEventPlace").value = "";
-        document.getElementById("newEventDesc").value = "";
-        msg.className = "feedback-box feedback-success";
-        msg.classList.remove("hidden");
-        msg.textContent = `Published "${title}" for ${county}. It will automatically clear after the event ends.`;
-        eventCountyFilter.value = county;
-        renderEvents();
-      });
-
-      // Automatically re-check events every 60 seconds so finished events clear/roll forward live
-      setInterval(() => {
-        renderEvents();
-        renderDailyAndWeeklyActivities();
-      }, 60000);
-
-      // Initial Boot
-      syncProfileUI();
-      renderDailyAndWeeklyActivities();
-      renderVents();
-      renderNotebook();
-      renderEvents();
-    })();
-  </script>
-</body>
-</html>
+      <div
