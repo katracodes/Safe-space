@@ -1,172 +1,1623 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Safe Space - You Are Not Alone</title>
-<style>
-body{margin:0;font-family:Arial,sans-serif;background:#f6f0ff;color:#333}
-.top{background:linear-gradient(135deg,#6a4bc3,#ff8fab);color:#fff;text-align:center;padding:40px 20px}
-.top h1{font-size:40px;margin:10px 0}
-.top p{font-size:17px}
-.top button{background:#fff;color:#6a4bc3;border:none;padding:14px 25px;border-radius:30px;font-weight:bold;font-size:16px;cursor:pointer}
-.box{max-width:550px;margin:20px auto;padding:0 15px}
-.card{background:#fff;padding:20px;border-radius:18px;margin-bottom:18px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
-h2{color:#6a4bc3;margin-top:0}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:8px 0;font-size:15px;box-sizing:border-box}
-button.main{background:#6a4bc3;color:#fff;border:none;padding:13px;border-radius:25px;width:100%;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
-button.pink{background:#ff8fab}
-.moodbtn{background:#f1ebff;color:#6a4bc3;border:2px solid #ddd;padding:10px;border-radius:12px;font-weight:bold;cursor:pointer;margin:3px}
-.msg{background:#fff3cd;padding:12px;border-radius:10px;display:none;margin-top:10px}
-.post{background:#f6f0ff;padding:12px;border-radius:10px;margin-top:10px}
-.event{background:#f9f5ff;padding:14px;border-radius:12px;margin-top:12px;border-left:5px solid #6a4bc3}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safe Space — Anonymous Peer Support, Daily Care & Community</title>
+  <style>
+    :root {
+      --bg: #f6f4fa;
+      --surface: #ffffff;
+      --surface-soft: #fbf9fe;
+      --surface-tint: #efe9fa;
+      --ink: #1d1829;
+      --ink-muted: #5c5470;
+      --ink-subtle: #837a99;
+      --primary: #6d3ce0;
+      --primary-hover: #5829c7;
+      --primary-soft: #ede6fc;
+      --accent-pink: #e84c8a;
+      --accent-pink-soft: #fdebf2;
+      --success: #18794e;
+      --success-soft: #e6f6ee;
+      --warn: #9a5b13;
+      --warn-soft: #fef3e2;
+      --danger: #b42318;
+      --danger-soft: #fee4e2;
+      --border: #e6e0f2;
+      --shadow-sm: 0 2px 10px rgba(36, 20, 74, 0.05);
+      --shadow-md: 0 10px 28px rgba(36, 20, 74, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top left, #ece3fc 0%, var(--bg) 45%, #f9f8fc 100%);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 92px;
+    }
+
+    .app-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), #9b6bff);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 16px rgba(109, 60, 224, 0.25);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tag {
+      background: var(--surface-tint);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Desktop Tabs */
+    .desktop-nav {
+      display: none;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 760px) {
+      .desktop-nav {
+        display: flex;
+      }
+      body {
+        padding-bottom: 36px;
+      }
+      .mobile-nav {
+        display: none !important;
+      }
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-weight: 650;
+      font-size: 0.92rem;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(109, 60, 224, 0.22);
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 8px 12px;
+      z-index: 40;
+      box-shadow: 0 -6px 24px rgba(29, 24, 41, 0.08);
+    }
+
+    .mobile-nav button {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 650;
+      padding: 8px 4px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .mobile-nav button.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Layout & Cards */
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 840px) {
+      .grid-two {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      font-size: 1.18rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .small {
+      font-size: 0.82rem;
+    }
+
+    /* Notification Banner */
+    .daily-alert {
+      background: linear-gradient(120deg, #6d3ce0 0%, #8c52ff 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .daily-alert p {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    /* Wednesday & Friday Special Card */
+    .giving-banner {
+      background: linear-gradient(135deg, #fff6fa 0%, #f6efff 100%);
+      border: 1.5px solid #f0cce0;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .giving-banner.is-today {
+      border-color: var(--accent-pink);
+      box-shadow: 0 8px 24px rgba(232, 76, 138, 0.14);
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 650;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--surface-soft);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(109, 60, 224, 0.12);
+    }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      font-weight: 650;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.16s ease;
+      min-height: 44px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: #e1d6fa;
+    }
+
+    .btn-pink {
+      background: var(--accent-pink);
+      color: #fff;
+    }
+
+    .btn-pink:hover {
+      background: #d43b78;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 7px 12px;
+      font-size: 0.83rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Mood Buttons */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    @media (min-width: 520px) {
+      .mood-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .mood-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      font-weight: 650;
+      font-size: 0.86rem;
+      cursor: pointer;
+      min-height: 44px;
+      transition: all 0.15s ease;
+    }
+
+    .mood-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .mood-btn.selected {
+      background: var(--accent-pink-soft);
+      border-color: var(--accent-pink);
+      color: #b51f5b;
+      box-shadow: 0 0 0 2px rgba(232, 76, 138, 0.15);
+    }
+
+    /* Feedback & Status Boxes */
+    .feedback-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 550;
+      margin-top: 10px;
+    }
+
+    .feedback-info {
+      background: var(--primary-soft);
+      color: #3b1c8a;
+      border: 1px solid #d5c6f8;
+    }
+
+    .feedback-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #b7e4cc;
+    }
+
+    .feedback-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid #f6d59f;
+    }
+
+    .feedback-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #f9b4ae;
+    }
+
+    /* Posts & Replies */
+    .post-card {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .reply-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .reply-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      margin-top: 7px;
+    }
+
+    .reply-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .reply-form input {
+      flex: 1;
+      min-height: 40px;
+      padding: 8px 11px;
+      font-size: 0.88rem;
+    }
+
+    /* Week Preview Pills */
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .day-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .day-pill.today {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .day-pill strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 3px;
+    }
+
+    /* Event Cards */
+    .event-card {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .event-card h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .event-meta {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .photo-preview {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+  </style>
 </head>
 <body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">💜</div>
+        <div>
+          <h1 id="appTitle">Safe Space</h1>
+          <p id="appSubtitle">A calm, zero-judgement place to breathe, express yourself, and support others</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill-tag" id="userBadge">Guest • Kenya</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="openProfileBtn">Language &amp; County</button>
+      </div>
+    </header>
 
-<div class="top">
-<div style="font-size:50px">💜</div>
-<h1>Safe Space</h1>
-<p>You are not alone. A safe, calm place for Kenyans who are feeling mentally not okay.</p>
-<p>100% Free | No Judgement | All 47 Counties</p>
-<button onclick="document.getElementById('start').scrollIntoView({behavior:'smooth'})">Enter My Safe Space</button>
-</div>
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Main sections">
+      <button type="button" class="nav-btn active" data-tab="home">Home &amp; Daily Care</button>
+      <button type="button" class="nav-btn" data-tab="vent">Anonymous Vent &amp; Kindness</button>
+      <button type="button" class="nav-btn" data-tab="notebook">Daily Notebook</button>
+      <button type="button" class="nav-btn" data-tab="events">Events &amp; Giving</button>
+    </nav>
 
-<div class="box">
+    <!-- Daily Activity & Notification Banner -->
+    <section class="daily-alert" aria-live="polite">
+      <div style="max-width: 680px;">
+        <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.9; font-weight: 700;" id="todayBannerLabel">
+          Today's Daily Activity
+        </div>
+        <div style="font-size: 1.08rem; font-weight: 750; margin-top: 2px;" id="todayActivityTitle">Loading today's activity...</div>
+        <p id="todayActivityDesc"></p>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-light btn-sm" id="enableNotifyBtn">🔔 Daily Reminder</button>
+        <button type="button" class="btn btn-light btn-sm" id="completeActivityBtn">✓ Mark Done</button>
+      </div>
+    </section>
 
-<div class="card">
-<h2>How it works</h2>
-<p>1. Tell us how you feel<br>2. Get a calming activity<br>3. Vent, write, or join an event near you</p>
-<p><b>Breathe with me:</b> In 4 seconds, Hold 4, Out 4. You are safe here.</p>
-</div>
+    <!-- TAB 1: HOME & DAILY CARE -->
+    <main id="tab-home">
+      <div class="grid-two">
+        <div>
+          <!-- Welcome / Profile & Language / County Setup -->
+          <section class="card" id="profileCard">
+            <div class="card-header">
+              <div>
+                <h2 id="welcomeHeading">Welcome to Safe Space 💜</h2>
+                <p class="muted" id="welcomeSubtext">Express how you feel in the language that feels most natural to you. You are not alone here.</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="toggleSetupBtn">Edit Profile</button>
+            </div>
 
-<div class="card" id="start">
-<h2>1. Create Your Safe Space</h2>
-<label>Your Name / Nickname</label>
-<input id="userName" placeholder="e.g. Katra">
-<label>Language</label>
-<select id="userLang"><option>English</option><option>Kiswahili</option><option>Sheng</option><option>Kikuyu</option><option>Luo</option><option>Luhya</option><option>Kamba</option><option>Kalenjin</option><option>Kisii</option><option>Meru</option><option>Somali</option><option>Other</option></select>
-<label>Which COUNTY are you in?</label>
-<select id="userCounty" onchange="showEvents()"><option>Nairobi</option><option>Mombasa</option><option>Kisumu</option><option>Nakuru</option><option>Kiambu</option><option>Kakamega</option><option>Uasin Gishu</option><option>Nyeri</option><option>Machakos</option><option>Meru</option><option>Other</option></select>
-<p id="welcomeText" style="font-weight:bold;color:#6a4bc3"></p>
-<button class="main" onclick="createSpace()">Create My Safe Space</button>
-</div>
+            <div id="setupFields">
+              <div class="field">
+                <label for="nameInput">Your Name or Nickname</label>
+                <input type="text" id="nameInput" placeholder="Type your name or nickname (optional)" />
+              </div>
 
-<div class="card">
-<h2>2. How are you feeling?</h2>
-<button class="moodbtn" onclick="setMood('Empty')">Empty</button>
-<button class="moodbtn" onclick="setMood('Anxious')">Anxious</button>
-<button class="moodbtn" onclick="setMood('Okay')">Okay</button>
-<button class="moodbtn" onclick="setMood('Good')">Good</button>
-<div id="moodMsg" class="msg"></div>
-</div>
+              <div class="field">
+                <label for="languageSelect">Best Language to Express Your Feelings</label>
+                <select id="languageSelect"></select>
+              </div>
 
-<div class="card">
-<h2>Today's Activity</h2>
-<p><b>Cook / make tea for yourself like you love yourself.</b><br>Small steps count. You do not have to do it perfectly.</p>
-<button class="main" onclick="document.getElementById('actMsg').style.display='block'">I did it - even a little counts</button>
-<div id="actMsg" class="msg">Proud of you! Even 1% counts. You did something today.</div>
-</div>
+              <div class="field hidden" id="customLanguageWrap">
+                <label for="customLanguageInput">Type Your Preferred Language</label>
+                <input type="text" id="customLanguageInput" placeholder="e.g., Kimeru, Taita, Luganda, Kikuyu..." />
+              </div>
 
-<div class="card">
-<h2>Notebook Day</h2>
-<p>Write how you feel. Keep it or let it go - your choice.</p>
-<textarea id="noteText" rows="4" placeholder="Write how you feel..."></textarea>
-<button class="main" onclick="saveNote()">Keep it</button>
-<div id="noteMsg" class="msg">Saved! Only you can see it.</div>
-<div id="savedNotes"></div>
-</div>
+              <div class="field">
+                <label for="countySelect">County / Location</label>
+                <select id="countySelect"></select>
+              </div>
 
-<div class="card">
-<h2>Vent - No Judgement</h2>
-<p>Type how you feel. Posts stay even if you refresh.</p>
-<textarea id="ventText" rows="3" placeholder="Write how you feel..."></textarea>
-<button class="main pink" onclick="postVent()">Post Anonymously</button>
-<div id="ventList"></div>
-</div>
+              <button type="button" class="btn btn-primary btn-block" id="saveProfileBtn">Enter My Safe Space</button>
+            </div>
 
-<div class="card">
-<h2>Give Food - What to Eat?</h2>
-<p>Give 1 plate / mandazi / soda to someone hungry in your area.</p>
-<button class="main" onclick="document.getElementById('foodMsg').style.display='block'">I want to give</button>
-<div id="foodMsg" class="msg">Thank you for giving! You made someone's day.</div>
-</div>
+            <div id="profileSavedMsg" class="feedback-box feedback-success hidden"></div>
+          </section>
 
-<div class="card">
-<h2>Events - County Only</h2>
-<p>Only shows events in <b id="countyLabel">Nairobi</b>. Free, safe, no pressure.</p>
-<div id="eventsList"></div>
-</div>
+          <!-- Mood Check-In -->
+          <section class="card">
+            <h2>How are you feeling right now?</h2>
+            <p class="muted small">Tap how you feel—no right or wrong answer. Your choice is reflected across your space.</p>
+            <div class="mood-grid" id="moodButtons">
+              <button type="button" class="mood-btn" data-mood="Empty">🌫️ Empty</button>
+              <button type="button" class="mood-btn" data-mood="Anxious">💓 Anxious</button>
+              <button type="button" class="mood-btn" data-mood="Okay">🙂 Okay</button>
+              <button type="button" class="mood-btn" data-mood="Good">☀️ Good</button>
+              <button type="button" class="mood-btn" data-mood="Heavy">🌧️ Heavy</button>
+              <button type="button" class="mood-btn" data-mood="Hopeful">🌱 Hopeful</button>
+            </div>
+            <div id="moodResponse" class="feedback-box feedback-info">
+              Pick a feeling above to receive a gentle note for right now.
+            </div>
+          </section>
 
-<div class="card" style="text-align:center">
-<h2>About Safe Space</h2>
-<p>Built in Kenya, for Kenya. By <b>Katra Codes</b> - a young developer who believes no one should feel alone.</p>
-<p>Need help now? Talk to someone you trust. You matter.</p>
-</div>
+          <!-- Wednesday & Friday Giving Spotlight -->
+          <section class="giving-banner" id="wedFriCard">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span class="chip" id="wedFriBadge">Wednesday &amp; Friday Kindness</span>
+              <span class="small muted" id="givingCountLabel">0 acts of giving logged</span>
+            </div>
+            <h3 style="margin-top: 10px; font-size: 1.08rem;">Give Whatever You Can Afford to Someone Hungry or Kids Nearby</h3>
+            <p class="muted small" style="margin-top: 4px;">
+              Especially on <strong>Wednesdays</strong> and <strong>Fridays</strong>, share anything small you can afford—a mandazi, warm tea, fruit, clean water, a snack for children, or a plate of food. Even a tiny gesture matters.
+            </p>
+            <div class="field" style="margin-top: 12px;">
+              <label for="givingInput">What can you share or what did you give?</label>
+              <input type="text" id="givingInput" placeholder="e.g., 2 mandazis and tea for a child near the stage, or fruit..." />
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-pink btn-sm" id="logGivingBtn">❤️ Log Act of Giving</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="goEventsGivingBtn">See Giving &amp; Local Events →</button>
+            </div>
+            <div id="givingFeedback" class="feedback-box feedback-success hidden"></div>
+          </section>
+        </div>
 
-</div>
+        <!-- Right Column: All 7 Days Schedule & Quick Summary -->
+        <div>
+          <section class="card">
+            <h2>Every Day Gets a New Activity</h2>
+            <p class="muted small">Each day brings a fresh, gentle prompt. Tap any day to preview its activity.</p>
+            <div class="week-strip" id="weekStrip"></div>
+            <div id="previewDayBox" class="feedback-box feedback-info" style="margin-top: 14px;"></div>
+          </section>
 
-<script>
-function createSpace(){
-var n=document.getElementById('userName').value;
-if(n===""){n="friend";}
-document.getElementById('welcomeText').innerHTML="Hi "+n+"! Welcome back to your Safe Space. You are safe here.";
-showEvents();
-}
-function setMood(m){
-var msg="";
-if(m==="Empty"){msg="It is okay to feel empty. You do not have to fix it today. Just breathe. You are safe here.";}
-if(m==="Anxious"){msg="You are safe here. Breathe in 4, hold 4, out 4. You are doing so well.";}
-if(m==="Okay"){msg="Okay is enough. You do not have to be perfect today. Okay is a win.";}
-if(m==="Good"){msg="I am so happy you are feeling good! Hold onto this feeling. You deserve this.";}
-var el=document.getElementById('moodMsg');
-el.innerHTML=msg; el.style.display='block';
-}
-function saveNote(){
-var t=document.getElementById('noteText').value;
-if(t===""){alert("Please write something first");return;}
-var notes=JSON.parse(localStorage.getItem('notes')||"[]");
-notes.push(t);
-localStorage.setItem('notes',JSON.stringify(notes));
-document.getElementById('noteMsg').style.display='block';
-document.getElementById('noteText').value="";
-showNotes();
-}
-function showNotes(){
-var notes=JSON.parse(localStorage.getItem('notes')||"[]");
-var html="";
-for(var i=0;i<notes.length;i++){html=html+"<div class='post'>"+notes[i]+"</div>";}
-document.getElementById('savedNotes').innerHTML=html;
-}
-function postVent(){
-var t=document.getElementById('ventText').value;
-if(t===""){alert("Please write something first");return;}
-var v=JSON.parse(localStorage.getItem('vents')||"[]");
-v.unshift(t);
-localStorage.setItem('vents',JSON.stringify(v));
-document.getElementById('ventText').value="";
-showVents();
-}
-function showVents(){
-var v=JSON.parse(localStorage.getItem('vents')||"[]");
-var html="";
-if(v.length===0){html="<p>No vents yet. Be the first to share.</p>";}
-for(var i=0;i<v.length;i++){html=html+"<div class='post'><b>Anonymous:</b> "+v[i]+"</div>";}
-document.getElementById('ventList').innerHTML=html;
-}
-function showEvents(){
-var c=document.getElementById('userCounty').value;
-document.getElementById('countyLabel').innerHTML=c;
-var html="";
-if(c==="Nairobi"){html="<div class='event'><b>Free Art Day</b><br>Where: Nairobi Art Centre, Westlands<br>When: Sat 10am-12pm<br>Draw, paint, or just sit and talk. FREE.</div><div class='event'><b>Free Tea + Talk</b><br>Where: All Nations Church, Ngong Rd<br>When: Sat 10am<br>Just show up. Tea provided.</div><div class='event'><b>Community Clean-up</b><br>Where: Koinange Street<br>When: Sun 9am-11am<br>Walk, clean, eat, feel good.</div>";}
-else if(c==="Mombasa"){html="<div class='event'><b>Beach Walk + Talk</b><br>Where: Nyali Beach<br>When: Sat 8am-10am<br>Walk, breathe, talk. Free.</div>";}
-else if(c==="Kisumu"){html="<div class='event'><b>Lakeside Chill</b><br>Where: Dunga Beach<br>When: Sat 10am-12pm<br>Sit by the lake, talk, relax.</div>";}
-else if(c==="Nakuru"){html="<div class='event'><b>Park Walk</b><br>Where: Lake Nakuru Viewpoint<br>When: Sat 9am-11am<br>Nature walk + talk.</div>";}
-else if(c==="Kiambu"){html="<div class='event'><b>Tea + Talk</b><br>Where: Kiambu Town Hall<br>When: Sat 10am<br>Free tea, no judgement.</div>";}
-else{html="<div class='event'><b>Online Safe Space Chat</b><br>Where: Online - WhatsApp<br>When: Every Sat 7pm<br>Join online from anywhere in Kenya.</div>";}
-document.getElementById('eventsList').innerHTML=html;
-}
-showNotes(); showVents(); showEvents();
-</script>
+          <section class="card">
+            <h2>Need Immediate Support?</h2>
+            <p class="muted small">If things feel overwhelming, free confidential help is available in Kenya:</p>
+            <ul style="list-style: none; margin-top: 10px; display: grid; gap: 8px; font-size: 0.9rem;">
+              <li>📞 <strong>Befrienders Kenya:</strong> <code>0722 178 177</code> (Free confidential listening)</li>
+              <li>📞 <strong>Kenya Red Cross Toll-Free:</strong> <code>1199</code></li>
+              <li>📞 <strong>Childline Kenya (Kids &amp; Youth):</strong> <code>116</code> (24/7 Free)</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: ANONYMOUS VENT & KINDNESS -->
+    <section id="tab-vent" class="hidden">
+      <div class="card">
+        <h2>Post Anonymously — No Judgement</h2>
+        <p class="muted small">
+          Write what you are going through in your own words and preferred language. Others can tap <strong>"I feel this too"</strong> or leave kind replies. Mean, insulting, or abusive words are automatically blocked.
+        </p>
+
+        <div class="field" style="margin-top: 12px;">
+          <label for="ventTextarea">What is on your heart today?</label>
+          <textarea id="ventTextarea" placeholder="Share what you're going through anonymously..."></textarea>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">
+          <span class="small muted">Posted as <strong>Anonymous</strong> • Language: <span id="ventLangLabel">English</span></span>
+          <button type="button" class="btn btn-primary" id="postVentBtn">Post Anonymously</button>
+        </div>
+
+        <div id="ventAlert" class="feedback-box hidden"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Community Vent &amp; Kind Replies</h2>
+            <p class="muted small">Respond with warmth, solidarity, and kindness.</p>
+          </div>
+          <select id="ventFilterSelect" style="max-width: 190px;">
+            <option value="ALL">All Feelings</option>
+            <option value="Empty">Empty</option>
+            <option value="Anxious">Anxious</option>
+            <option value="Okay">Okay</option>
+            <option value="Good">Good</option>
+            <option value="Heavy">Heavy</option>
+            <option value="Hopeful">Hopeful</option>
+          </select>
+        </div>
+        <div id="ventFeed"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DAILY NOTEBOOK -->
+    <section id="tab-notebook" class="hidden">
+      <div class="card">
+        <h2>Everyday Feeling Notebook</h2>
+        <p class="muted small">
+          Write your daily feelings here—or write on real paper, snap a photo to attach if you want, and either <strong>Keep</strong> it privately in your browser or <strong>Let It Go</strong>.
+        </p>
+
+        <div class="field" style="margin-top: 12px;">
+          <label for="notebookDate">Date</label>
+          <input type="date" id="notebookDate" />
+        </div>
+
+        <div class="field">
+          <label for="notebookTextarea">Your Everyday Feeling Entry</label>
+          <textarea id="notebookTextarea" placeholder="How did today really feel? Write freely..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="notebookPhotoInput">Optional: Attach a Photo of Your Handwritten Page</label>
+          <input type="file" id="notebookPhotoInput" accept="image/*" />
+          <img id="notebookPhotoPreview" class="photo-preview hidden" alt="Preview of attached paper note" />
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="button" class="btn btn-primary" id="saveNotebookBtn">💾 Keep Entry</button>
+          <button type="button" class="btn btn-ghost" id="letItGoBtn">🍃 Let It Go (Clear Draft)</button>
+        </div>
+
+        <div id="notebookFeedback" class="feedback-box hidden"></div>
+      </div>
+
+      <div class="card">
+        <h2>Saved Notebook Entries</h2>
+        <p class="muted small">Stored privately on this device.</p>
+        <div id="notebookList" style="margin-top: 10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EVENTS & GIVING -->
+    <section id="tab-events" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Real Local Events, Support &amp; Places Nearby</h2>
+            <p class="muted small">Filter by county or add a real community event, walk, clean-up, or support group you know about.</p>
+          </div>
+          <select id="eventCountyFilter" style="max-width: 220px;"></select>
+        </div>
+
+        <div id="eventsList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Post a Real Activity, Event, or Safe Place Nearby</h2>
+        <p class="muted small">Share a real event or place people can visit.</p>
+
+        <div class="field" style="margin-top: 12px;">
+          <label for="newEventTitle">Event or Activity Name</label>
+          <input type="text" id="newEventTitle" placeholder="e.g., Saturday Morning Park Walk & Peer Talk" />
+        </div>
+
+        <div class="field">
+          <label for="newEventCounty">County</label>
+          <select id="newEventCounty"></select>
+        </div>
+
+        <div class="field">
+          <label for="newEventPlace">Where &amp; When</label>
+          <input type="text" id="newEventPlace" placeholder="e.g., Central Park / Local Library • Saturdays 9:00 AM • Free" />
+        </div>
+
+        <div class="field">
+          <label for="newEventDesc">Details</label>
+          <textarea id="newEventDesc" placeholder="What happens there, who it's for, and any contact or entry notes..."></textarea>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="addEventBtn">+ Publish Event / Place</button>
+        <div id="eventFormMsg" class="feedback-box hidden"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button type="button" class="active" data-tab="home">
+      <span>🏠</span>
+      <span>Home</span>
+    </button>
+    <button type="button" data-tab="vent">
+      <span>💬</span>
+      <span>Vent</span>
+    </button>
+    <button type="button" data-tab="notebook">
+      <span>📓</span>
+      <span>Notebook</span>
+    </button>
+    <button type="button" data-tab="events">
+      <span>📍</span>
+      <span>Events</span>
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "safespace_v2_data";
+
+      const LANGUAGES = [
+        "English", "Kiswahili", "Sheng", "Kikuyu", "Dholuo", "Luhya", "Kikamba",
+        "Kalenjin", "Ekegusii", "Kimeru", "Somali", "Maasai", "Turkana", "Pokot",
+        "Samburu", "Borana", "Teso", "Embu", "Taita", "Giriama", "Mijikenda",
+        "Rendille", "Gabra", "Sabaot", "Kuria", "Suba", "Ormo / Oromo", "Amharic",
+        "Arabic", "French", "Spanish", "Portuguese", "Hausa", "Yoruba", "Igbo",
+        "Zulu", "Xhosa", "Luganda", "Kinyarwanda", "Kirundi", "Hindi", "Bengali",
+        "Urdu", "Mandarin Chinese", "Cantonese", "Japanese", "Korean", "German",
+        "Italian", "Russian", "Turkish", "Tagalog", "Indonesian", "Other (Type below)"
+      ];
+
+      const COUNTIES = [
+        "All Counties", "Nairobi", "Mombasa", "Kisumu", "Nakuru", "Kiambu", "Uasin Gishu",
+        "Machakos", "Kilifi", "Nyeri", "Kakamega", "Bungoma", "Meru", "Kisii",
+        "Kajiado", "Kwale", "Taita-Taveta", "Garissa", "Wajir", "Mandera", "Marsabit",
+        "Isiolo", "Tharaka-Nithi", "Embu", "Kitui", "Makueni", "Nyandarua",
+        "Kirinyaga", "Murang'a", "Turkana", "West Pokot", "Samburu", "Trans Nzoia",
+        "Elgeyo-Marakwet", "Nandi", "Baringo", "Laikipia", "Narok", "Kericho",
+        "Bomet", "Vihiga", "Busia", "Siaya", "Homa Bay", "Migori", "Nyamira",
+        "Tana River", "Lamu", "Other"
+      ];
+
+      const DAILY_ACTIVITIES = {
+        0: {
+          day: "Sunday",
+          title: "Quiet Reset & Gentle Planning for the Week",
+          desc: "Set one small, realistic intention for tomorrow. No pressure to fix everything today."
+        },
+        1: {
+          day: "Monday",
+          title: "Cook or Make Warm Tea / Drink for Yourself Like You Care",
+          desc: "Take 10 unhurried minutes to prepare something warm or nourishing just for you."
+        },
+        2: {
+          day: "Tuesday",
+          title: "Step Outside for 10 Minutes of Fresh Air or Sunlight",
+          desc: "Walk slowly near your compound, garden, or street and notice three things around you."
+        },
+        3: {
+          day: "Wednesday",
+          title: "Wednesday Giving Day: Share Anything Small You Can Afford",
+          desc: "Give a mandazi, tea, fruit, water, or a snack to someone hungry or children nearby if you are able."
+        },
+        4: {
+          day: "Thursday",
+          title: "Unload One Heavy Thought Into Your Notebook or Vent Wall",
+          desc: "Put words to what has been sitting quietly in your chest so you don't carry it alone."
+        },
+        5: {
+          day: "Friday",
+          title: "Friday Kindness & Giving Day: Reach Out or Share a Small Bite",
+          desc: "Offer a small bite or drink to someone in need nearby, or send a kind check-in message."
+        },
+        6: {
+          day: "Saturday",
+          title: "Rest Your Mind & Do One Low-Pressure Activity",
+          desc: "Listen to music you love, sketch, rest your eyes, or join a free community activity if you feel up to it."
+        }
+      };
+
+      const MOOD_MESSAGES = {
+        Empty: "Feeling numb or empty doesn't mean you are broken. Even sitting quietly here is enough for right now.",
+        Anxious: "Take a slow breath in for 4 seconds, hold for 4, and breathe out for 6. You don't have to solve the whole week in this minute.",
+        Okay: "Okay is a solid place to stand. Notice what helped bring you to okay today.",
+        Good: "Glad you're feeling good today. Hold onto that steadiness—and share warmth if you have extra to give.",
+        Heavy: "When everything feels heavy, shrink your goal to the next small step. You are allowed to go slow.",
+        Hopeful: "Even a small spark of hope counts. Keep tending to it gently."
+      };
+
+      const BLOCKED_WORDS = [
+        "stupid", "idiot", "dumb", "loser", "worthless", "kill yourself", "kys",
+        "shut up", "pathetic", "trash", "ugly", "moron", "fool", "nobody likes you"
+      ];
+
+      const INITIAL_EVENTS = [
+        {
+          id: "ev-1",
+          title: "Africa Yoga Project — Free Community Yoga & Wellness",
+          county: "Nairobi",
+          place: "Diamond Plaza, 4th Floor, Masari Rd, Parklands • Saturdays 10:00 AM",
+          desc: "Open community yoga and wellness session welcoming beginners and anyone seeking calm movement and connection.",
+          going: false
+        },
+        {
+          id: "ev-2",
+          title: "Kamili Mental Health — Free Community Clinic & Support",
+          county: "Nairobi",
+          place: "Lower Kabete Dispensary & Partner Clinics • Contact: +254 700 327 701",
+          desc: "Free mental health screening, counseling, and ongoing peer support sessions.",
+          going: false
+        },
+        {
+          id: "ev-3",
+          title: "Amani Counselling Centre — Peer & Family Support",
+          county: "Mombasa",
+          place: "Mombasa Trade Centre, Nkrumah Rd • Contact: +254 723 647 768",
+          desc: "Supportive counseling and group spaces for emotional wellbeing and life stress.",
+          going: false
+        },
+        {
+          id: "ev-4",
+          title: "TINADA Youth & Community Wellness Circle",
+          county: "Kisumu",
+          place: "Kisumu County • Contact: +254 724 018 799",
+          desc: "Youth-friendly support circles, mentoring, and community wellbeing activities.",
+          going: false
+        },
+        {
+          id: "ev-5",
+          title: "PDO Kenya Monthly Mental Health Support Group",
+          county: "Nakuru",
+          place: "Nakuru County • Contact: +254 774 354 618",
+          desc: "Community-led support group focused on shared understanding, recovery, and local care.",
+          going: false
+        }
+      ];
+
+      const INITIAL_VENTS = [
+        {
+          id: "v-1",
+          author: "Anonymous",
+          mood: "Heavy",
+          language: "English",
+          text: "I've been trying to hold everything together for weeks and feel exhausted even when I haven't done much today.",
+          relates: 7,
+          userRelated: false,
+          replies: [
+            { id: "r-1", text: "You are not lazy for feeling tired when your mind is working overtime. Be gentle with yourself tonight." }
+          ]
+        },
+        {
+          id: "v-2",
+          author: "Anonymous",
+          mood: "Anxious",
+          language: "Kiswahili",
+          text: "Wakati mwingine moyo unadunda haraka bila sababu maalum na najihisi peke yangu.",
+          relates: 5,
+          userRelated: false,
+          replies: [
+            { id: "r-2", text: "Pole sana. Hujapweke—wengi wetu tunaelewa hisia hiyo. Pumua polepole." }
+          ]
+        }
+      ];
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              profile: {
+                name: parsed.profile?.name || "",
+                language: parsed.profile?.language || "English",
+                customLanguage: parsed.profile?.customLanguage || "",
+                county: parsed.profile?.county || "Nairobi",
+                mood: parsed.profile?.mood || ""
+              },
+              completedDays: parsed.completedDays || [],
+              givings: parsed.givings || [],
+              vents: Array.isArray(parsed.vents) && parsed.vents.length ? parsed.vents : INITIAL_VENTS,
+              notebook: parsed.notebook || [],
+              events: Array.isArray(parsed.events) && parsed.events.length ? parsed.events : INITIAL_EVENTS
+            };
+          }
+        } catch (e) {
+          console.warn("Storage read error:", e);
+        }
+        return {
+          profile: { name: "", language: "English", customLanguage: "", county: "Nairobi", mood: "" },
+          completedDays: [],
+          givings: [],
+          vents: INITIAL_VENTS,
+          notebook: [],
+          events: INITIAL_EVENTS
+        };
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.warn("Storage save error:", e);
+        }
+      }
+
+      function getEffectiveLanguage() {
+        if (state.profile.language === "Other (Type below)" && state.profile.customLanguage.trim()) {
+          return state.profile.customLanguage.trim();
+        }
+        return state.profile.language || "English";
+      }
+
+      function containsMeanWords(text) {
+        const lower = text.toLowerCase();
+        return BLOCKED_WORDS.some((w) => lower.includes(w));
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Populate Select Dropdowns
+      const langSelect = document.getElementById("languageSelect");
+      LANGUAGES.forEach((lang) => {
+        const opt = document.createElement("option");
+        opt.value = lang;
+        opt.textContent = lang;
+        langSelect.appendChild(opt);
+      });
+
+      const countySelect = document.getElementById("countySelect");
+      const eventCountyFilter = document.getElementById("eventCountyFilter");
+      const newEventCounty = document.getElementById("newEventCounty");
+
+      COUNTIES.forEach((c) => {
+        if (c !== "All Counties") {
+          const o1 = document.createElement("option");
+          o1.value = c;
+          o1.textContent = c;
+          countySelect.appendChild(o1);
+
+          const o3 = document.createElement("option");
+          o3.value = c;
+          o3.textContent = c;
+          newEventCounty.appendChild(o3);
+        }
+        const o2 = document.createElement("option");
+        o2.value = c;
+        o2.textContent = c;
+        eventCountyFilter.appendChild(o2);
+      });
+
+      // Navigation Switching
+      const tabs = ["home", "vent", "notebook", "events"];
+      function switchTab(tabName) {
+        if (!tabs.includes(tabName)) return;
+        tabs.forEach((t) => {
+          document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+        });
+        document.querySelectorAll(".nav-btn, .mobile-nav button").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll(".nav-btn, .mobile-nav button").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById("goEventsGivingBtn").addEventListener("click", () => switchTab("events"));
+
+      // Daily Activity Setup
+      const todayIdx = new Date().getDay();
+      const todayKey = new Date().toISOString().slice(0, 10) + "-" + todayIdx;
+
+      function renderDailyActivity() {
+        const act = DAILY_ACTIVITIES[todayIdx];
+        document.getElementById("todayBannerLabel").textContent = `Today's Activity • ${act.day}`;
+        document.getElementById("todayActivityTitle").textContent = act.title;
+        document.getElementById("todayActivityDesc").textContent = act.desc;
+
+        const doneBtn = document.getElementById("completeActivityBtn");
+        const isDone = state.completedDays.includes(todayKey);
+        doneBtn.textContent = isDone ? "✓ Completed Today" : "✓ Mark Done";
+
+        const strip = document.getElementById("weekStrip");
+        strip.innerHTML = "";
+        [1, 2, 3, 4, 5, 6, 0].forEach((dIdx) => {
+          const item = DAILY_ACTIVITIES[dIdx];
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "day-pill" + (dIdx === todayIdx ? " today" : "");
+          pill.innerHTML = `<strong>${escapeHtml(item.day)}${dIdx === todayIdx ? " (Today)" : ""}</strong><span>${escapeHtml(item.title)}</span>`;
+          pill.addEventListener("click", () => {
+            document.getElementById("previewDayBox").textContent = `${item.day}: ${item.title} — ${item.desc}`;
+          });
+          strip.appendChild(pill);
+        });
+
+        document.getElementById("previewDayBox").textContent = `${act.day} (Today): ${act.title} — ${act.desc}`;
+
+        // Wednesday & Friday special highlight
+        const wedFriCard = document.getElementById("wedFriCard");
+        const wedFriBadge = document.getElementById("wedFriBadge");
+        const isWedOrFri = todayIdx === 3 || todayIdx === 5;
+        wedFriCard.classList.toggle("is-today", isWedOrFri);
+        wedFriBadge.textContent = isWedOrFri
+          ? `Today is ${act.day} — Special Giving Day`
+          : "Wednesday & Friday Kindness";
+        document.getElementById("givingCountLabel").textContent = `${state.givings.length} act(s) of giving logged`;
+      }
+
+      document.getElementById("completeActivityBtn").addEventListener("click", () => {
+        if (!state.completedDays.includes(todayKey)) {
+          state.completedDays.push(todayKey);
+          saveState();
+        }
+        renderDailyActivity();
+        const box = document.getElementById("moodResponse");
+        box.className = "feedback-box feedback-success";
+        box.textContent = "Proud of you. Even a small step today counts.";
+      });
+
+      document.getElementById("enableNotifyBtn").addEventListener("click", async () => {
+        const act = DAILY_ACTIVITIES[todayIdx];
+        if (!("Notification" in window)) {
+          alert(`Today's Activity (${act.day}): ${act.title}`);
+          return;
+        }
+        if (Notification.permission === "granted") {
+          new Notification(`Safe Space • ${act.day} Activity`, { body: act.title });
+          return;
+        }
+        const perm = await Notification.requestPermission();
+        if (perm === "granted") {
+          new Notification(`Safe Space • ${act.day} Activity`, { body: act.title });
+        } else {
+          alert(`Daily Reminder (${act.day}): ${act.title}`);
+        }
+      });
+
+      // Profile, Language & County
+      function syncProfileUI() {
+        document.getElementById("nameInput").value = state.profile.name || "";
+        document.getElementById("languageSelect").value = state.profile.language || "English";
+        document.getElementById("customLanguageInput").value = state.profile.customLanguage || "";
+        document.getElementById("countySelect").value = state.profile.county || "Nairobi";
+        document.getElementById("customLanguageWrap").classList.toggle(
+          "hidden",
+          state.profile.language !== "Other (Type below)"
+        );
+
+        const effLang = getEffectiveLanguage();
+        const displayName = state.profile.name.trim() ? state.profile.name.trim() : "Friend";
+        document.getElementById("userBadge").textContent = `${displayName} • ${effLang} • ${state.profile.county}`;
+        document.getElementById("welcomeHeading").textContent = state.profile.name.trim()
+          ? `Hi ${state.profile.name.trim()}, welcome to your Safe Space 💜`
+          : "Welcome to Safe Space 💜";
+        document.getElementById("ventLangLabel").textContent = effLang;
+
+        // Mood buttons
+        document.querySelectorAll(".mood-btn").forEach((b) => {
+          b.classList.toggle("selected", b.dataset.mood === state.profile.mood);
+        });
+        if (state.profile.mood && MOOD_MESSAGES[state.profile.mood]) {
+          const box = document.getElementById("moodResponse");
+          box.className = "feedback-box feedback-info";
+          box.textContent = `Feeling ${state.profile.mood}: ${MOOD_MESSAGES[state.profile.mood]}`;
+        }
+      }
+
+      langSelect.addEventListener("change", () => {
+        document.getElementById("customLanguageWrap").classList.toggle(
+          "hidden",
+          langSelect.value !== "Other (Type below)"
+        );
+      });
+
+      document.getElementById("saveProfileBtn").addEventListener("click", () => {
+        state.profile.name = document.getElementById("nameInput").value.trim();
+        state.profile.language = langSelect.value;
+        state.profile.customLanguage = document.getElementById("customLanguageInput").value.trim();
+        state.profile.county = countySelect.value;
+        saveState();
+        syncProfileUI();
+        renderEvents();
+
+        const msg = document.getElementById("profileSavedMsg");
+        msg.classList.remove("hidden");
+        msg.textContent = `Saved. Your space is set to ${getEffectiveLanguage()} in ${state.profile.county}.`;
+      });
+
+      document.getElementById("toggleSetupBtn").addEventListener("click", () => {
+        document.getElementById("setupFields").classList.toggle("hidden");
+      });
+
+      document.getElementById("openProfileBtn").addEventListener("click", () => {
+        switchTab("home");
+        document.getElementById("setupFields").classList.remove("hidden");
+        document.getElementById("profileCard").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Mood Buttons
+      document.querySelectorAll(".mood-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mood = btn.dataset.mood;
+          state.profile.mood = mood;
+          saveState();
+          syncProfileUI();
+        });
+      });
+
+      // Wednesday & Friday Giving Log
+      document.getElementById("logGivingBtn").addEventListener("click", () => {
+        const input = document.getElementById("givingInput");
+        const val = input.value.trim();
+        const fb = document.getElementById("givingFeedback");
+        if (!val) {
+          fb.className = "feedback-box feedback-warn";
+          fb.classList.remove("hidden");
+          fb.textContent = "Write what small thing you gave or plan to share today (even a mandazi or water counts).";
+          return;
+        }
+        state.givings.unshift({ text: val, date: new Date().toLocaleDateString() });
+        saveState();
+        input.value = "";
+        fb.className = "feedback-box feedback-success";
+        fb.classList.remove("hidden");
+        fb.textContent = `Thank you for caring: "${val}". Even a small act of generosity brightens a life.`;
+        renderDailyActivity();
+      });
+
+      // Vent Wall & Kind Replies
+      function renderVents() {
+        const filter = document.getElementById("ventFilterSelect").value;
+        const feed = document.getElementById("ventFeed");
+        const list = filter === "ALL" ? state.vents : state.vents.filter((v) => v.mood === filter);
+
+        if (!list.length) {
+          feed.innerHTML = `<p class="muted small" style="margin-top: 10px;">No anonymous posts under this filter yet.</p>`;
+          return;
+        }
+
+        feed.innerHTML = list
+          .map((v) => {
+            const repliesHtml = (v.replies || [])
+              .map((r) => `<div class="reply-item">💜 <strong>Kind Reply:</strong> ${escapeHtml(r.text)}</div>`)
+              .join("");
+
+            return `
+              <article class="post-card" data-vent-id="${escapeHtml(v.id)}">
+                <div class="post-meta">
+                  <strong>Anonymous</strong>
+                  <span class="chip">${escapeHtml(v.mood || "Feeling")}</span>
+                  <span class="chip">${escapeHtml(v.language || "English")}</span>
+                </div>
+                <p style="font-size: 0.96rem;">${escapeHtml(v.text)}</p>
+                <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" class="btn btn-secondary btn-sm relate-btn">
+                    🤍 I feel this too (${v.relates || 0})
+                  </button>
+                </div>
+                <div class="reply-box">
+                  <div class="small muted"><strong>Supportive Replies</strong> (kind words only)</div>
+                  ${repliesHtml}
+                  <div class="reply-form">
+                    <input type="text" class="reply-input" placeholder="Write a kind, supportive reply..." />
+                    <button type="button" class="btn btn-primary btn-sm send-reply-btn">Reply</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        feed.querySelectorAll(".relate-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.closest(".post-card").dataset.ventId;
+            const item = state.vents.find((x) => x.id === id);
+            if (!item) return;
+            item.relates = (item.relates || 0) + (item.userRelated ? -1 : 1);
+            item.userRelated = !item.userRelated;
+            saveState();
+            renderVents();
+          });
+        });
+
+        feed.querySelectorAll(".send-reply-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const card = btn.closest(".post-card");
+            const input = card.querySelector(".reply-input");
+            const text = input.value.trim();
+            if (!text) {
+              alert("Please write a kind reply first.");
+              return;
+            }
+            if (containsMeanWords(text)) {
+              alert("Mean or hurtful words are not allowed here. Please share kind or supportive words.");
+              return;
+            }
+            const item = state.vents.find((x) => x.id === card.dataset.ventId);
+            if (!item) return;
+            item.replies = item.replies || [];
+            item.replies.push({ id: "r-" + Date.now(), text });
+            saveState();
+            input.value = "";
+            renderVents();
+          });
+        });
+      }
+
+      document.getElementById("postVentBtn").addEventListener("click", () => {
+        const ta = document.getElementById("ventTextarea");
+        const text = ta.value.trim();
+        const alertBox = document.getElementById("ventAlert");
+
+        if (!text) {
+          alertBox.className = "feedback-box feedback-warn";
+          alertBox.classList.remove("hidden");
+          alertBox.textContent = "Please write how you feel before posting.";
+          return;
+        }
+        if (containsMeanWords(text)) {
+          alertBox.className = "feedback-box feedback-danger";
+          alertBox.classList.remove("hidden");
+          alertBox.textContent = "Mean, insulting, or harmful words are blocked so this space stays safe for everyone.";
+          return;
+        }
+
+        state.vents.unshift({
+          id: "v-" + Date.now(),
+          author: "Anonymous",
+          mood: state.profile.mood || "Okay",
+          language: getEffectiveLanguage(),
+          text,
+          relates: 0,
+          userRelated: false,
+          replies: []
+        });
+        saveState();
+        ta.value = "";
+        alertBox.className = "feedback-box feedback-success";
+        alertBox.classList.remove("hidden");
+        alertBox.textContent = "Posted anonymously.";
+        renderVents();
+      });
+
+      document.getElementById("ventFilterSelect").addEventListener("change", renderVents);
+
+      // Daily Notebook
+      const notebookDateInput = document.getElementById("notebookDate");
+      notebookDateInput.value = new Date().toISOString().slice(0, 10);
+
+      let currentPhotoDataUrl = "";
+      const photoInput = document.getElementById("notebookPhotoInput");
+      const photoPreview = document.getElementById("notebookPhotoPreview");
+
+      photoInput.addEventListener("change", () => {
+        const file = photoInput.files && photoInput.files[0];
+        if (!file) {
+          currentPhotoDataUrl = "";
+          photoPreview.classList.add("hidden");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          currentPhotoDataUrl = String(reader.result || "");
+          photoPreview.src = currentPhotoDataUrl;
+          photoPreview.classList.remove("hidden");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function renderNotebook() {
+        const listEl = document.getElementById("notebookList");
+        if (!state.notebook.length) {
+          listEl.innerHTML = `<p class="muted small">No saved entries yet. Write how today felt above and tap Keep Entry.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = state.notebook
+          .map(
+            (entry) => `
+              <article class="post-card" data-entry-id="${escapeHtml(entry.id)}">
+                <div class="post-meta">
+                  <strong>${escapeHtml(entry.date)}</strong>
+                  ${entry.mood ? `<span class="chip">${escapeHtml(entry.mood)}</span>` : ""}
+                </div>
+                <p>${escapeHtml(entry.text)}</p>
+                ${entry.photo ? `<img src="${entry.photo}" class="photo-preview" alt="Attached notebook photo" />` : ""}
+                <div style="margin-top: 10px;">
+                  <button type="button" class="btn btn-ghost btn-sm delete-entry-btn">Remove Entry</button>
+                </div>
+              </article>
+            `
+          )
+          .join("");
+
+        listEl.querySelectorAll(".delete-entry-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.closest(".post-card").dataset.entryId;
+            state.notebook = state.notebook.filter((e) => e.id !== id);
+            saveState();
+            renderNotebook();
+          });
+        });
+      }
+
+      document.getElementById("saveNotebookBtn").addEventListener("click", () => {
+        const ta = document.getElementById("notebookTextarea");
+        const text = ta.value.trim();
+        const fb = document.getElementById("notebookFeedback");
+        if (!text && !currentPhotoDataUrl) {
+          fb.className = "feedback-box feedback-warn";
+          fb.classList.remove("hidden");
+          fb.textContent = "Write a thought or attach a photo before saving to your notebook.";
+          return;
+        }
+
+        state.notebook.unshift({
+          id: "nb-" + Date.now(),
+          date: notebookDateInput.value || new Date().toISOString().slice(0, 10),
+          mood: state.profile.mood || "",
+          text: text || "(Photo note attached)",
+          photo: currentPhotoDataUrl
+        });
+        saveState();
+        ta.value = "";
+        photoInput.value = "";
+        currentPhotoDataUrl = "";
+        photoPreview.classList.add("hidden");
+        fb.className = "feedback-box feedback-success";
+        fb.classList.remove("hidden");
+        fb.textContent = "Saved privately in your notebook.";
+        renderNotebook();
+      });
+
+      document.getElementById("letItGoBtn").addEventListener("click", () => {
+        document.getElementById("notebookTextarea").value = "";
+        photoInput.value = "";
+        currentPhotoDataUrl = "";
+        photoPreview.classList.add("hidden");
+        const fb = document.getElementById("notebookFeedback");
+        fb.className = "feedback-box feedback-info";
+        fb.classList.remove("hidden");
+        fb.textContent = "Let go and cleared. You don't have to hold onto everything.";
+      });
+
+      // Events & Nearby Places
+      eventCountyFilter.value = "All Counties";
+      newEventCounty.value = state.profile.county || "Nairobi";
+
+      function renderEvents() {
+        const selectedCounty = eventCountyFilter.value;
+        const container = document.getElementById("eventsList");
+        const filtered =
+          selectedCounty === "All Counties"
+            ? state.events
+            : state.events.filter((e) => e.county === selectedCounty);
+
+        if (!filtered.length) {
+          container.innerHTML = `<p class="muted small">No events listed for ${escapeHtml(selectedCounty)} yet—add one below or switch to All Counties.</p>`;
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map(
+            (ev) => `
+              <article class="event-card" data-ev-id="${escapeHtml(ev.id)}">
+                <div class="post-meta">
+                  <span class="chip">${escapeHtml(ev.county)}</span>
+                </div>
+                <h4>${escapeHtml(ev.title)}</h4>
+                <div class="event-meta">${escapeHtml(ev.place)}</div>
+                <p class="small" style="margin-bottom: 10px;">${escapeHtml(ev.desc)}</p>
+                <button type="button" class="btn ${ev.going ? "btn-secondary" : "btn-primary"} btn-sm rsvp-btn">
+                  ${ev.going ? "✓ You're Interested / Going" : "I Want to Go"}
+                </button>
+              </article>
+            `
+          )
+          .join("");
+
+        container.querySelectorAll(".rsvp-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.closest(".event-card").dataset.evId;
+            const ev = state.events.find((x) => x.id === id);
+            if (!ev) return;
+            ev.going = !ev.going;
+            saveState();
+            renderEvents();
+          });
+        });
+      }
+
+      eventCountyFilter.addEventListener("change", renderEvents);
+
+      document.getElementById("addEventBtn").addEventListener("click", () => {
+        const title = document.getElementById("newEventTitle").value.trim();
+        const county = newEventCounty.value;
+        const place = document.getElementById("newEventPlace").value.trim();
+        const desc = document.getElementById("newEventDesc").value.trim();
+        const msg = document.getElementById("eventFormMsg");
+
+        if (!title || !place) {
+          msg.className = "feedback-box feedback-warn";
+          msg.classList.remove("hidden");
+          msg.textContent = "Please enter at least the event/activity name and where/when it happens.";
+          return;
+        }
+
+        state.events.unshift({
+          id: "ev-" + Date.now(),
+          title,
+          county,
+          place,
+          desc: desc || "Community activity / place shared by a Safe Space member.",
+          going: true
+        });
+        saveState();
+        document.getElementById("newEventTitle").value = "";
+        document.getElementById("newEventPlace").value = "";
+        document.getElementById("newEventDesc").value = "";
+        msg.className = "feedback-box feedback-success";
+        msg.classList.remove("hidden");
+        msg.textContent = `Added "${title}" under ${county}.`;
+        renderEvents();
+      });
+
+      // Initial Render
+      syncProfileUI();
+      renderDailyActivity();
+      renderVents();
+      renderNotebook();
+      renderEvents();
+    })();
+  </script>
 </body>
 </html>
