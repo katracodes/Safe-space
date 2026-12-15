@@ -3,394 +3,1012 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Safe Space — Anonymous Peer Support, Weekly Care &amp; Available Events</title>
+  <title>Safe Space — A Quiet Place to Breathe, Share &amp; Belong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f4fa;
-      --surface: #ffffff;
-      --surface-soft: #fbf9fe;
-      --surface-tint: #efe9fa;
-      --ink: #1d1829;
-      --ink-muted: #5c5470;
-      --primary: #6d3ce0;
-      --primary-hover: #5829c7;
-      --primary-soft: #ede6fc;
-      --accent-pink: #e84c8a;
-      --accent-pink-soft: #fdebf2;
-      --success: #18794e;
-      --success-soft: #e6f6ee;
-      --warn: #9a5b13;
-      --warn-soft: #fef3e2;
-      --danger: #b42318;
-      --danger-soft: #fee4e2;
-      --border: #e6e0f2;
-      --shadow-sm: 0 2px 10px rgba(36, 20, 74, 0.05);
-      --shadow-md: 0 10px 28px rgba(36, 20, 74, 0.08);
+      --paper: #faf7f2;
+      --paper-warm: #f2ece3;
+      --ink: #1e1b24;
+      --ink-soft: #575166;
+      --ink-faint: #847d96;
+      --plum: #5b32b8;
+      --plum-deep: #43228f;
+      --plum-mist: #eee8fb;
+      --rose: #c84b7a;
+      --rose-mist: #fcebf2;
+      --sage: #246a4f;
+      --sage-mist: #e5f3ec;
+      --amber: #8f5414;
+      --amber-mist: #fdf0de;
+      --crimson: #a62626;
+      --crimson-mist: #fde8e8;
+      --line: rgba(30, 27, 36, 0.11);
+      --line-strong: rgba(30, 27, 36, 0.18);
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius-xl: 28px;
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --radius-pill: 999px;
+      --radius-full: 999px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top left, #ece3fc 0%, var(--bg) 45%, #f9f8fc 100%);
+      font-family: var(--sans);
+      background-color: var(--paper);
       color: var(--ink);
-      line-height: 1.55;
-      min-height: 100vh;
-      padding-bottom: 92px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
     }
 
-    .app-shell {
-      max-width: 1080px;
+    @media (min-width: 820px) {
+      body {
+        padding-bottom: 48px;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 18px 14px 40px;
+      padding: 0 20px;
     }
 
-    .topbar {
+    /* Top Site Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .wordmark-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--plum), var(--rose));
+      display: inline-block;
+    }
+
+    .top-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 820px) {
+      .top-nav {
+        display: flex;
+      }
+      .bottom-bar {
+        display: none;
+      }
+    }
+
+    .nav-pill {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      color: var(--ink);
+      background: var(--paper-warm);
+    }
+
+    .nav-pill.is-active {
+      color: #fff;
+      background: var(--plum);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .locale-chip {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--plum-deep);
+      background: var(--plum-mist);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+    }
+
+    /* Mobile Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line-strong);
+      padding: 6px 8px 10px;
+    }
+
+    .bottom-btn {
+      background: none;
+      border: none;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 7px 4px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .bottom-btn.is-active {
+      color: var(--plum);
+      background: var(--plum-mist);
+    }
+
+    /* Editorial Hero Band */
+    .hero {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1.35fr 0.9fr;
+        gap: 36px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--plum);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.2vw, 3.05rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero-lead {
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+      max-width: 56ch;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .today-feature {
+      background: linear-gradient(155deg, #2d1b54 0%, #4b2d8a 60%, #733e79 100%);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(45, 27, 84, 0.16);
+    }
+
+    .today-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 8px;
+    }
+
+    .today-feature h2 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.28;
+      margin-bottom: 10px;
+    }
+
+    .today-feature p {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 18px;
+    }
+
+    .today-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Sections & Surface Cards */
+    .view {
+      display: none;
+    }
+
+    .view.is-visible {
+      display: block;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .two-col {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    .panel-warm {
+      background: var(--paper-warm);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel h2 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .panel h3 {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .subcopy {
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="datetime-local"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid rgba(91, 50, 184, 0.28);
+      border-color: var(--plum);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 102px;
+      resize: vertical;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.16s ease, transform 0.08s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--plum);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--plum-deep);
+    }
+
+    .btn-soft {
+      background: var(--plum-mist);
+      color: var(--plum-deep);
+    }
+
+    .btn-soft:hover {
+      background: #e1d7f8;
+    }
+
+    .btn-rose {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .btn-rose:hover {
+      background: #ad3b67;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--paper-warm);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 7px 12px;
+      font-size: 0.83rem;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Mood Selector */
+    .mood-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    @media (min-width: 540px) {
+      .mood-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mood-choice {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      min-height: 42px;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .mood-choice.is-picked {
+      background: var(--rose-mist);
+      border-color: var(--rose);
+      color: #8f224c;
+    }
+
+    /* Notices */
+    .notice {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .notice-info {
+      background: var(--plum-mist);
+      color: var(--plum-deep);
+    }
+
+    .notice-ok {
+      background: var(--sage-mist);
+      color: var(--sage);
+    }
+
+    .notice-warn {
+      background: var(--amber-mist);
+      color: var(--amber);
+    }
+
+    .notice-bad {
+      background: var(--crimson-mist);
+      color: var(--crimson);
+    }
+
+    /* Weekly Grid */
+    .week-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .week-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .week-day-btn {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+
+    .week-day-btn.is-today {
+      background: var(--plum-mist);
+      border-color: var(--plum);
+    }
+
+    .week-day-btn strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+
+    .week-day-btn span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    /* Feed & Cards */
+    .entry-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .meta-line {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px 18px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 16px;
-      position: sticky;
-      top: 10px;
-      z-index: 30;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
     }
 
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .brand-badge {
-      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--primary), #9b6bff);
-      color: #fff; display: grid; place-items: center; font-size: 1.2rem;
-      box-shadow: 0 6px 16px rgba(109, 60, 224, 0.25);
-    }
-    .brand h1 { font-size: 1.12rem; font-weight: 750; letter-spacing: -0.02em; }
-    .brand p { font-size: 0.78rem; color: var(--ink-muted); }
-
-    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .pill-tag {
-      background: var(--surface-tint); color: var(--primary);
-      border: 1px solid var(--border); padding: 5px 11px;
-      border-radius: var(--radius-pill); font-size: 0.78rem; font-weight: 600;
+    .badge {
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      color: var(--plum-deep);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
     }
 
-    .desktop-nav {
-      display: none; gap: 6px; margin-bottom: 18px;
-      background: var(--surface); padding: 7px;
-      border-radius: var(--radius-md); border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+    .badge-open {
+      background: var(--sage-mist);
+      border-color: transparent;
+      color: var(--sage);
     }
 
-    @media (min-width: 760px) {
-      .desktop-nav { display: flex; }
-      body { padding-bottom: 36px; }
-      .mobile-nav { display: none !important; }
+    .reply-list {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line-strong);
     }
 
-    .nav-btn {
-      flex: 1; border: none; background: transparent; color: var(--ink-muted);
-      font-weight: 650; font-size: 0.88rem; padding: 10px 10px;
-      border-radius: var(--radius-sm); cursor: pointer; transition: all 0.18s ease;
-      white-space: nowrap;
-    }
-    .nav-btn:hover { background: var(--surface-soft); color: var(--ink); }
-    .nav-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(109, 60, 224, 0.22); }
-
-    .mobile-nav {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 8px 8px 12px; z-index: 40;
-      box-shadow: 0 -6px 24px rgba(29, 24, 41, 0.08);
-    }
-    .mobile-nav button {
-      border: none; background: transparent; color: var(--ink-muted);
-      font-size: 0.76rem; font-weight: 650; padding: 8px 4px;
-      border-radius: var(--radius-sm); cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-    }
-    .mobile-nav button.active { color: var(--primary); background: var(--primary-soft); }
-
-    .grid-two { display: grid; grid-template-columns: 1fr; gap: 18px; }
-    @media (min-width: 840px) {
-      .grid-two { grid-template-columns: 1.12fr 0.88fr; align-items: start; }
+    .reply-bubble {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      margin-top: 6px;
     }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); padding: 20px;
-      box-shadow: var(--shadow-sm); margin-bottom: 18px;
-    }
-    .card-header {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
-    }
-    .card h2 { font-size: 1.14rem; font-weight: 750; letter-spacing: -0.015em; }
-    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
-    .muted { color: var(--ink-muted); font-size: 0.9rem; }
-    .small { font-size: 0.82rem; }
-
-    .daily-alert {
-      background: linear-gradient(120deg, #6d3ce0 0%, #8c52ff 100%);
-      color: #fff; border-radius: var(--radius-lg);
-      padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow-md);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-    }
-    .daily-alert p { color: rgba(255, 255, 255, 0.92); font-size: 0.9rem; margin-top: 4px; }
-
-    .giving-banner {
-      background: linear-gradient(135deg, #fff6fa 0%, #f6efff 100%);
-      border: 1.5px solid #f0cce0; border-radius: var(--radius-lg);
-      padding: 20px; margin-bottom: 18px;
-    }
-    .giving-banner.is-today {
-      border-color: var(--accent-pink);
-      box-shadow: 0 8px 24px rgba(232, 76, 138, 0.14);
+    .reply-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
     }
 
-    .field { margin-bottom: 14px; }
-    label { display: block; font-weight: 650; font-size: 0.88rem; margin-bottom: 6px; color: var(--ink); }
-
-    input[type="text"], input[type="date"], input[type="datetime-local"], select, textarea {
-      width: 100%; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
-      padding: 10px 13px; font-size: 0.94rem; font-family: inherit;
-      color: var(--ink); background: var(--surface-soft);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--primary); background: #fff;
-      box-shadow: 0 0 0 3px rgba(109, 60, 224, 0.12);
-    }
-    textarea { min-height: 96px; resize: vertical; }
-
-    .btn {
-      border: none; border-radius: var(--radius-sm); padding: 10px 15px;
-      font-size: 0.9rem; font-weight: 650; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: all 0.16s ease; min-height: 42px;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary { background: var(--primary-soft); color: var(--primary); }
-    .btn-secondary:hover { background: #e1d6fa; }
-    .btn-pink { background: var(--accent-pink); color: #fff; }
-    .btn-pink:hover { background: #d43b78; }
-    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--ink); }
-    .btn-ghost:hover { background: var(--surface-soft); }
-    .btn-light { background: rgba(255, 255, 255, 0.18); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
-    .btn-light:hover { background: rgba(255, 255, 255, 0.28); }
-    .btn-sm { min-height: 35px; padding: 6px 12px; font-size: 0.82rem; }
-    .btn-block { width: 100%; }
-
-    .mood-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
-    @media (min-width: 520px) { .mood-grid { grid-template-columns: repeat(6, 1fr); } }
-
-    .mood-btn {
-      border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink);
-      border-radius: var(--radius-sm); padding: 10px 8px; font-weight: 650; font-size: 0.85rem;
-      cursor: pointer; min-height: 42px; transition: all 0.15s ease;
-    }
-    .mood-btn:hover { border-color: var(--primary); }
-    .mood-btn.selected {
-      background: var(--accent-pink-soft); border-color: var(--accent-pink);
-      color: #b51f5b; box-shadow: 0 0 0 2px rgba(232, 76, 138, 0.15);
+    .reply-row input {
+      flex: 1;
+      min-height: 38px;
+      padding: 7px 11px;
+      font-size: 0.88rem;
     }
 
-    .feedback-box {
-      padding: 12px 14px; border-radius: var(--radius-sm);
-      font-size: 0.9rem; font-weight: 550; margin-top: 10px;
+    .attached-img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      display: block;
     }
-    .feedback-info { background: var(--primary-soft); color: #3b1c8a; border: 1px solid #d5c6f8; }
-    .feedback-success { background: var(--success-soft); color: var(--success); border: 1px solid #b7e4cc; }
-    .feedback-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #f6d59f; }
-    .feedback-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #f9b4ae; }
 
-    .post-card, .event-card {
-      border: 1px solid var(--border); background: var(--surface-soft);
-      border-radius: var(--radius-md); padding: 16px; margin-top: 12px;
+    .helpline-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.9rem;
     }
-    .post-meta {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 8px;
-    }
-    .chip {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 3px 9px; border-radius: var(--radius-pill);
-      font-size: 0.76rem; font-weight: 600; color: var(--primary);
-    }
-    .chip-live { background: var(--success-soft); border-color: #b7e4cc; color: var(--success); }
-    .chip-soon { background: var(--warn-soft); border-color: #f6d59f; color: var(--warn); }
 
-    .reply-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
-    .reply-item {
-      background: #fff; border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 9px 12px; font-size: 0.88rem; margin-top: 7px;
-    }
-    .reply-form { display: flex; gap: 8px; margin-top: 8px; }
-    .reply-form input { flex: 1; min-height: 40px; padding: 8px 11px; font-size: 0.88rem; }
-
-    .week-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-      gap: 8px; margin-top: 12px;
-    }
-    .day-pill {
-      border: 1px solid var(--border); background: var(--surface-soft);
-      border-radius: var(--radius-sm); padding: 10px; text-align: left;
-      cursor: pointer; font-size: 0.82rem;
-    }
-    .day-pill.today { border-color: var(--primary); background: var(--primary-soft); }
-    .day-pill strong { display: block; font-size: 0.85rem; margin-bottom: 3px; }
-
-    .hidden { display: none !important; }
-    .photo-preview {
-      max-width: 100%; max-height: 220px; border-radius: var(--radius-sm);
-      margin-top: 10px; border: 1px solid var(--border);
+    .is-hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Bar -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-badge" aria-hidden="true">💜</div>
-        <div>
-          <h1 id="t-appTitle">Safe Space</h1>
-          <p id="t-appSubtitle">Zero-judgement peer support, weekly rotating care &amp; available events</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="wordmark" id="brandHomeBtn">
+        <span class="wordmark-dot" aria-hidden="true"></span>
+        <span id="txt-brand">Safe Space</span>
+      </button>
+
+      <nav class="top-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-pill is-active" data-view="home" id="nav-home">Home &amp; Care</button>
+        <button type="button" class="nav-pill" data-view="vent" id="nav-vent">Anonymous Vent</button>
+        <button type="button" class="nav-pill" data-view="notebook" id="nav-notebook">Notebook</button>
+        <button type="button" class="nav-pill" data-view="events" id="nav-events">Available Events</button>
+      </nav>
+
+      <div class="header-meta">
+        <span class="locale-chip" id="localeChip">English • Nairobi</span>
+        <button type="button" class="btn btn-outline btn-sm" id="topLangBtn">Language</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow" id="txt-eyebrow">A quiet corner for real days</span>
+        <h1 id="heroTitle">You don't have to carry every heavy feeling alone.</h1>
+        <p class="hero-lead" id="txt-heroLead">
+          Choose the language you express yourself best in, share anonymously without mean words, keep a private daily notebook, and find clean, drug-free activities near you.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="heroVentBtn">Share Anonymously</button>
+          <button type="button" class="btn btn-outline" id="heroEventsBtn">Browse Available Events</button>
         </div>
       </div>
-      <div class="topbar-actions">
-        <span class="pill-tag" id="userBadge">Friend • English • Nairobi</span>
-        <button type="button" class="btn btn-ghost btn-sm" id="openProfileBtn">Language &amp; County</button>
-      </div>
-    </header>
 
-    <!-- Desktop Navigation -->
-    <nav class="desktop-nav" aria-label="Main sections">
-      <button type="button" class="nav-btn active" data-tab="home" id="nav-d-home">Home &amp; Care</button>
-      <button type="button" class="nav-btn" data-tab="vent" id="nav-d-vent">Anonymous Vent</button>
-      <button type="button" class="nav-btn" data-tab="notebook" id="nav-d-notebook">Daily Notebook</button>
-      <button type="button" class="nav-btn" data-tab="events" id="nav-d-events">Available Events</button>
-    </nav>
-
-    <!-- Daily Activity & Auto-Rotating Notification Banner -->
-    <section class="daily-alert" aria-live="polite">
-      <div style="max-width: 660px;">
-        <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.92; font-weight: 700;" id="todayBannerLabel">
-          Today's Activity
+      <aside class="today-feature" aria-live="polite">
+        <div class="today-tag" id="todayTag">Today's Activity</div>
+        <h2 id="todayTitle">Cook or make warm tea for yourself</h2>
+        <p id="todayDesc">Take ten unhurried minutes to prepare something warm just for you.</p>
+        <div class="today-btns">
+          <button type="button" class="btn btn-glass btn-sm" id="remindBtn">Daily Reminder</button>
+          <button type="button" class="btn btn-glass btn-sm" id="doneTodayBtn">Mark Done</button>
         </div>
-        <div style="font-size: 1.06rem; font-weight: 750; margin-top: 2px;" id="todayActivityTitle">Cook or Make Warm Tea for Yourself</div>
-        <p id="todayActivityDesc">Take 10 quiet minutes to prepare something warm just for you.</p>
-      </div>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="btn btn-light btn-sm" id="enableNotifyBtn">🔔 Notify Me Daily</button>
-        <button type="button" class="btn btn-light btn-sm" id="completeActivityBtn">✓ Mark Done</button>
-      </div>
-    </section>
+      </aside>
+    </div>
+  </section>
 
-    <!-- TAB 1: HOME & WEEKLY CARE -->
-    <main id="tab-home">
-      <div class="grid-two">
+  <main class="container">
+    <!-- VIEW 1: HOME & DAILY CARE -->
+    <div class="view is-visible" id="view-home">
+      <div class="two-col">
         <div>
-          <!-- Profile, Language & County -->
-          <section class="card" id="profileCard">
-            <div class="card-header">
+          <section class="panel" id="setupPanel">
+            <div class="panel-head">
               <div>
-                <h2 id="welcomeHeading">Welcome to Safe Space 💜</h2>
-                <p class="muted" id="t-welcomeSub">Choose your language and county—the whole space adapts to your language.</p>
+                <h2 id="txt-setupHeading">Set your language &amp; place</h2>
+                <p class="subcopy" id="txt-setupSub">Picking a language changes the labels and prompts across the site.</p>
               </div>
-              <button type="button" class="btn btn-ghost btn-sm" id="toggleSetupBtn">Edit Profile</button>
+              <button type="button" class="btn btn-outline btn-sm" id="toggleSetupBtn">Hide / Show</button>
             </div>
 
-            <div id="setupFields">
+            <div id="setupBody">
               <div class="field">
-                <label for="languageSelect" id="t-lblLanguage">1. Language You Understand &amp; Express Best</label>
-                <select id="languageSelect"></select>
+                <label for="langSelect" id="txt-lblLang">Language you understand and express yourself best</label>
+                <select id="langSelect"></select>
               </div>
 
-              <div class="field hidden" id="customLanguageWrap">
-                <label for="customLanguageInput" id="t-lblCustomLang">Type Your Preferred Language</label>
-                <input type="text" id="customLanguageInput" placeholder="e.g., Kimeru, Taita, Luganda..." />
-              </div>
-
-              <div class="field">
-                <label for="nameInput" id="t-lblName">2. Your Name or Nickname</label>
-                <input type="text" id="nameInput" placeholder="Type your name or nickname (optional)" />
+              <div class="field is-hidden" id="otherLangField">
+                <label for="otherLangInput" id="txt-lblOtherLang">Type your language</label>
+                <input type="text" id="otherLangInput" placeholder="e.g., Kimeru, Taita, Luganda..." />
               </div>
 
               <div class="field">
-                <label for="countySelect" id="t-lblCounty">3. County Where You Live</label>
+                <label for="nameInput" id="txt-lblName">Your name or nickname</label>
+                <input type="text" id="nameInput" placeholder="Optional" />
+              </div>
+
+              <div class="field">
+                <label for="countySelect" id="txt-lblCounty">County where you live</label>
                 <select id="countySelect"></select>
               </div>
 
-              <button type="button" class="btn btn-primary btn-block" id="saveProfileBtn">Save My Safe Space</button>
+              <button type="button" class="btn btn-primary btn-full" id="saveSetupBtn">Save Preferences</button>
             </div>
 
-            <div id="profileSavedMsg" class="feedback-box feedback-success hidden"></div>
+            <div class="notice notice-ok is-hidden" id="setupNotice"></div>
           </section>
 
-          <!-- Mood Check-In -->
-          <section class="card">
-            <h2 id="t-moodHeading">How are you feeling right now?</h2>
-            <p class="muted small" id="t-moodSub">Tap how you feel—no pressure, no judgement.</p>
-            <div class="mood-grid" id="moodButtons">
-              <button type="button" class="mood-btn" data-mood="Empty">🌫️ Empty</button>
-              <button type="button" class="mood-btn" data-mood="Anxious">💓 Anxious</button>
-              <button type="button" class="mood-btn" data-mood="Okay">🙂 Okay</button>
-              <button type="button" class="mood-btn" data-mood="Good">☀️ Good</button>
-              <button type="button" class="mood-btn" data-mood="Heavy">🌧️ Heavy</button>
-              <button type="button" class="mood-btn" data-mood="Hopeful">🌱 Hopeful</button>
+          <section class="panel">
+            <h2 id="txt-moodHeading">How are you feeling right now?</h2>
+            <p class="subcopy" id="txt-moodSub">Tap whatever fits this moment—no right or wrong answer.</p>
+            <div class="mood-row" id="moodGroup">
+              <button type="button" class="mood-choice" data-mood="Empty">🌫️ Empty</button>
+              <button type="button" class="mood-choice" data-mood="Anxious">💓 Anxious</button>
+              <button type="button" class="mood-choice" data-mood="Okay">🙂 Okay</button>
+              <button type="button" class="mood-choice" data-mood="Good">☀️ Good</button>
+              <button type="button" class="mood-choice" data-mood="Heavy">🌧️ Heavy</button>
+              <button type="button" class="mood-choice" data-mood="Hopeful">🌱 Hopeful</button>
             </div>
-            <div id="moodResponse" class="feedback-box feedback-info">
-              Pick a feeling above to receive a gentle note for right now.
-            </div>
+            <div class="notice notice-info" id="moodNote">Tap a feeling above for a gentle note.</div>
           </section>
 
-          <!-- Wednesday & Friday Giving Spotlight -->
-          <section class="giving-banner" id="wedFriCard">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <span class="chip" id="wedFriBadge">Wednesday &amp; Friday Kindness</span>
-              <span class="small muted" id="givingCountLabel">0</span>
+          <section class="panel-warm" id="givingSection">
+            <div class="panel-head">
+              <span class="badge" id="wedFriBadge">Wednesday &amp; Friday</span>
+              <span class="subcopy" id="givingTotal">0 shared</span>
             </div>
-            <h3 style="margin-top: 10px; font-size: 1.04rem;" id="t-givingTitle">Give Whatever Small Thing You Can Afford to Hungry People or Kids</h3>
-            <p class="muted small" style="margin-top: 4px;" id="t-givingDesc">
-              Every Wednesday and Friday, share anything small within your reach—a mandazi, warm tea, fruit, clean water, or a plate of food for someone hungry nearby.
+            <h3 id="txt-givingHeading">Share something small you can afford with hungry people or kids</h3>
+            <p class="subcopy" id="txt-givingCopy">
+              Especially on Wednesdays and Fridays, give whatever small thing is within your reach—a mandazi, warm tea, fruit, water, or a snack for a child nearby.
             </p>
             <div class="field" style="margin-top: 12px;">
-              <label for="givingInput" id="t-lblGivingInput">What did you share or plan to give?</label>
-              <input type="text" id="givingInput" placeholder="e.g., 2 mandazis and tea for a kid near the stage..." />
+              <label for="givingInput" id="txt-lblGiving">What did you share or plan to give?</label>
+              <input type="text" id="givingInput" placeholder="e.g., 2 mandazis and tea..." />
             </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button type="button" class="btn btn-pink btn-sm" id="logGivingBtn">❤️ Log Act of Giving</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="goEventsBtn">See Available Events →</button>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" class="btn btn-rose btn-sm" id="saveGivingBtn">Log Act of Giving</button>
+              <button type="button" class="btn btn-soft btn-sm" id="jumpEventsBtn">Available Events</button>
             </div>
-            <div id="givingFeedback" class="feedback-box feedback-success hidden"></div>
+            <div class="notice notice-ok is-hidden" id="givingNotice"></div>
           </section>
         </div>
 
-        <!-- Right Column: Auto-Updating Weekly Activities + Save Routine Lock -->
         <div>
-          <section class="card">
-            <div class="card-header">
+          <section class="panel">
+            <div class="panel-head">
               <div>
-                <h2 id="weeklyPlanHeading">This Week's Auto-Updated Activities</h2>
-                <p class="muted small" id="weeklyPlanSubtext">
-                  Activities refresh automatically every new week—unless you save this week's set to reuse every week.
-                </p>
+                <h2 id="weekHeading">This week's activities</h2>
+                <p class="subcopy" id="txt-weekSub">Refreshes automatically every week unless you save this week's routine.</p>
               </div>
             </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" class="btn btn-soft btn-sm" id="lockWeekBtn">Save This Week's Routine</button>
+              <button type="button" class="btn btn-outline btn-sm is-hidden" id="unlockWeekBtn">Auto-Rotate Weekly</button>
+            </div>
+            <div class="week-grid" id="weekGrid"></div>
+            <div class="notice notice-info" id="weekPreview"></div>
+          </section>
 
-            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
-              <button type="button" class="btn btn-secondary btn-sm" id="
+          <section class="panel">
+            <h2 id="txt-helpHeading">Free support lines in Kenya</h2>
+            <p class="subcopy" id="txt-helpSub">Confidential help if things feel too heavy:</p>
+            <ul class="helpline-list">
+              <li><strong>Befrienders Kenya:</strong> 0722 178 177</li>
+              <li><strong>EMKF Toll-Free (24/7):</strong> 0800 723 253</li>
+              <li><strong>Kenya Red Cross (24/7):</strong> 1199</li>
+              <li><strong>Childline Kenya (24/7):</strong> 116</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: ANONYMOUS VENT & KIND REPLIES -->
+    <div class="view" id="view-vent">
+      <section class="panel">
+        <h2 id="txt-ventHeading">Write anonymously</h2>
+        <p class="subcopy" id="txt-ventSub">Say what you're going through in your own words. Others can relate or reply with kindness—mean words are blocked.</p>
+        <div class="field" style="margin-top: 14px;">
+          <label for="ventInput" id="txt-lblVent">What feels heavy or real right now?</label>
+          <textarea id="ventInput" placeholder="Write here..."></textarea>
+        </div>
+        <div class="panel-head" style="margin-bottom: 0;">
+          <span class="subcopy" id="ventLangNote">Anonymous • English</span>
+          <button type="button" class="btn btn-primary" id="submitVentBtn">Post Anonymously</button>
+        </div>
+        <div class="notice is-hidden" id="ventNotice"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="txt-feedHeading">Shared stories &amp; kind replies</h2>
+          <select id="ventFilter" style="max-width: 180px;">
+            <option value="ALL">All Feelings</option>
+            <option value="Empty">Empty</option>
+            <option value="Anxious">Anxious</option>
+            <option value="Okay">Okay</option>
+            <option value="Good">Good</option>
+            <option value="Heavy">Heavy</option>
+            <option value="Hopeful">Hopeful</option>
+          </select>
+        </div>
+        <div id="ventList"></div>
+      </section>
+    </div>
+
+    <!-- VIEW 3: DAILY NOTEBOOK -->
+    <div class="view" id="view-notebook">
+      <section class="panel">
+        <h2 id="txt-nbHeading">Everyday feeling notebook</h2>
+        <p class="subcopy" id="txt-nbSub">Write down how today felt, or attach a photo of a handwritten page. Only saved on your device.</p>
+        <div class="field" style="margin-top: 14px;">
+          <label for="nbDate" id="txt-lblNbDate">Date</label>
+          <input type="date" id="nbDate" />
+        </div>
+        <div class="field">
+          <label for="nbText" id="txt-lblNbText">Today's note</label>
+          <textarea id="nbText" placeholder="Write freely..."></textarea>
+        </div>
+        <div class="field">
+          <label for="nbPhoto" id="txt-lblNbPhoto">Photo of handwritten note (optional)</label>
+          <input type="file" id="nbPhoto" accept="image/*" />
+          <img id="nbPhotoImg" class="attached-img is-hidden" alt="Handwritten note preview" />
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="button" class="btn btn-primary" id="saveNbBtn">Keep Entry</button>
+          <button type="button" class="btn btn-outline" id="clearNbBtn">Let It Go</button>
+        </div>
+        <div class="notice is-hidden" id="nbNotice"></div>
+      </section>
+
+      <section class="panel">
+        <h2 id="txt-savedNbHeading">Saved entries</h2>
+        <div id="nbList"></div>
+      </section>
+    </div>
+
+    <!-- VIEW 4: AVAILABLE EVENTS -->
+    <div class="view" id="view-events">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 id="eventsTitle">Available events</h2>
+            <p class="subcopy" id="txt-evSub">Outdoor walks, art, clean-ups, yoga, and community meetups—strictly alcohol- and drug-free. Past events update automatically.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <select id="evCategoryFilter" style="max-width: 190px;">
+              <option value="ALL">All Activities</option>
+              <option value="Outdoor & Nature">Outdoor &amp; Nature</option>
+              <option value="Art & Creativity">Art &amp; Creativity</option>
+              <option value="Community & Clean-Up">Community &amp; Clean-Up</option>
+              <option value="Movement & Yoga">Movement &amp; Yoga</option>
+              <option value="Community & Talk">Community &amp; Talk</option>
+            </select>
+            <select id="evCountyFilter" style="max-width: 190px;"></select>
+            <button type="button" class="btn btn-outline btn-sm" id="refreshEvBtn">Refresh</button>
+          </div>
+        </div>
+        <div id="eventsList"></div>
+      </section>
+
+      <section class="panel">
+        <h2 id="txt-addEvHeading">Post an available event nearby</h2>
+        <p class="subcopy" id="txt-addEvSub">Share a clean, drug-free activity or meetup. It removes itself once the event ends.</p>
+        <div class="field" style="margin-top: 14px;">
+          <label for="evTitle" id="txt-lblEvTitle">Activity or event name</label>
+          <input type="text" id="evTitle" placeholder="e.g., Saturday Park Walk & Sketching" />
+        </div>
+        <div class="field">
+          <label for="evCategory" id="txt-lblEvCat">Type</label>
+          <select id="evCategory">
+            <option value="Outdoor & Nature">Outdoor &amp; Nature</option>
+            <option value="Art & Creativity">Art &amp; Creativity</option>
+            <option value="Community & Clean-Up">Community &amp; Clean-Up</option>
+            <option value="Movement & Yoga">Movement &amp; Yoga</option>
+            <option value="Community & Talk">Community &amp; Talk</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="evCounty" id="txt-lblEvCounty">County</label>
+          <select id="evCounty"></select>
+        </div>
+        <div class="field">
+          <label for="evWhen" id="txt-lblEvWhen">Date &amp; time</label>
+          <input type="datetime-local" id="evWhen" />
+        </div>
+        <div class="field">
+          <label for="evPlace" id="txt-lblEvPlace">Where</label>
+          <input type="text" id="evPlace" placeholder="Venue or meeting spot" />
+        </div>
+        <div class="field">
+          <label for="evDesc" id="txt-lblEvDesc">Notes</label>
+          <textarea id="evDesc" placeholder="What to expect..."></textarea>
+        </div>
+        <button type="button" class="btn btn-primary" id="addEvBtn">Add Available Event</button>
+        <div class="notice is-hidden" id="evNotice"></div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="bottom-bar" aria-label="Mobile navigation">
+    <button type="button" class="bottom-btn is-active" data-view="home" id="mnav-home">
+      <span>Home</span>
+    </button>
+    <button type="button" class="bottom-btn" data-view="vent" id="mnav-vent">
+      <span>Vent</span>
+    </button>
+    <button type="button" class="bottom-btn" data-view="notebook" id="mnav-notebook">
+      <span>Notebook</span>
+    </button>
+    <button type="button" class="bottom-btn" data-view="events" id="mnav-events">
+      <span>Events</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORE_KEY = "safespace_editorial_v1";
+
+    const LANGUAGES = [
+      "English", "Kiswahili", "Sheng", "Kikuyu", "Dholuo", "Luhya", "Kikamba",
+      "Kalenjin", "Ekegusii", "Kimeru", "Somali", "Maasai", "Turkana", "Pokot",
+      "Samburu", "Borana", "Teso", "Embu", "Taita", "Giriama", "Mijikenda",
+      "Rendille", "Gabra", "Sabaot", "Kuria", "Suba", "Oromo", "Amharic",
+      "Arabic", "French", "Spanish", "Portuguese", "Hausa", "Yoruba", "Igbo",
+      "Zulu", "Xhosa", "Luganda", "Kinyarwanda", "Kirundi", "Hindi", "Bengali",
+      "Urdu", "Mandarin Chinese", "Japanese", "Korean", "German", "Italian",
+      "Russian", "Turkish", "Tagalog", "Indonesian", "Other"
+    ];
+
+    const COUNTIES = [
+      "Nairobi", "Mombasa", "Kisumu", "Nakuru", "Kiambu", "Uasin Gishu",
+      "Machakos", "Kilifi", "Nyeri", "Kakamega", "Bungoma", "Meru", "Kisii",
+      "Kajiado", "Kwale", "Taita-Taveta", "Garissa", "Wajir", "Mandera", "Marsabit",
+      "Isiolo", "Tharaka-Nithi", "Embu", "Kitui", "Makueni", "Nyandarua",
+      "Kirinyaga", "Murang'a", "Turkana", "West Pokot", "Samburu", "Trans Nzoia",
+      "Elgeyo-Marakwet", "Nandi", "Baringo", "Laikipia", "Narok", "Kericho",
+      "Bomet", "Vihiga", "Busia", "Siaya", "Homa Bay", "Migori", "Nyamira",
+      "Tana River", "Lamu", "Other"
+    ];
+
+    const I18N = {
+      English: {
+        dir: "ltr",
+        brand: "Safe Space",
+        eyebrow: "A quiet corner for real days",
+        heroLead: "Choose the language you express yourself best in, share anonymously without mean words, keep a private daily notebook, and find clean, drug-free activities near you.",
+        heroVent: "Share Anonymously",
+        heroEvents: "Browse Available Events",
+        navHome: "Home & Care", navVent: "Anonymous Vent", navNotebook: "Notebook", navEvents: "Available Events",
+        mHome: "Home", mVent: "Vent", mNotebook: "Notebook", mEvents: "Events",
+        topLang: "Language",
+        remind: "Daily Reminder", done: "Mark Done", doneOk: "Done Today",
+        setupHeading: "Set your language & place",
+        setupSub: "Picking a language changes the labels and prompts across the site.",
+        toggleSetup: "Hide / Show",
+        lblLang: "Language you understand and express yourself best",
+        lblOtherLang: "Type your language",
+        lblName: "Your name or nickname",
+        phName: "Optional",
+        lblCounty: "County where you live",
+        savePrefs: "Save Preferences",
+        moodHeading: "How are you feeling right now?",
+        moodSub: "Tap whatever fits this moment—no right or wrong answer.",
+        moods: { Empty: "🌫️ Empty", Anxious: "💓 Anxious", Okay: "🙂 Okay", Good: "☀️ Good", Heavy: "🌧️ Heavy", Hopeful: "🌱 Hopeful" },
+        moodMsgs: {
+          Empty: "Feeling empty doesn't mean you're broken. Sitting quietly for a moment is enough.",
+          Anxious: "Breathe in for 4 seconds, hold 4, breathe out for 6. You don't have to fix everything right
