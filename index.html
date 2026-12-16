@@ -349,6 +349,7 @@
     .btn-sage { background: var(--sage); color: #fff; }
     .btn-outline { background: #fff; color: var(--ink); border-color: var(--line-strong); }
     .btn-glass { background: rgba(255, 255, 255, 0.18); color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+    .btn-glass.is-done { background: #246a4f; border-color: #349670; color: #fff; }
     .btn-sm { min-height: 36px; padding: 7px 12px; font-size: 0.82rem; }
     .btn-full { width: 100%; }
 
@@ -554,7 +555,7 @@
         <span class="eyebrow" data-t="eyebrow">A quiet corner for ordinary days</span>
         <h1 data-t="heroTitle">Every feeling you carry has a name—and a safe place to rest.</h1>
         <p class="hero-lead" data-t="heroLead">
-          Use your own language across the whole site or only when writing about how you feel, check in with daily habits, explore beautiful places in the world, and see upcoming drug-free events near you.
+          Use your own language across the whole site or only when writing about how you feel, enjoy fresh weekly fun and healing activities, explore beautiful places in the world, and see upcoming drug-free events near you.
         </p>
         <div class="hero-actions">
           <button type="button" class="btn btn-primary" data-action="nav" data-view="vent" data-t="heroVent">Share Anonymously</button>
@@ -569,7 +570,7 @@
         <p id="todayDesc">Take ten unhurried minutes to prepare something warm just for you.</p>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button type="button" class="btn btn-glass btn-sm" data-action="remind-now" data-t="remindBtn">Notify Me Now</button>
-          <button type="button" class="btn btn-glass btn-sm" data-action="done-today" id="doneTodayBtn" data-t="markDone">Mark Done</button>
+          <button type="button" class="btn btn-glass btn-sm" data-action="done-today" id="doneTodayBtn">Mark Done</button>
         </div>
       </aside>
     </div>
@@ -577,7 +578,7 @@
 
   <main class="container">
     <div class="notice notice-info is-hidden" id="liveReminderBanner" style="margin-bottom: 18px;"></div>
-    <div class="notice notice-info is-hidden" id="translatingBanner" style="margin-bottom: 18px;">Translating website...</div>
+    <div class="notice notice-info is-hidden" id="translatingBanner" style="margin-bottom: 18px;">Translating...</div>
 
     <!-- VIEW 1: HOME, LANGUAGE & ALL FEELINGS -->
     <div class="view is-visible" id="view-home">
@@ -588,7 +589,7 @@
             <div class="panel-head">
               <div>
                 <h2 data-t="setupHeading">Language &amp; Location</h2>
-                <p class="subcopy" data-t="setupSub">Pick a language and choose whether to change the whole website or only the part where you write about your feelings.</p>
+                <p class="subcopy" data-t="setupSub">Pick a language and choose whether to change the whole website or only the part where you express your feelings.</p>
               </div>
               <button type="button" class="btn btn-outline btn-sm" data-action="toggle-setup" data-t="toggleBtn">Hide / Show</button>
             </div>
@@ -603,7 +604,7 @@
                   </button>
                   <button type="button" class="mode-card" data-action="set-lang-mode" data-mode="feelings">
                     <strong data-t="modeFeelingsTitle">Only when writing about feelings</strong>
-                    <span data-t="modeFeelingsDesc">Keep the website in English and use your language when sharing feelings &amp; notes.</span>
+                    <span data-t="modeFeelingsDesc">Keep menus in English and translate feelings, prompts, and writing sections into your language.</span>
                   </button>
                 </div>
               </div>
@@ -634,12 +635,12 @@
             <div class="notice notice-ok is-hidden" id="setupNotice"></div>
           </section>
 
-          <!-- ALL POSSIBLE FEELINGS (NO EMOJIS) -->
-          <section class="panel">
+          <!-- ALL POSSIBLE FEELINGS (EXPRESSION SCOPE) -->
+          <section class="panel" id="feelingsPanel">
             <div class="panel-head">
               <div>
-                <h2 data-t="moodHeading">How are you feeling right now?</h2>
-                <p class="subcopy" data-t="moodSub">Pick the word that matches what you feel—or type to search.</p>
+                <h2 data-t="moodHeading" data-expr="1">How are you feeling right now?</h2>
+                <p class="subcopy" data-t="moodSub" data-expr="1">Pick the word that matches what you feel—or type to search.</p>
               </div>
               <span class="badge" id="pickedFeelingBadge">None selected</span>
             </div>
@@ -649,18 +650,18 @@
             </div>
 
             <div class="feeling-tabs" id="feelingTabs">
-              <button type="button" class="ftab is-active" data-action="filter-feeling-cat" data-cat="ALL" data-t="catAll">All (42)</button>
-              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Heavy" data-t="catHeavy">Heavy &amp; Sad</button>
-              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Anxious" data-t="catAnxious">Anxious</button>
-              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Angry" data-t="catAngry">Angry &amp; Hurt</button>
-              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Numb" data-t="catNumb">Numb &amp; Tired</button>
-              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Calm" data-t="catCalm">Quiet &amp; Calm</button>
-              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Warm" data-t="catWarm">Warm &amp; Hopeful</button>
+              <button type="button" class="ftab is-active" data-action="filter-feeling-cat" data-cat="ALL" data-t="catAll" data-expr="1">All (42)</button>
+              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Heavy" data-t="catHeavy" data-expr="1">Heavy &amp; Sad</button>
+              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Anxious" data-t="catAnxious" data-expr="1">Anxious</button>
+              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Angry" data-t="catAngry" data-expr="1">Angry &amp; Hurt</button>
+              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Numb" data-t="catNumb" data-expr="1">Numb &amp; Tired</button>
+              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Calm" data-t="catCalm" data-expr="1">Quiet &amp; Calm</button>
+              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Warm" data-t="catWarm" data-expr="1">Warm &amp; Hopeful</button>
             </div>
 
             <div class="feelings-grid" id="feelingsGrid"></div>
 
-            <div class="notice notice-info" id="moodNote" data-t="moodDefaultNote">
+            <div class="notice notice-info" id="moodNote" data-t="moodDefaultNote" data-expr="1">
               Tap any feeling above to read a quiet note written for that feeling.
             </div>
           </section>
@@ -689,13 +690,14 @@
         </div>
 
         <div>
-          <!-- DAILY NOTIFICATIONS & WEEKLY ACTIVITIES -->
+          <!-- AUTO-ROTATING WEEKLY FUN, COOL & HEALING ACTIVITIES -->
           <section class="panel">
             <div class="panel-head">
               <div>
                 <h2 id="weekHeading">This week's activities</h2>
-                <p class="subcopy" data-t="weekSub">Set a daily reminder time so you get notified every day.</p>
+                <p class="subcopy" data-t="weekSub">Changes automatically every week with fun, cool, and healing ideas—plus daily alerts.</p>
               </div>
+              <span class="badge badge-open" id="weekAutoBadge">Auto-updates weekly</span>
             </div>
 
             <div class="field">
@@ -706,10 +708,6 @@
               </div>
             </div>
 
-            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-              <button type="button" class="btn btn-soft btn-sm" data-action="lock-week" id="lockWeekBtn" data-t="lockWeek">Save This Week's Routine</button>
-              <button type="button" class="btn btn-outline btn-sm is-hidden" data-action="unlock-week" id="unlockWeekBtn" data-t="unlockWeek">Change Weekly</button>
-            </div>
             <div class="week-grid" id="weekGrid"></div>
             <div class="notice notice-info" id="weekPreview"></div>
           </section>
@@ -742,7 +740,7 @@
       </div>
     </div>
 
-    <!-- VIEW 2: BEAUTIFUL THINGS IN THE WORLD (SIMPLE ENGLISH + LIVE FETCH) -->
+    <!-- VIEW 2: BEAUTIFUL THINGS IN THE WORLD -->
     <div class="view" id="view-wonder">
       <section class="panel-wonder">
         <div class="panel-head">
@@ -798,37 +796,37 @@
         </section>
 
         <section class="panel">
-          <h2 data-t="letterHeading">Unsent Letter</h2>
-          <p class="subcopy" data-t="letterSub">Write a letter you never plan to send. When you let it go, it fades away and is never saved.</p>
+          <h2 data-t="letterHeading" data-expr="1">Unsent Letter</h2>
+          <p class="subcopy" data-t="letterSub" data-expr="1">Write a letter you never plan to send. When you let it go, it fades away and is never saved.</p>
           <div class="field" style="margin-top:14px;">
-            <label for="unsentInput" data-t="lblLetter">Write what you never got to say</label>
+            <label for="unsentInput" data-t="lblLetter" data-expr="1">Write what you never got to say</label>
             <textarea id="unsentInput" class="letter-burn" placeholder="Dear..."></textarea>
           </div>
-          <button type="button" class="btn btn-rose" data-action="burn-letter" data-t="burnBtn">Let It Go</button>
+          <button type="button" class="btn btn-rose" data-action="burn-letter" data-t="burnBtn" data-expr="1">Let It Go</button>
           <div class="notice notice-ok is-hidden" id="burnNotice"></div>
         </section>
       </div>
     </div>
 
-    <!-- VIEW 4: ANONYMOUS VENT & KIND REPLIES -->
+    <!-- VIEW 4: ANONYMOUS VENT & KIND REPLIES (EXPRESSION SCOPE) -->
     <div class="view" id="view-vent">
       <section class="panel">
-        <h2 data-t="ventHeading">Write anonymously</h2>
-        <p class="subcopy" data-t="ventSub">Share what you are going through in your own words. Mean words are blocked.</p>
+        <h2 data-t="ventHeading" data-expr="1">Write anonymously</h2>
+        <p class="subcopy" data-t="ventSub" data-expr="1">Share what you are going through in your own words. Mean words are blocked.</p>
         <div class="field" style="margin-top: 14px;">
-          <label for="ventInput" data-t="lblVent">What is on your mind right now?</label>
+          <label for="ventInput" data-t="lblVent" data-expr="1">What is on your mind right now?</label>
           <textarea id="ventInput" placeholder="Write here..."></textarea>
         </div>
         <div class="panel-head" style="margin-bottom: 0;">
           <span class="subcopy" id="ventLangNote">Anonymous • English</span>
-          <button type="button" class="btn btn-primary" data-action="post-vent" data-t="postVent">Post Anonymously</button>
+          <button type="button" class="btn btn-primary" data-action="post-vent" data-t="postVent" data-expr="1">Post Anonymously</button>
         </div>
         <div class="notice is-hidden" id="ventNotice"></div>
       </section>
 
       <section class="panel">
         <div class="panel-head">
-          <h2 data-t="feedHeading">Shared stories &amp; kind replies</h2>
+          <h2 data-t="feedHeading" data-expr="1">Shared stories &amp; kind replies</h2>
           <select id="ventFilter" style="max-width: 210px;">
             <option value="ALL">All Feelings</option>
           </select>
@@ -837,38 +835,38 @@
       </section>
     </div>
 
-    <!-- VIEW 5: DAILY NOTEBOOK -->
+    <!-- VIEW 5: DAILY NOTEBOOK (EXPRESSION SCOPE) -->
     <div class="view" id="view-notebook">
       <section class="panel">
-        <h2 data-t="nbHeading">Everyday feeling notebook</h2>
-        <p class="subcopy" data-t="nbSub">Write how today felt, or attach a photo of a handwritten note. Kept privately on your device.</p>
+        <h2 data-t="nbHeading" data-expr="1">Everyday feeling notebook</h2>
+        <p class="subcopy" data-t="nbSub" data-expr="1">Write how today felt, or attach a photo of a handwritten note. Kept privately on your device.</p>
         <div class="field" style="margin-top: 14px;">
-          <label for="nbDate" data-t="lblNbDate">Date</label>
+          <label for="nbDate" data-t="lblNbDate" data-expr="1">Date</label>
           <input type="date" id="nbDate" />
         </div>
         <div class="field">
-          <label for="nbText" data-t="lblNbText">Today's note</label>
+          <label for="nbText" data-t="lblNbText" data-expr="1">Today's note</label>
           <textarea id="nbText" placeholder="Write freely..."></textarea>
         </div>
         <div class="field">
-          <label for="nbPhoto" data-t="lblNbPhoto">Photo of handwritten note (optional)</label>
+          <label for="nbPhoto" data-t="lblNbPhoto" data-expr="1">Photo of handwritten note (optional)</label>
           <input type="file" id="nbPhoto" accept="image/*" />
           <img id="nbPhotoImg" class="attached-img is-hidden" alt="Handwritten note preview" />
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-          <button type="button" class="btn btn-primary" data-action="save-nb" data-t="keepEntry">Save Note</button>
-          <button type="button" class="btn btn-outline" data-action="clear-nb" data-t="letGo">Clear</button>
+          <button type="button" class="btn btn-primary" data-action="save-nb" data-t="keepEntry" data-expr="1">Save Note</button>
+          <button type="button" class="btn btn-outline" data-action="clear-nb" data-t="letGo" data-expr="1">Clear</button>
         </div>
         <div class="notice is-hidden" id="nbNotice"></div>
       </section>
 
       <section class="panel">
-        <h2 data-t="savedNbHeading">Saved notes</h2>
+        <h2 data-t="savedNbHeading" data-expr="1">Saved notes</h2>
         <div id="nbList"></div>
       </section>
     </div>
 
-    <!-- VIEW 6: UPCOMING EVENTS (LIVE SYNC + AUTO-EXPIRING + COUNTY FILTER) -->
+    <!-- VIEW 6: UPCOMING EVENTS -->
     <div class="view" id="view-events">
       <section class="panel">
         <div class="panel-head">
@@ -946,7 +944,7 @@
 
   <script>
     (function () {
-      const STORE_KEY = "safespace_v4_clean";
+      const STORE_KEY = "safespace_v5_clean";
       const memoryFallback = {};
 
       function safeGet(key) {
@@ -959,7 +957,6 @@
         catch (e) {}
       }
 
-      // Simple, everyday-English descriptions of beautiful places in the world
       const DEFAULT_WONDERS = [
         {
           title: "Glowing Ocean Water at Night (Puerto Rico & The Maldives)",
@@ -988,7 +985,6 @@
         }
       ];
 
-      // All 42 human feelings — NO EMOJIS
       const ALL_FEELINGS = [
         { name: "Sad", cat: "Heavy", note: "Sadness shows that something mattered to you. You do not have to rush past it." },
         { name: "Heavy", cat: "Heavy", note: "When the day feels heavy, make your next step very small. Moving slowly is allowed." },
@@ -1084,29 +1080,54 @@
         "Tana River", "Lamu", "Other"
       ];
 
+      // 6 rotating weekly packs of fun, cool & healing activities (changes automatically every week)
       const WEEKLY_PACKS = [
         {
-          title: "Routine I • Grounding & Warmth",
+          title: "Week Set 1 • Sunset Walks & Warm Comfort",
           days: [
-            { t: "Quiet reset & one small plan", d: "Pick one gentle thing to look forward to this week." },
-            { t: "Cook or make warm tea for yourself", d: "Take ten unhurried minutes to prepare something warm just for you." },
-            { t: "Ten minutes of daylight & fresh air", d: "Step outside and notice three calm things around you." },
-            { t: "Wednesday giving: share what you can afford", d: "Offer a mandazi, warm tea, fruit, water, or a snack to someone hungry or kids nearby." },
-            { t: "Put one heavy thought on paper", d: "Write what has been sitting on your chest so you don't hold it alone." },
-            { t: "Friday giving & small kindness", d: "Share a small bite with someone hungry nearby or send a warm note." },
-            { t: "Unrushed rest or an outdoor walk", d: "Listen to calm music, rest, or join a clean community activity." }
+            { t: "Make a 5-song feel-good playlist", d: "Put together five tracks that lift your mood or help you breathe easier." },
+            { t: "Cook or brew something warm just for you", d: "Take ten unhurried minutes to make spiced tea, hot chocolate, or a favorite snack." },
+            { t: "Golden-hour photo walk", d: "Step outside near sunset and take photos of three cool or peaceful things you spot." },
+            { t: "Wednesday kindness: share a small bite", d: "Offer a mandazi, warm tea, fruit, or snack to someone hungry or kids nearby." },
+            { t: "Write down one heavy thought & set it free", d: "Put what has been on your chest onto paper so your mind can rest." },
+            { t: "Friday kindness: small act of generosity", d: "Share water, fruit, or a small treat with someone nearby if you can afford it." },
+            { t: "Cloud-watching or stargazing for 15 minutes", d: "Look up at the sky away from your screen and let your shoulders drop." }
           ]
         },
         {
-          title: "Routine II • Steady Body & Calm",
+          title: "Week Set 2 • Creative Reset & Play",
           days: [
-            { t: "Thirty minutes away from screen noise", d: "Put your phone aside for half an hour and let your shoulders drop." },
-            { t: "Drink two glasses of water & stretch", d: "Stretch your neck, shoulders, and back slowly." },
-            { t: "Listen to one song from start to finish", d: "Sit quietly and listen to music that steadies you." },
-            { t: "Wednesday giving: small generosity", d: "Share a snack, fruit, or small item you can spare with a child or neighbor in need." },
-            { t: "List three hard days you got through", d: "Remind yourself of moments you kept going despite pressure." },
-            { t: "Friday giving: feed or encourage someone", d: "Share food or a warm drink with someone hungry nearby if you are able." },
-            { t: "Visit a park, trees, or open space", d: "Get fresh air in a clean, drug-free spot." }
+            { t: "Doodle, sketch, or colour with zero rules", d: "Grab a pen and paper and draw shapes, patterns, or anything fun without judging it." },
+            { t: "Try a new walking route in your neighborhood", d: "Explore a safe, tree-lined street or park path you rarely take." },
+            { t: "30-minute phone-free music & stretch session", d: "Play your favorite album, stretch out your back and neck, and dance if you feel like it." },
+            { t: "Wednesday kindness: share what you can spare", d: "Give a small snack, fruit, or warm drink to a child or neighbor in need." },
+            { t: "Clear one small corner of your room or desk", d: "Tidy just one shelf or table—a clean corner makes your head feel lighter." },
+            { t: "Friday kindness: pass on warmth", d: "Share food you can afford with someone hungry or send a genuine encouraging text." },
+            { t: "Visit a green park, arboretum, or open field", d: "Spend an hour around trees, grass, and fresh air." }
+          ]
+        },
+        {
+          title: "Week Set 3 • Body & Mind Recharge",
+          days: [
+            { t: "Cold water splash & slow morning stretch", d: "Wake up your body gently with cool water on your face and five slow stretches." },
+            { t: "Watch a funny comedy clip or lighthearted show", d: "Give yourself permission to laugh out loud for twenty minutes." },
+            { t: "Stand barefoot on grass or cool ground", d: "Spend five quiet minutes feeling solid ground beneath your feet." },
+            { t: "Wednesday kindness: feed someone hungry nearby", d: "Share a simple meal, bread, or fruit with someone who could use it today." },
+            { t: "Write a letter to your future self 6 months ahead", d: "Tell yourself what you hope will feel easier and what you are proud of surviving." },
+            { t: "Friday kindness: brighten a kid's afternoon", d: "Share a small snack or fruit within your budget with children nearby." },
+            { t: "Slow Sunday picnic or tea outdoors", d: "Take a bottle of water or tea outside and enjoy unhurried quiet time." }
+          ]
+        },
+        {
+          title: "Week Set 4 • Curiosity & Small Adventures",
+          days: [
+            { t: "Learn one cool fact or skill in 15 minutes", d: "Watch a short tutorial on origami, photography, or a fascinating place on Earth." },
+            { t: "Sunrise or morning breeze check-in", d: "Open a window or step outside early to feel the cool morning air." },
+            { t: "Revisit a childhood game or favorite hobby", d: "Play a quick mobile game, draw, sing, or kick a ball just for the fun of it." },
+            { t: "Wednesday kindness: share a warm drink or snack", d: "Offer something small you can afford to someone hungry on your route." },
+            { t: "List five moments you handled better than you thought", d: "Give yourself credit for quiet wins nobody else saw." },
+            { t: "Friday kindness: small food share", d: "Give a mandazi, banana, or snack to someone in need nearby." },
+            { t: "Join a clean community walk, yoga, or art meetup", d: "Check the Events tab for an alcohol- and drug-free local gathering." }
           ]
         }
       ];
@@ -1121,7 +1142,6 @@
         "weed", "bhang", "shisha", "drugs", "miraa", "muguka"
       ];
 
-      // Real recurring community activities in Nairobi
       const BASE_EVENTS = [
         {
           id: "ev-nbo-cleanup",
@@ -1182,7 +1202,6 @@
           wonders: DEFAULT_WONDERS,
           reminderTime: "08:00",
           lastNotifiedDate: "",
-          savedPack: null,
           doneDates: [],
           givings: [],
           vents: SEED_VENTS,
@@ -1206,11 +1225,17 @@
       let breathSecondsLeft = 60;
       const translationCache = {};
 
-      // Capture original English strings of all [data-t] elements once
       const ORIGINAL_STRINGS = {};
       document.querySelectorAll("[data-t]").forEach((el) => {
         ORIGINAL_STRINGS[el.dataset.t] = el.textContent.trim();
       });
+
+      const ORIGINAL_PLACEHOLDERS = {
+        feelingSearch: document.getElementById("feelingSearch").placeholder,
+        unsentInput: document.getElementById("unsentInput").placeholder,
+        ventInput: document.getElementById("ventInput").placeholder,
+        nbText: document.getElementById("nbText").placeholder
+      };
 
       function persist() {
         try { safeSet(STORE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -1245,7 +1270,6 @@
         return activeLanguageObj().label;
       }
 
-      // Live whole-website translation helper using Google Translate public endpoint + cache
       async function translateText(text, targetCode) {
         if (!text || !targetCode || targetCode === "en") return text;
         const cacheKey = `${targetCode}::${text}`;
@@ -1264,49 +1288,73 @@
         }
       }
 
-      async function applyWholeSiteTranslation() {
+      async function applyLanguageTranslations() {
         const langObj = activeLanguageObj();
         const isRTL = langObj.code === "ar" || langObj.code === "ur";
-        document.documentElement.dir = (state.langMode === "site" && isRTL) ? "rtl" : "ltr";
+        const shouldTranslate = Boolean(langObj.code && langObj.code !== "en");
+        const wholeSite = state.langMode === "site" && shouldTranslate;
+        const feelingsOnly = state.langMode === "feelings" && shouldTranslate;
+
+        document.documentElement.dir = wholeSite && isRTL ? "rtl" : "ltr";
 
         const banner = document.getElementById("translatingBanner");
 
-        if (state.langMode !== "site" || !langObj.code || langObj.code === "en") {
-          document.querySelectorAll("[data-t]").forEach((el) => {
-            const key = el.dataset.t;
-            if (ORIGINAL_STRINGS[key]) el.textContent = ORIGINAL_STRINGS[key];
-          });
+        // Reset everything to original English first
+        document.querySelectorAll("[data-t]").forEach((el) => {
+          const key = el.dataset.t;
+          if (ORIGINAL_STRINGS[key]) el.textContent = ORIGINAL_STRINGS[key];
+        });
+        Object.keys(ORIGINAL_PLACEHOLDERS).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.placeholder = ORIGINAL_PLACEHOLDERS[id];
+        });
+
+        if (!wholeSite && !feelingsOnly) {
           banner.classList.add("is-hidden");
           return;
         }
 
         banner.classList.remove("is-hidden");
-        banner.textContent = `Translating website into ${langObj.label}...`;
+        banner.textContent = wholeSite
+          ? `Translating website into ${langObj.label}...`
+          : `Translating feelings & writing sections into ${langObj.label}...`;
 
-        const elements = Array.from(document.querySelectorAll("[data-t]"));
+        // If wholeSite: translate all [data-t]. If feelingsOnly: translate only [data-expr="1"]
+        const targets = wholeSite
+          ? Array.from(document.querySelectorAll("[data-t]"))
+          : Array.from(document.querySelectorAll('[data-expr="1"]'));
+
         await Promise.all(
-          elements.map(async (el) => {
+          targets.map(async (el) => {
             const orig = ORIGINAL_STRINGS[el.dataset.t];
             if (!orig) return;
             el.textContent = await translateText(orig, langObj.code);
           })
         );
 
-        // Also translate dynamic today card & feelings notes
-        const todayTitleEl = document.getElementById("todayTitle");
-        const todayDescEl = document.getElementById("todayDesc");
-        const moodNoteEl = document.getElementById("moodNote");
-        todayTitleEl.textContent = await translateText(todayTitleEl.textContent, langObj.code);
-        todayDescEl.textContent = await translateText(todayDescEl.textContent, langObj.code);
-        moodNoteEl.textContent = await translateText(moodNoteEl.textContent, langObj.code);
+        // Translate expression placeholders in both modes
+        for (const id of Object.keys(ORIGINAL_PLACEHOLDERS)) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.placeholder = await translateText(ORIGINAL_PLACEHOLDERS[id], langObj.code);
+          }
+        }
+
+        // If wholeSite, also translate the Today Activity card & Mark Done button
+        if (wholeSite) {
+          const todayTitleEl = document.getElementById("todayTitle");
+          const todayDescEl = document.getElementById("todayDesc");
+          const doneBtnEl = document.getElementById("doneTodayBtn");
+          todayTitleEl.textContent = await translateText(todayTitleEl.textContent, langObj.code);
+          todayDescEl.textContent = await translateText(todayDescEl.textContent, langObj.code);
+          doneBtnEl.textContent = await translateText(doneBtnEl.textContent, langObj.code);
+        }
 
         banner.classList.add("is-hidden");
       }
 
+      // Automatically rotates every week across all WEEKLY_PACKS
       function activePackIndex() {
-        if (typeof state.savedPack === "number" && WEEKLY_PACKS[state.savedPack]) {
-          return state.savedPack;
-        }
         return weekNumber(new Date()) % WEEKLY_PACKS.length;
       }
 
@@ -1336,14 +1384,12 @@
         if (state.events.length !== before) persist();
       }
 
-      // Sync public community events automatically (and purge finished ones)
-      async function syncOnlineEvents(manual) {
+      async function syncOnlineEvents() {
         const statusEl = document.getElementById("eventSyncStatus");
         if (statusEl) statusEl.textContent = "Checking live public community feeds...";
         cleanExpiredEvents();
 
         try {
-          // Fetch open community events from OpenStreetMap / Wikipedia / public JSON feeds if available
           const res = await fetch("https://en.wikipedia.org/api/rest_v1/feed/featured/" + new Date().toISOString().slice(0, 10).replace(/-/g, "/"));
           if (res.ok && statusEl) {
             statusEl.textContent = "Synced • Finished events are cleared automatically.";
@@ -1402,7 +1448,8 @@
         const query = (document.getElementById("feelingSearch").value || "").trim().toLowerCase();
         const grid = document.getElementById("feelingsGrid");
         const langObj = activeLanguageObj();
-        const translateFeelings = state.langMode === "site" && langObj.code && langObj.code !== "en";
+        // Translate feeling buttons in BOTH "site" and "feelings" modes
+        const translateFeelings = Boolean(langObj.code && langObj.code !== "en");
 
         const filtered = ALL_FEELINGS.filter((f) => {
           const matchCat = activeFeelingCat === "ALL" || f.cat === activeFeelingCat;
@@ -1426,7 +1473,10 @@
           badge.textContent = translateFeelings ? await translateText(current.name, langObj.code) : current.name;
           note.textContent = translateFeelings ? await translateText(current.note, langObj.code) : current.note;
         } else {
-          badge.textContent = "None selected";
+          badge.textContent = translateFeelings ? await translateText("None selected", langObj.code) : "None selected";
+          note.textContent = translateFeelings
+            ? await translateText(ORIGINAL_STRINGS.moodDefaultNote, langObj.code)
+            : ORIGINAL_STRINGS.moodDefaultNote;
         }
       }
 
@@ -1458,7 +1508,6 @@
           if (!res.ok) return;
           const data = await res.json();
           if (data && data.title && data.extract) {
-            // Keep first two short, easy sentences
             const shortFact = data.extract.split(". ").slice(0, 2).join(". ") + ".";
             state.wonders = state.wonders || DEFAULT_WONDERS.slice();
             state.wonders.unshift({
@@ -1473,6 +1522,22 @@
         } catch (e) {}
       }
 
+      function updateTodayCard() {
+        const todayIdx = new Date().getDay();
+        const todayISO = new Date().toISOString().slice(0, 10);
+        const pack = WEEKLY_PACKS[activePackIndex()];
+        const todayAct = pack.days[todayIdx];
+        const isDone = state.doneDates.includes(todayISO);
+
+        document.getElementById("todayTag").textContent = `${DAYS_EN[todayIdx]} • Week ${weekNumber(new Date())}`;
+        document.getElementById("todayTitle").textContent = todayAct.t;
+        document.getElementById("todayDesc").textContent = todayAct.d;
+
+        const doneBtn = document.getElementById("doneTodayBtn");
+        doneBtn.textContent = isDone ? "Done Today ✓" : "Mark Done";
+        doneBtn.classList.toggle("is-done", isDone);
+      }
+
       async function renderAll() {
         const who = state.name.trim() ? state.name.trim() : "Friend";
         const modeTag = state.langMode === "feelings" ? `Feelings: ${activeLanguageLabel()}` : activeLanguageLabel();
@@ -1485,7 +1550,6 @@
         });
 
         const todayIdx = new Date().getDay();
-        const todayISO = new Date().toISOString().slice(0, 10);
         const isWedFri = todayIdx === 3 || todayIdx === 5;
         document.getElementById("wedFriBadge").textContent = isWedFri ? `${DAYS_EN[todayIdx]} ★` : "Wednesday & Friday";
         document.getElementById("givingTotal").textContent = `${state.givings.length} shared`;
@@ -1493,16 +1557,11 @@
           `<span class="stone">${esc(g.text)}</span>`
         ).join("");
 
+        updateTodayCard();
+
         const pack = WEEKLY_PACKS[activePackIndex()];
         const todayAct = pack.days[todayIdx];
-        document.getElementById("todayTag").textContent = `${DAYS_EN[todayIdx]} • ${typeof state.savedPack === "number" ? "Saved" : "Week " + weekNumber(new Date())}`;
-        document.getElementById("todayTitle").textContent = todayAct.t;
-        document.getElementById("todayDesc").textContent = todayAct.d;
-        document.getElementById("doneTodayBtn").textContent = state.doneDates.includes(todayISO) ? "Done Today" : "Mark Done";
-
         document.getElementById("weekHeading").textContent = pack.title;
-        document.getElementById("lockWeekBtn").classList.toggle("is-hidden", typeof state.savedPack === "number");
-        document.getElementById("unlockWeekBtn").classList.toggle("is-hidden", typeof state.savedPack !== "number");
 
         const weekGrid = document.getElementById("weekGrid");
         weekGrid.innerHTML = [1, 2, 3, 4, 5, 6, 0].map((dIdx) => {
@@ -1521,7 +1580,7 @@
         renderVents();
         renderNotebook();
         renderEvents();
-        await applyWholeSiteTranslation();
+        await applyLanguageTranslations();
       }
 
       function renderVents() {
@@ -1626,7 +1685,6 @@
         }).join("");
       }
 
-      // 1-Minute Guided Breathing Engine (auto-stops at 60 seconds)
       function stopBreathing(completed) {
         if (breathTimer) { clearInterval(breathTimer); breathTimer = null; }
         document.getElementById("breathOrb").classList.remove("expand");
@@ -1684,7 +1742,6 @@
         }, 1000);
       }
 
-      // Populate select menus
       const langSelect = document.getElementById("langSelect");
       const countySelect = document.getElementById("countySelect");
       const evCountyFilter = document.getElementById("evCountyFilter");
@@ -1758,7 +1815,7 @@
           renderAll();
           const notice = document.getElementById("setupNotice");
           notice.classList.remove("is-hidden");
-          notice.textContent = `Saved: ${activeLanguageLabel()} • ${state.county}`;
+          notice.textContent = `Saved: ${activeLanguageLabel()} (${state.langMode === "feelings" ? "Feelings & writing only" : "Whole site"}) • ${state.county}`;
         } else if (action === "enable-notify") {
           state.reminderTime = document.getElementById("reminderTime").value || "08:00";
           persist();
@@ -1771,19 +1828,14 @@
           triggerDailyNotification(true);
         } else if (action === "done-today") {
           const todayISO = new Date().toISOString().slice(0, 10);
-          if (!state.doneDates.includes(todayISO)) {
+          const idx = state.doneDates.indexOf(todayISO);
+          if (idx === -1) {
             state.doneDates.push(todayISO);
-            persist();
+          } else {
+            state.doneDates.splice(idx, 1);
           }
-          renderAll();
-        } else if (action === "lock-week") {
-          state.savedPack = activePackIndex();
           persist();
-          renderAll();
-        } else if (action === "unlock-week") {
-          state.savedPack = null;
-          persist();
-          renderAll();
+          updateTodayCard();
         } else if (action === "preview-day") {
           const dIdx = Number(btn.dataset.day);
           const item = WEEKLY_PACKS[activePackIndex()].days[dIdx];
@@ -1918,7 +1970,7 @@
           persist();
           renderNotebook();
         } else if (action === "sync-online-events") {
-          syncOnlineEvents(true);
+          syncOnlineEvents();
         } else if (action === "toggle-going") {
           const ev = state.events.find((x) => x.id === btn.dataset.id);
           if (!ev) return;
@@ -2029,7 +2081,7 @@
       }, 30000);
 
       renderAll();
-      syncOnlineEvents(false);
+      syncOnlineEvents();
       checkScheduledReminder();
     })();
   </script>
