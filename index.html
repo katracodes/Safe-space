@@ -3,29 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Safe Space — Breathe, Feel, Share &amp; Belong</title>
+  <title>Safe Space — Feel, Breathe, Write &amp; Belong</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #faf7f2;
-      --paper-warm: #f2ece3;
-      --ink: #1e1b24;
-      --ink-soft: #575166;
-      --plum: #5b32b8;
-      --plum-deep: #43228f;
-      --plum-mist: #eee8fb;
-      --rose: #c84b7a;
-      --rose-mist: #fcebf2;
-      --sage: #246a4f;
-      --sage-mist: #e5f3ec;
-      --amber: #8f5414;
-      --amber-mist: #fdf0de;
-      --crimson: #a62626;
+      --paper: #fbf8f3;
+      --paper-warm: #f3ece1;
+      --card: #ffffff;
+      --ink: #1c1923;
+      --ink-soft: #585268;
+      --plum: #5930b8;
+      --plum-deep: #3f1f8c;
+      --plum-mist: #eee7fc;
+      --rose: #c64777;
+      --rose-mist: #fceaf1;
+      --sage: #1f6b4e;
+      --sage-mist: #e3f4ec;
+      --amber: #915210;
+      --amber-mist: #fdf0dd;
+      --crimson: #a82424;
       --crimson-mist: #fde8e8;
-      --line: rgba(30, 27, 36, 0.12);
-      --line-strong: rgba(30, 27, 36, 0.2);
+      --line: rgba(28, 25, 35, 0.1);
+      --line-strong: rgba(28, 25, 35, 0.18);
+      --shadow-sm: 0 4px 16px rgba(28, 25, 35, 0.04);
+      --shadow-md: 0 14px 34px rgba(45, 27, 84, 0.12);
       --serif: "Fraunces", Georgia, serif;
       --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --radius-xl: 26px;
@@ -39,19 +42,23 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: rgba(91, 50, 184, 0.16);
+      -webkit-tap-highlight-color: rgba(89, 48, 184, 0.15);
     }
 
     body {
       font-family: var(--sans);
-      background-color: var(--paper);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(238, 231, 252, 0.65) 0%, transparent 42%),
+        radial-gradient(circle at 90% 18%, rgba(252, 234, 241, 0.55) 0%, transparent 38%),
+        var(--paper);
       color: var(--ink);
       line-height: 1.65;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
+      min-height: 100vh;
     }
 
-    @media (min-width: 860px) {
-      body { padding-bottom: 48px; }
+    @media (min-width: 900px) {
+      body { padding-bottom: 52px; }
     }
 
     button, select, input, textarea { touch-action: manipulation; }
@@ -63,12 +70,13 @@
       padding: 0 18px;
     }
 
+    /* Sticky Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(250, 247, 242, 0.96);
-      backdrop-filter: blur(12px);
+      background: rgba(251, 248, 243, 0.94);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
 
@@ -83,26 +91,27 @@
     .wordmark {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       background: none;
       border: none;
       color: var(--ink);
       font-family: var(--serif);
-      font-size: 1.3rem;
-      font-weight: 600;
+      font-size: 1.35rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .wordmark-dot {
-      width: 12px;
-      height: 12px;
+    .wordmark-orb {
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--plum), var(--rose));
+      box-shadow: 0 0 0 4px rgba(89, 48, 184, 0.14);
     }
 
     .top-nav { display: none; align-items: center; gap: 4px; }
 
-    @media (min-width: 860px) {
+    @media (min-width: 900px) {
       .top-nav { display: flex; }
       .bottom-bar { display: none !important; }
     }
@@ -114,28 +123,29 @@
       font-family: var(--sans);
       font-size: 0.86rem;
       font-weight: 600;
-      padding: 8px 13px;
+      padding: 8px 14px;
       border-radius: var(--radius-full);
       cursor: pointer;
+      transition: all 0.18s ease;
     }
 
+    .nav-pill:hover { background: rgba(89, 48, 184, 0.08); color: var(--ink); }
     .nav-pill.is-active { background: var(--plum); color: #fff; }
-
-    .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .locale-chip {
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--plum-deep);
       background: var(--plum-mist);
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: var(--radius-full);
-      max-width: 195px;
+      max-width: 220px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    /* Mobile Bottom Bar (6 clear tabs including Notebook) */
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -143,8 +153,9 @@
       right: 0;
       z-index: 120;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      background: rgba(250, 247, 242, 0.98);
+      grid-template-columns: repeat(6, 1fr);
+      background: rgba(251, 248, 243, 0.98);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--line-strong);
       padding: 6px 4px 10px;
     }
@@ -154,7 +165,7 @@
       border: none;
       color: var(--ink-soft);
       font-family: var(--sans);
-      font-size: 0.7rem;
+      font-size: 0.67rem;
       font-weight: 700;
       padding: 8px 2px;
       border-radius: var(--radius-sm);
@@ -163,8 +174,13 @@
 
     .bottom-btn.is-active { color: var(--plum); background: var(--plum-mist); }
 
-    .hero {
-      padding: 28px 0 22px;
+    /* Views */
+    .view { display: none; padding-top: 24px; }
+    .view.is-visible { display: block; }
+
+    /* Home-Only Hero */
+    .home-hero {
+      padding-bottom: 24px;
       border-bottom: 1px solid var(--line);
       margin-bottom: 24px;
     }
@@ -176,13 +192,13 @@
       align-items: center;
     }
 
-    @media (min-width: 860px) {
-      .hero-grid { grid-template-columns: 1.3fr 0.95fr; gap: 34px; }
+    @media (min-width: 880px) {
+      .hero-grid { grid-template-columns: 1.28fr 0.95fr; gap: 34px; }
     }
 
     .eyebrow {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -190,9 +206,9 @@
       margin-bottom: 8px;
     }
 
-    .hero h1 {
+    .home-hero h1 {
       font-family: var(--serif);
-      font-size: clamp(1.8rem, 4vw, 2.85rem);
+      font-size: clamp(1.85rem, 4vw, 2.85rem);
       font-weight: 600;
       line-height: 1.15;
       margin-bottom: 12px;
@@ -202,11 +218,13 @@
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .today-feature {
-      background: linear-gradient(155deg, #2d1b54 0%, #4b2d8a 60%, #733e79 100%);
+      background: linear-gradient(150deg, #27174b 0%, #4d2c91 58%, #833d78 100%);
       color: #fff;
       border-radius: var(--radius-xl);
       padding: 24px;
-      box-shadow: 0 16px 36px rgba(45, 27, 84, 0.16);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
     }
 
     .today-tag {
@@ -214,38 +232,37 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.82);
       margin-bottom: 6px;
     }
 
     .today-feature h2 {
       font-family: var(--serif);
-      font-size: 1.32rem;
+      font-size: 1.35rem;
       font-weight: 500;
       line-height: 1.28;
       margin-bottom: 8px;
     }
 
-    .today-feature p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.88); margin-bottom: 16px; }
+    .today-feature p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 16px; }
 
-    .view { display: none; }
-    .view.is-visible { display: block; }
-
+    /* Layout & Panels */
     .two-col { display: grid; grid-template-columns: 1fr; gap: 22px; }
-    @media (min-width: 860px) {
-      .two-col { grid-template-columns: 1.2fr 0.8fr; align-items: start; }
+    @media (min-width: 880px) {
+      .two-col { grid-template-columns: 1.22fr 0.82fr; align-items: start; }
     }
 
     .panel {
-      background: #fff;
+      background: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       padding: 22px;
       margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
     }
 
     .panel-warm {
-      background: var(--paper-warm);
+      background: linear-gradient(165deg, #f8f2e8 0%, #f3e9dc 100%);
       border: 1px solid var(--line-strong);
       border-radius: var(--radius-lg);
       padding: 22px;
@@ -253,8 +270,16 @@
     }
 
     .panel-wonder {
-      background: linear-gradient(135deg, #eef6f2 0%, #f5f0fc 100%);
-      border: 1px solid rgba(36, 106, 79, 0.22);
+      background: linear-gradient(145deg, #ebf6f0 0%, #f4effd 100%);
+      border: 1px solid rgba(31, 107, 78, 0.2);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .panel-talk {
+      background: linear-gradient(145deg, #fdf5ee 0%, #f8eefb 100%);
+      border: 1px solid rgba(198, 71, 119, 0.22);
       border-radius: var(--radius-lg);
       padding: 22px;
       margin-bottom: 20px;
@@ -269,15 +294,15 @@
       margin-bottom: 14px;
     }
 
-    .panel h2, .panel-warm h2, .panel-wonder h2 {
+    .panel h2, .panel-warm h2, .panel-wonder h2, .panel-talk h2 {
       font-family: var(--serif);
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 600;
     }
 
-    .panel h3, .panel-warm h3, .panel-wonder h3 {
+    .panel h3, .panel-warm h3, .panel-wonder h3, .panel-talk h3 {
       font-family: var(--serif);
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 600;
       margin-bottom: 6px;
     }
@@ -298,7 +323,7 @@
       padding: 11px 13px;
     }
 
-    textarea { min-height: 100px; resize: vertical; }
+    textarea { min-height: 104px; resize: vertical; }
 
     .mode-choices {
       display: grid;
@@ -341,6 +366,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      text-decoration: none;
     }
 
     .btn-primary { background: var(--plum); color: #fff; }
@@ -349,7 +375,7 @@
     .btn-sage { background: var(--sage); color: #fff; }
     .btn-outline { background: #fff; color: var(--ink); border-color: var(--line-strong); }
     .btn-glass { background: rgba(255, 255, 255, 0.18); color: #fff; border-color: rgba(255, 255, 255, 0.35); }
-    .btn-glass.is-done { background: #246a4f; border-color: #349670; color: #fff; }
+    .btn-glass.is-done { background: #1f6b4e; border-color: #369e76; color: #fff; }
     .btn-sm { min-height: 36px; padding: 7px 12px; font-size: 0.82rem; }
     .btn-full { width: 100%; }
 
@@ -380,6 +406,18 @@
     }
     .feeling-pill.is-picked { background: var(--rose-mist); border-color: var(--rose); color: #8f224c; }
 
+    .talk-quote {
+      font-family: var(--serif);
+      font-size: 1.06rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.72);
+      border-left: 3px solid var(--rose);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 12px 0;
+    }
+
     .breath-box {
       display: flex;
       flex-direction: column;
@@ -396,7 +434,7 @@
       width: 132px;
       height: 132px;
       border-radius: 50%;
-      background: radial-gradient(circle, #8a64e8 0%, #5b32b8 100%);
+      background: radial-gradient(circle, #8a64e8 0%, #5930b8 100%);
       color: #fff;
       display: flex;
       flex-direction: column;
@@ -499,97 +537,121 @@
 
     .helpline-list { list-style: none; display: grid; gap: 8px; margin-top: 10px; font-size: 0.9rem; }
 
-    .discreet-cover {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: #fff;
-      color: #222;
-      padding: 28px 20px;
-      overflow-y: auto;
-    }
-
     .is-hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div id="discreetCover" class="discreet-cover is-hidden">
-    <div class="container" style="max-width: 760px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #ddd; padding-bottom:12px; margin-bottom:20px;">
-        <strong>Study Notes — Computer Applications &amp; Information Systems</strong>
-        <button type="button" class="btn btn-outline btn-sm" data-action="toggle-discreet">Return</button>
-      </div>
-      <h2 style="margin-bottom:10px;">Revision Summary: Records, Validation &amp; File Storage</h2>
-      <p style="margin-bottom:12px;">1. Input validation checks required fields, date ranges, and allowed categories before saving records.</p>
-      <p style="margin-bottom:12px;">2. Filtering subsets records by matching criteria such as location, status, or category.</p>
-      <p>3. Scheduled reminders trigger periodic checks without blocking the main interface.</p>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="container header-inner">
       <button type="button" class="wordmark" data-action="nav" data-view="home">
-        <span class="wordmark-dot" aria-hidden="true"></span>
+        <span class="wordmark-orb" aria-hidden="true"></span>
         <span data-t="brand">Safe Space</span>
       </button>
 
       <nav class="top-nav" aria-label="Primary navigation">
-        <button type="button" class="nav-pill is-active" data-action="nav" data-view="home" data-t="navHome">Home &amp; Feelings</button>
-        <button type="button" class="nav-pill" data-action="nav" data-view="wonder" data-t="navWonder">World Wonders</button>
-        <button type="button" class="nav-pill" data-action="nav" data-view="calm" data-t="navCalm">Calm &amp; Release</button>
-        <button type="button" class="nav-pill" data-action="nav" data-view="vent" data-t="navVent">Anonymous Vent</button>
+        <button type="button" class="nav-pill is-active" data-action="nav" data-view="home" data-t="navHome">Home</button>
         <button type="button" class="nav-pill" data-action="nav" data-view="notebook" data-t="navNotebook">Notebook</button>
+        <button type="button" class="nav-pill" data-action="nav" data-view="vent" data-t="navVent">Anonymous Vent</button>
+        <button type="button" class="nav-pill" data-action="nav" data-view="calm" data-t="navCalm">Calm &amp; Release</button>
+        <button type="button" class="nav-pill" data-action="nav" data-view="wonder" data-t="navWonder">World Wonders</button>
         <button type="button" class="nav-pill" data-action="nav" data-view="events" data-t="navEvents">Events</button>
       </nav>
 
       <div class="header-actions">
         <span class="locale-chip" id="localeChip">English • Nairobi</span>
-        <button type="button" class="btn btn-outline btn-sm" data-action="toggle-discreet" data-t="quickHide">Quick Hide</button>
       </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow" data-t="eyebrow">A quiet corner for ordinary days</span>
-        <h1 data-t="heroTitle">Every feeling you carry has a name—and a safe place to rest.</h1>
-        <p class="hero-lead" data-t="heroLead">
-          Use your own language across the whole site or only when writing about how you feel, enjoy fresh weekly fun and healing activities, explore beautiful places in the world, and see upcoming drug-free events near you.
-        </p>
-        <div class="hero-actions">
-          <button type="button" class="btn btn-primary" data-action="nav" data-view="vent" data-t="heroVent">Share Anonymously</button>
-          <button type="button" class="btn btn-sage" data-action="nav" data-view="wonder" data-t="heroWonder">Beautiful Places</button>
-          <button type="button" class="btn btn-outline" data-action="nav" data-view="events" data-t="heroEvents">Upcoming Events</button>
-        </div>
-      </div>
-
-      <aside class="today-feature" aria-live="polite">
-        <div class="today-tag" id="todayTag">Today's Activity</div>
-        <h2 id="todayTitle">Cook or make warm tea for yourself</h2>
-        <p id="todayDesc">Take ten unhurried minutes to prepare something warm just for you.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button type="button" class="btn btn-glass btn-sm" data-action="remind-now" data-t="remindBtn">Notify Me Now</button>
-          <button type="button" class="btn btn-glass btn-sm" data-action="done-today" id="doneTodayBtn">Mark Done</button>
-        </div>
-      </aside>
-    </div>
-  </section>
-
   <main class="container">
-    <div class="notice notice-info is-hidden" id="liveReminderBanner" style="margin-bottom: 18px;"></div>
-    <div class="notice notice-info is-hidden" id="translatingBanner" style="margin-bottom: 18px;">Translating...</div>
+    <div class="notice notice-info is-hidden" id="liveReminderBanner" style="margin-top: 16px;"></div>
+    <div class="notice notice-info is-hidden" id="translatingBanner" style="margin-top: 16px;">Translating...</div>
 
-    <!-- VIEW 1: HOME, LANGUAGE & ALL FEELINGS -->
+    <!-- VIEW 1: HOME (ONLY PLACE WITH THE WELCOME HERO) -->
     <div class="view is-visible" id="view-home">
+      <section class="home-hero">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow" data-t="eyebrow">A quiet place for real life</span>
+            <h1 data-t="heroTitle">Every feeling you carry has a name—and a safe place to rest.</h1>
+            <p class="hero-lead" data-t="heroLead">
+              Name what you are feeling, read a heart-to-heart talk made to lift your spirit, write privately in your notebook, and discover fun weekly ideas and drug-free events in your county.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-action="nav" data-view="notebook" data-t="heroNotebook">Open My Notebook</button>
+              <button type="button" class="btn btn-soft" data-action="nav" data-view="vent" data-t="heroVent">Share Anonymously</button>
+              <button type="button" class="btn btn-outline" data-action="nav" data-view="events" data-t="heroEvents">Events Near Me</button>
+            </div>
+          </div>
+
+          <aside class="today-feature" aria-live="polite">
+            <div class="today-tag" id="todayTag">Today's Adventure</div>
+            <h2 id="todayTitle">Golden-hour sunset &amp; sky photography</h2>
+            <p id="todayDesc">Step outside 20 minutes before sunset, watch the colours shift across the sky, and snap one photo worth keeping.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-glass btn-sm" data-action="remind-now" data-t="remindBtn">Send Alert Now</button>
+              <button type="button" class="btn btn-glass btn-sm" data-action="done-today" id="doneTodayBtn">Mark Done</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
       <div class="two-col">
         <div>
+          <!-- ALL POSSIBLE FEELINGS -->
+          <section class="panel" id="feelingsPanel">
+            <div class="panel-head">
+              <div>
+                <h2 data-t="moodHeading" data-expr="1">How are you feeling right now?</h2>
+                <p class="subcopy" data-t="moodSub" data-expr="1">Pick the exact word that fits—or search any emotion.</p>
+              </div>
+              <span class="badge" id="pickedFeelingBadge">None selected</span>
+            </div>
+
+            <div class="field">
+              <input type="text" id="feelingSearch" placeholder="Search a feeling (e.g., heartbroken, numb, overwhelmed, hopeful, lonely, proud)..." />
+            </div>
+
+            <div class="feeling-tabs" id="feelingTabs">
+              <button type="button" class="ftab is-active" data-action="filter-feeling-cat" data-cat="ALL" data-t="catAll" data-expr="1">All (42)</button>
+              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Heavy" data-t="catHeavy" data-expr="1">Heavy &amp; Sad</button>
+              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Anxious" data-t="catAnxious" data-expr="1">Anxious</button>
+              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Angry" data-t="catAngry" data-expr="1">Angry &amp; Hurt</button>
+              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Numb" data-t="catNumb" data-expr="1">Numb &amp; Tired</button>
+              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Calm" data-t="catCalm" data-expr="1">Quiet &amp; Calm</button>
+              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Warm" data-t="catWarm" data-expr="1">Warm &amp; Hopeful</button>
+            </div>
+
+            <div class="feelings-grid" id="feelingsGrid"></div>
+
+            <div class="notice notice-info" id="moodNote" data-t="moodDefaultNote" data-expr="1">
+              Tap any feeling above to read a quiet note written for that feeling.
+            </div>
+          </section>
+
+          <!-- HEART-TO-HEART UPLIFTING TALK -->
+          <section class="panel-talk">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow" style="color: var(--rose);" data-t="talkEyebrow" data-expr="1">A Heart-to-Heart Talk</span>
+                <h2 id="talkTitle" data-expr="1">You do not have to carry tomorrow on today's shoulders</h2>
+              </div>
+              <button type="button" class="btn btn-rose btn-sm" data-action="next-talk" data-t="nextTalkBtn" data-expr="1">Another Talk</button>
+            </div>
+            <blockquote class="talk-quote" id="talkBody" data-expr="1">
+              Even strong people get tired of pretending they are fine. You are allowed to pause, drop your shoulders, and celebrate surviving days nobody else knew were hard. The version of you six months from now is quietly rooting for you to keep going gently.
+            </blockquote>
+            <p class="subcopy" id="talkTakeaway" data-expr="1">
+              Takeaway: Be as kind to yourself tonight as you would be to your closest friend.
+            </p>
+          </section>
+
           <!-- LANGUAGE & COUNTY -->
           <section class="panel" id="setupPanel">
             <div class="panel-head">
               <div>
-                <h2 data-t="setupHeading">Language &amp; Location</h2>
-                <p class="subcopy" data-t="setupSub">Pick a language and choose whether to change the whole website or only the part where you express your feelings.</p>
+                <h2 data-t="setupHeading">Language &amp; County</h2>
+                <p class="subcopy" data-t="setupSub">Translate the entire site, or keep menus in English and use your language only when expressing feelings.</p>
               </div>
               <button type="button" class="btn btn-outline btn-sm" data-action="toggle-setup" data-t="toggleBtn">Hide / Show</button>
             </div>
@@ -604,7 +666,7 @@
                   </button>
                   <button type="button" class="mode-card" data-action="set-lang-mode" data-mode="feelings">
                     <strong data-t="modeFeelingsTitle">Only when writing about feelings</strong>
-                    <span data-t="modeFeelingsDesc">Keep menus in English and translate feelings, prompts, and writing sections into your language.</span>
+                    <span data-t="modeFeelingsDesc">Keep menus in English and translate feelings, talks, vent &amp; notebook into your language.</span>
                   </button>
                 </div>
               </div>
@@ -635,50 +697,19 @@
             <div class="notice notice-ok is-hidden" id="setupNotice"></div>
           </section>
 
-          <!-- ALL POSSIBLE FEELINGS (EXPRESSION SCOPE) -->
-          <section class="panel" id="feelingsPanel">
-            <div class="panel-head">
-              <div>
-                <h2 data-t="moodHeading" data-expr="1">How are you feeling right now?</h2>
-                <p class="subcopy" data-t="moodSub" data-expr="1">Pick the word that matches what you feel—or type to search.</p>
-              </div>
-              <span class="badge" id="pickedFeelingBadge">None selected</span>
-            </div>
-
-            <div class="field">
-              <input type="text" id="feelingSearch" placeholder="Search a feeling (e.g., heartbroken, numb, overwhelmed, hopeful, lonely, proud)..." />
-            </div>
-
-            <div class="feeling-tabs" id="feelingTabs">
-              <button type="button" class="ftab is-active" data-action="filter-feeling-cat" data-cat="ALL" data-t="catAll" data-expr="1">All (42)</button>
-              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Heavy" data-t="catHeavy" data-expr="1">Heavy &amp; Sad</button>
-              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Anxious" data-t="catAnxious" data-expr="1">Anxious</button>
-              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Angry" data-t="catAngry" data-expr="1">Angry &amp; Hurt</button>
-              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Numb" data-t="catNumb" data-expr="1">Numb &amp; Tired</button>
-              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Calm" data-t="catCalm" data-expr="1">Quiet &amp; Calm</button>
-              <button type="button" class="ftab" data-action="filter-feeling-cat" data-cat="Warm" data-t="catWarm" data-expr="1">Warm &amp; Hopeful</button>
-            </div>
-
-            <div class="feelings-grid" id="feelingsGrid"></div>
-
-            <div class="notice notice-info" id="moodNote" data-t="moodDefaultNote" data-expr="1">
-              Tap any feeling above to read a quiet note written for that feeling.
-            </div>
-          </section>
-
-          <!-- WEDNESDAY & FRIDAY KINDNESS JAR -->
+          <!-- WEDNESDAY & FRIDAY GIVING TO THE POOR & KIDS -->
           <section class="panel-warm" id="givingSection">
             <div class="panel-head">
-              <span class="badge" id="wedFriBadge">Wednesday &amp; Friday</span>
+              <span class="badge" id="wedFriBadge">Wednesday &amp; Friday Kindness</span>
               <span class="badge" id="givingTotal">0 shared</span>
             </div>
-            <h3 data-t="givingHeading">Share something small you can afford with hungry people or kids</h3>
+            <h3 data-t="givingHeading">Wednesdays &amp; Fridays: Share something you can afford with the poor or hungry kids</h3>
             <p class="subcopy" data-t="givingCopy">
-              On Wednesdays and Fridays, give whatever small thing is within your reach—a mandazi, warm tea, fruit, water, or a snack for a child nearby.
+              Every Wednesday and Friday, we gently remind you to share whatever small thing is within your means—a warm cup of tea, mandazi, chapati, fruit, clean water, or a snack with someone poor, hungry, or children in need nearby.
             </p>
             <div class="field" style="margin-top: 12px;">
               <label for="givingInput" data-t="lblGiving">What did you share or plan to give?</label>
-              <input type="text" id="givingInput" placeholder="e.g., 2 mandazis and warm tea..." />
+              <input type="text" id="givingInput" placeholder="e.g., 2 mandazis and warm tea for a street kid..." />
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px;">
               <button type="button" class="btn btn-rose btn-sm" data-action="save-giving" data-t="logGiving">Save Act of Kindness</button>
@@ -690,18 +721,18 @@
         </div>
 
         <div>
-          <!-- AUTO-ROTATING WEEKLY FUN, COOL & HEALING ACTIVITIES -->
+          <!-- EXCITING WEEKLY AUTO-ROTATING ACTIVITIES & AUTOMATIC NOTIFICATIONS -->
           <section class="panel">
             <div class="panel-head">
               <div>
-                <h2 id="weekHeading">This week's activities</h2>
-                <p class="subcopy" data-t="weekSub">Changes automatically every week with fun, cool, and healing ideas—plus daily alerts.</p>
+                <h2 id="weekHeading">This week's exciting activities</h2>
+                <p class="subcopy" data-t="weekSub">Changes automatically every week with fun, creative, and healing things to do—plus automatic alerts for daily activities and events in your county.</p>
               </div>
-              <span class="badge badge-open" id="weekAutoBadge">Auto-updates weekly</span>
+              <span class="badge badge-open" data-t="autoWeeklyBadge">Changes every week</span>
             </div>
 
             <div class="field">
-              <label for="reminderTime" data-t="lblRemindTime">Daily reminder time</label>
+              <label for="reminderTime" data-t="lblRemindTime">Daily alert time (activities + county events)</label>
               <div style="display:flex; gap:8px;">
                 <input type="time" id="reminderTime" value="08:00" />
                 <button type="button" class="btn btn-soft btn-sm" data-action="enable-notify" data-t="enableNotify">Turn On Alerts</button>
@@ -712,7 +743,7 @@
             <div class="notice notice-info" id="weekPreview"></div>
           </section>
 
-          <!-- WORLD WONDER PREVIEW CARD ON HOME (SIMPLE ENGLISH) -->
+          <!-- WORLD WONDER PREVIEW CARD -->
           <section class="panel-wonder">
             <span class="eyebrow" style="color: var(--sage);" data-t="wonderEyebrow">Something Beautiful in the World</span>
             <h3 id="homeWonderTitle">Glowing Ocean Water at Night (Puerto Rico &amp; The Maldives)</h3>
@@ -740,30 +771,89 @@
       </div>
     </div>
 
-    <!-- VIEW 2: BEAUTIFUL THINGS IN THE WORLD -->
-    <div class="view" id="view-wonder">
-      <section class="panel-wonder">
-        <div class="panel-head">
-          <div>
-            <span class="eyebrow" style="color: var(--sage);" data-t="wonderEyebrow">Something Beautiful in the World</span>
-            <h2 data-t="wonderPageTitle">Beautiful places and moments in our world</h2>
-            <p class="subcopy" data-t="wonderPageSub">Simple true stories about nature and places around the earth that remind us how much beauty still exists.</p>
+    <!-- VIEW 2: NOTEBOOK ONLY (NO TOP HERO INTRO) -->
+    <div class="view" id="view-notebook">
+      <div class="two-col">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 data-t="nbHeading" data-expr="1">My Private Notebook</h2>
+              <p class="subcopy" data-t="nbSub" data-expr="1">Write freely about your day, save memories, or attach a photo of a handwritten page. Stored only on your device.</p>
+            </div>
+            <span class="badge" id="nbCountBadge">0 entries</span>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sage btn-sm" data-action="next-wonder" data-t="nextWonder">Highlight Next</button>
-            <button type="button" class="btn btn-outline btn-sm" data-action="fetch-wonder" data-t="fetchWonderBtn">Load Another Place</button>
+
+          <div class="field">
+            <label for="nbTitle" data-t="lblNbTitle" data-expr="1">Title or highlight (optional)</label>
+            <input type="text" id="nbTitle" placeholder="e.g., How today actually felt..." />
           </div>
+
+          <div class="field">
+            <label for="nbDate" data-t="lblNbDate" data-expr="1">Date</label>
+            <input type="date" id="nbDate" />
+          </div>
+
+          <div class="field">
+            <label for="nbText" data-t="lblNbText" data-expr="1">Write your thoughts</label>
+            <textarea id="nbText" placeholder="Write whatever is on your heart..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="nbPhoto" data-t="lblNbPhoto" data-expr="1">Attach photo of handwritten note (optional)</label>
+            <input type="file" id="nbPhoto" accept="image/*" />
+            <img id="nbPhotoImg" class="attached-img is-hidden" alt="Handwritten note preview" />
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn btn-primary" data-action="save-nb" data-t="keepEntry" data-expr="1">Save in Notebook</button>
+            <button type="button" class="btn btn-outline" data-action="clear-nb" data-t="letGo" data-expr="1">Clear</button>
+          </div>
+          <div class="notice is-hidden" id="nbNotice"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 data-t="savedNbHeading" data-expr="1">Saved Pages</h2>
+            <input type="text" id="nbSearch" placeholder="Search notes..." style="max-width: 190px;" />
+          </div>
+          <div id="nbList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- VIEW 3: ANONYMOUS VENT ONLY (NO TOP HERO INTRO) -->
+    <div class="view" id="view-vent">
+      <section class="panel">
+        <h2 data-t="ventHeading" data-expr="1">Write anonymously</h2>
+        <p class="subcopy" data-t="ventSub" data-expr="1">Let out what you are carrying in your own words. Mean or hurtful words are blocked.</p>
+        <div class="field" style="margin-top: 14px;">
+          <label for="ventInput" data-t="lblVent" data-expr="1">What is on your mind right now?</label>
+          <textarea id="ventInput" placeholder="Write here..."></textarea>
         </div>
-        <div id="wondersList"></div>
+        <div class="panel-head" style="margin-bottom: 0;">
+          <span class="subcopy" id="ventLangNote">Anonymous • English</span>
+          <button type="button" class="btn btn-primary" data-action="post-vent" data-t="postVent" data-expr="1">Post Anonymously</button>
+        </div>
+        <div class="notice is-hidden" id="ventNotice"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 data-t="feedHeading" data-expr="1">Shared stories &amp; kind replies</h2>
+          <select id="ventFilter" style="max-width: 210px;">
+            <option value="ALL">All Feelings</option>
+          </select>
+        </div>
+        <div id="ventList"></div>
       </section>
     </div>
 
-    <!-- VIEW 3: CALM, 1-MINUTE BREATHING & UNSENT LETTER RELEASE -->
+    <!-- VIEW 4: CALM & RELEASE ONLY (NO TOP HERO INTRO) -->
     <div class="view" id="view-calm">
       <div class="two-col">
         <section class="panel">
           <h2 data-t="calmHeading">1-Minute Breathing &amp; Grounding</h2>
-          <p class="subcopy" data-t="calmSub">Follow the circle below for one full minute—it stops automatically when the minute ends.</p>
+          <p class="subcopy" data-t="calmSub">Follow the circle for one minute—it stops automatically when the minute finishes.</p>
 
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
             <button type="button" class="btn btn-soft btn-sm" data-action="set-breath-mode" data-mode="446">4-4-6 Calm Breath</button>
@@ -808,71 +898,31 @@
       </div>
     </div>
 
-    <!-- VIEW 4: ANONYMOUS VENT & KIND REPLIES (EXPRESSION SCOPE) -->
-    <div class="view" id="view-vent">
-      <section class="panel">
-        <h2 data-t="ventHeading" data-expr="1">Write anonymously</h2>
-        <p class="subcopy" data-t="ventSub" data-expr="1">Share what you are going through in your own words. Mean words are blocked.</p>
-        <div class="field" style="margin-top: 14px;">
-          <label for="ventInput" data-t="lblVent" data-expr="1">What is on your mind right now?</label>
-          <textarea id="ventInput" placeholder="Write here..."></textarea>
-        </div>
-        <div class="panel-head" style="margin-bottom: 0;">
-          <span class="subcopy" id="ventLangNote">Anonymous • English</span>
-          <button type="button" class="btn btn-primary" data-action="post-vent" data-t="postVent" data-expr="1">Post Anonymously</button>
-        </div>
-        <div class="notice is-hidden" id="ventNotice"></div>
-      </section>
-
-      <section class="panel">
+    <!-- VIEW 5: WORLD WONDERS ONLY (NO TOP HERO INTRO) -->
+    <div class="view" id="view-wonder">
+      <section class="panel-wonder">
         <div class="panel-head">
-          <h2 data-t="feedHeading" data-expr="1">Shared stories &amp; kind replies</h2>
-          <select id="ventFilter" style="max-width: 210px;">
-            <option value="ALL">All Feelings</option>
-          </select>
+          <div>
+            <span class="eyebrow" style="color: var(--sage);" data-t="wonderEyebrow">Something Beautiful in the World</span>
+            <h2 data-t="wonderPageTitle">Beautiful places and moments in our world</h2>
+            <p class="subcopy" data-t="wonderPageSub">Simple true stories about nature and places around the earth that remind us how much beauty still exists.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sage btn-sm" data-action="next-wonder" data-t="nextWonder">Highlight Next</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="fetch-wonder" data-t="fetchWonderBtn">Load Another Place</button>
+          </div>
         </div>
-        <div id="ventList"></div>
+        <div id="wondersList"></div>
       </section>
     </div>
 
-    <!-- VIEW 5: DAILY NOTEBOOK (EXPRESSION SCOPE) -->
-    <div class="view" id="view-notebook">
-      <section class="panel">
-        <h2 data-t="nbHeading" data-expr="1">Everyday feeling notebook</h2>
-        <p class="subcopy" data-t="nbSub" data-expr="1">Write how today felt, or attach a photo of a handwritten note. Kept privately on your device.</p>
-        <div class="field" style="margin-top: 14px;">
-          <label for="nbDate" data-t="lblNbDate" data-expr="1">Date</label>
-          <input type="date" id="nbDate" />
-        </div>
-        <div class="field">
-          <label for="nbText" data-t="lblNbText" data-expr="1">Today's note</label>
-          <textarea id="nbText" placeholder="Write freely..."></textarea>
-        </div>
-        <div class="field">
-          <label for="nbPhoto" data-t="lblNbPhoto" data-expr="1">Photo of handwritten note (optional)</label>
-          <input type="file" id="nbPhoto" accept="image/*" />
-          <img id="nbPhotoImg" class="attached-img is-hidden" alt="Handwritten note preview" />
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-          <button type="button" class="btn btn-primary" data-action="save-nb" data-t="keepEntry" data-expr="1">Save Note</button>
-          <button type="button" class="btn btn-outline" data-action="clear-nb" data-t="letGo" data-expr="1">Clear</button>
-        </div>
-        <div class="notice is-hidden" id="nbNotice"></div>
-      </section>
-
-      <section class="panel">
-        <h2 data-t="savedNbHeading" data-expr="1">Saved notes</h2>
-        <div id="nbList"></div>
-      </section>
-    </div>
-
-    <!-- VIEW 6: UPCOMING EVENTS -->
+    <!-- VIEW 6: EVENTS ONLY (NO TOP HERO INTRO) -->
     <div class="view" id="view-events">
       <section class="panel">
         <div class="panel-head">
           <div>
             <h2 id="eventsTitle">Upcoming events</h2>
-            <p class="subcopy" data-t="evSub">Drug- and alcohol-free community meetups, walks, clean-ups, and art sessions. Finished events disappear automatically.</p>
+            <p class="subcopy" data-t="evSub">Clean, alcohol- and drug-free walks, clean-ups, yoga, and community gatherings across Kenya. Finished events disappear automatically.</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 8px;">
             <select id="evCategoryFilter" style="max-width: 190px;">
@@ -884,16 +934,17 @@
               <option value="Community & Talk">Community &amp; Talk</option>
             </select>
             <select id="evCountyFilter" style="max-width: 190px;"></select>
-            <button type="button" class="btn btn-outline btn-sm" data-action="sync-online-events" data-t="syncEventsBtn">Sync Online Events</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="sync-online-events" data-t="syncEventsBtn">Refresh Events</button>
           </div>
         </div>
-        <div class="subcopy" id="eventSyncStatus" style="margin-bottom:8px;"></div>
+
+        <div id="liveCountyWebSearch" style="margin-bottom: 12px;"></div>
         <div id="eventsList"></div>
       </section>
 
       <section class="panel">
-        <h2 data-t="addEvHeading">Share an upcoming meetup</h2>
-        <p class="subcopy" data-t="addEvSub">Post a clean, alcohol- and drug-free gathering with a start and end time. It clears itself once finished.</p>
+        <h2 data-t="addEvHeading">Share an upcoming meetup in your county</h2>
+        <p class="subcopy" data-t="addEvSub">Post a clean, alcohol- and drug-free gathering with a start and end time. It removes itself automatically once finished.</p>
         <div class="field" style="margin-top: 14px;">
           <label for="evTitle" data-t="lblEvTitle">Event name</label>
           <input type="text" id="evTitle" placeholder="e.g., Saturday Morning Park Walk" />
@@ -935,16 +986,17 @@
   </main>
 
   <nav class="bottom-bar" aria-label="Mobile navigation">
-    <button type="button" class="bottom-btn is-active" data-action="nav" data-view="home" data-t="mHome">Feelings</button>
-    <button type="button" class="bottom-btn" data-action="nav" data-view="wonder" data-t="mWonder">Wonders</button>
-    <button type="button" class="bottom-btn" data-action="nav" data-view="calm" data-t="mCalm">Calm</button>
+    <button type="button" class="bottom-btn is-active" data-action="nav" data-view="home" data-t="mHome">Home</button>
+    <button type="button" class="bottom-btn" data-action="nav" data-view="notebook" data-t="mNotebook">Notebook</button>
     <button type="button" class="bottom-btn" data-action="nav" data-view="vent" data-t="mVent">Vent</button>
+    <button type="button" class="bottom-btn" data-action="nav" data-view="calm" data-t="mCalm">Calm</button>
+    <button type="button" class="bottom-btn" data-action="nav" data-view="wonder" data-t="mWonder">Wonders</button>
     <button type="button" class="bottom-btn" data-action="nav" data-view="events" data-t="mEvents">Events</button>
   </nav>
 
   <script>
     (function () {
-      const STORE_KEY = "safespace_v5_clean";
+      const STORE_KEY = "safespace_v6_full";
       const memoryFallback = {};
 
       function safeGet(key) {
@@ -956,6 +1008,34 @@
         try { if (window.localStorage) window.localStorage.setItem(key, val); }
         catch (e) {}
       }
+
+      const HEART_TALKS = [
+        {
+          title: "You do not have to carry tomorrow on today's shoulders",
+          body: "Even strong people get tired of pretending they are fine. You are allowed to pause, drop your shoulders, and celebrate surviving days nobody else knew were hard. The version of you six months from now is quietly rooting for you to keep going gently.",
+          takeaway: "Be as kind to yourself tonight as you would be to your closest friend."
+        },
+        {
+          title: "Slow progress is still moving forward",
+          body: "Nobody plants a seed in the morning and harvests fruit by evening. Healing, confidence, and stability grow quietly underneath the surface long before anyone can see them. Do not judge your whole story by one heavy week.",
+          takeaway: "One small honest step today is enough."
+        },
+        {
+          title: "Your value does not shrink when someone fails to see it",
+          body: "When people overlook you, misunderstand you, or walk away, it hurts—but it does not reduce what you are worth. Water costs more in a desert than beside a river; being in the wrong room never changes your real value.",
+          takeaway: "Stay where your kindness is respected, starting with how you treat yourself."
+        },
+        {
+          title: "Bad chapters make good teachers, not life sentences",
+          body: "Look back at three moments in your past that once felt impossible to survive. You made it through every single one of them. Whatever is sitting in front of you today will also become a memory you walked through.",
+          takeaway: "You have survived 100% of your hardest days so far."
+        },
+        {
+          title: "Peace starts the moment you stop fighting what you feel",
+          body: "You do not have to force a smile when your heart feels tired. Naming what hurts without shame takes away half its weight. Rest tonight without apologizing for needing a break.",
+          takeaway: "Rest is part of the work, not a reward you have to earn."
+        }
+      ];
 
       const DEFAULT_WONDERS = [
         {
@@ -1001,7 +1081,7 @@
         { name: "Panicked", cat: "Anxious", note: "Put both feet flat on the ground and take one slow breath out. This wave will pass." },
         { name: "Scared", cat: "Anxious", note: "Fear tries to keep you safe. Stay close to steady ground and people you trust." },
         { name: "Insecure", cat: "Anxious", note: "Doubting yourself is a passing feeling, not the truth about who you are." },
-        { name: "Restless", cat: "Anxious", note: "A short walk, stretch, or glass of cool water can help settle restless energy." },
+        { name: "Restless", cat: "Anxious", note: "A short walk, stretch, or cool breeze can help settle restless energy." },
         { name: "Confused", cat: "Anxious", note: "Not having every answer today is okay. Clear thinking often comes after rest." },
         { name: "Pressured", cat: "Anxious", note: "Other people's rush does not have to crush you. Keep your own steady pace." },
 
@@ -1016,7 +1096,7 @@
         { name: "Numb", cat: "Numb", note: "Numbness is often your mind taking a break after carrying too much for too long." },
         { name: "Exhausted", cat: "Numb", note: "Your body and mind are asking for real rest, not more pressure." },
         { name: "Burned Out", cat: "Numb", note: "When your energy is empty, doing only the basics today is enough." },
-        { name: "Bored", cat: "Numb", note: "Step outside for fresh air or try one small creative activity." },
+        { name: "Bored", cat: "Numb", note: "Try one of today's fun weekly adventures or explore a new spot outside." },
         { name: "Stuck", cat: "Numb", note: "Feeling stuck is temporary, even when it feels permanent. Change one small thing today." },
 
         { name: "Okay", cat: "Calm", note: "Okay is steady ground. Notice one small thing that helped you get through today." },
@@ -1080,54 +1160,42 @@
         "Tana River", "Lamu", "Other"
       ];
 
-      // 6 rotating weekly packs of fun, cool & healing activities (changes automatically every week)
+      // Exciting, fun, creative, non-boring weekly activities with Wednesday & Friday giving to the poor/kids
       const WEEKLY_PACKS = [
         {
-          title: "Week Set 1 • Sunset Walks & Warm Comfort",
+          title: "Week Adventure 1 • Sky, Sound & Street Food",
           days: [
-            { t: "Make a 5-song feel-good playlist", d: "Put together five tracks that lift your mood or help you breathe easier." },
-            { t: "Cook or brew something warm just for you", d: "Take ten unhurried minutes to make spiced tea, hot chocolate, or a favorite snack." },
-            { t: "Golden-hour photo walk", d: "Step outside near sunset and take photos of three cool or peaceful things you spot." },
-            { t: "Wednesday kindness: share a small bite", d: "Offer a mandazi, warm tea, fruit, or snack to someone hungry or kids nearby." },
-            { t: "Write down one heavy thought & set it free", d: "Put what has been on your chest onto paper so your mind can rest." },
-            { t: "Friday kindness: small act of generosity", d: "Share water, fruit, or a small treat with someone nearby if you can afford it." },
-            { t: "Cloud-watching or stargazing for 15 minutes", d: "Look up at the sky away from your screen and let your shoulders drop." }
+            { t: "Build a 5-song main-character playlist", d: "Pick 5 songs that make you feel unstoppable or deeply peaceful, put on earphones, and take a slow walk." },
+            { t: "Make a café-style treat at home", d: "Experiment with spiced ginger tea, iced coffee, or crispy chapati/mandazi using whatever is in your kitchen." },
+            { t: "Golden-hour sunset & sky photography", d: "Step outside 20 minutes before sunset, watch the colours shift across the sky, and snap one photo worth keeping." },
+            { t: "Wednesday Giving: Share food with the poor or street kids", d: "Buy or pack a warm mandazi, chapati, fruit, or tea you can afford and hand it directly to someone poor or a hungry child nearby." },
+            { t: "Film a 30-second silent movie of your day", d: "Record 4 short clips of ordinary beauty around you—trees moving, rain, shadows, or street life—just for yourself." },
+            { t: "Friday Giving: Share a small meal or snack with someone in need", d: "On Friday, share whatever small food or drink is within your budget with someone poor or kids who need a smile." },
+            { t: "Night stargazing & satellite spotting", d: "Step outside after dark, look up for 10 minutes without your phone, and spot bright stars or moving satellites." }
           ]
         },
         {
-          title: "Week Set 2 • Creative Reset & Play",
+          title: "Week Adventure 2 • Creative Sparks & Mini-Quests",
           days: [
-            { t: "Doodle, sketch, or colour with zero rules", d: "Grab a pen and paper and draw shapes, patterns, or anything fun without judging it." },
-            { t: "Try a new walking route in your neighborhood", d: "Explore a safe, tree-lined street or park path you rarely take." },
-            { t: "30-minute phone-free music & stretch session", d: "Play your favorite album, stretch out your back and neck, and dance if you feel like it." },
-            { t: "Wednesday kindness: share what you can spare", d: "Give a small snack, fruit, or warm drink to a child or neighbor in need." },
-            { t: "Clear one small corner of your room or desk", d: "Tidy just one shelf or table—a clean corner makes your head feel lighter." },
-            { t: "Friday kindness: pass on warmth", d: "Share food you can afford with someone hungry or send a genuine encouraging text." },
-            { t: "Visit a green park, arboretum, or open field", d: "Spend an hour around trees, grass, and fresh air." }
+            { t: "Blind-contour sketching challenge", d: "Draw a cup, tree, or your own hand on paper without looking down at the page—laugh at how wild it looks." },
+            { t: "Explore a new street or park trail", d: "Take a safe daytime walk somewhere you rarely visit and spot three interesting buildings, trees, or murals." },
+            { t: "Learn a 20-second magic trick or origami fold", d: "Fold a paper crane or learn a quick coin trick you can show a friend or kid later." },
+            { t: "Wednesday Giving: Help someone poor with a warm bite", d: "Share a snack, fruit, or warm tea you can afford with a hungry person or child on your way." },
+            { t: "Room glow-up: transform one small corner", d: "Rearrange one shelf, desk, or bedside corner so it looks clean, cozy, and inviting." },
+            { t: "Friday Giving: Small generosity to the poor & kids", d: "Pass on a small meal, bread, or fruit to someone struggling nearby—small acts carry huge warmth." },
+            { t: "Outdoor picnic or reading under trees", d: "Take a book, notebook, or music to a green park or open field and enjoy an unhurried afternoon." }
           ]
         },
         {
-          title: "Week Set 3 • Body & Mind Recharge",
+          title: "Week Adventure 3 • Laughter, Rhythm & Curiosity",
           days: [
-            { t: "Cold water splash & slow morning stretch", d: "Wake up your body gently with cool water on your face and five slow stretches." },
-            { t: "Watch a funny comedy clip or lighthearted show", d: "Give yourself permission to laugh out loud for twenty minutes." },
-            { t: "Stand barefoot on grass or cool ground", d: "Spend five quiet minutes feeling solid ground beneath your feet." },
-            { t: "Wednesday kindness: feed someone hungry nearby", d: "Share a simple meal, bread, or fruit with someone who could use it today." },
-            { t: "Write a letter to your future self 6 months ahead", d: "Tell yourself what you hope will feel easier and what you are proud of surviving." },
-            { t: "Friday kindness: brighten a kid's afternoon", d: "Share a small snack or fruit within your budget with children nearby." },
-            { t: "Slow Sunday picnic or tea outdoors", d: "Take a bottle of water or tea outside and enjoy unhurried quiet time." }
-          ]
-        },
-        {
-          title: "Week Set 4 • Curiosity & Small Adventures",
-          days: [
-            { t: "Learn one cool fact or skill in 15 minutes", d: "Watch a short tutorial on origami, photography, or a fascinating place on Earth." },
-            { t: "Sunrise or morning breeze check-in", d: "Open a window or step outside early to feel the cool morning air." },
-            { t: "Revisit a childhood game or favorite hobby", d: "Play a quick mobile game, draw, sing, or kick a ball just for the fun of it." },
-            { t: "Wednesday kindness: share a warm drink or snack", d: "Offer something small you can afford to someone hungry on your route." },
-            { t: "List five moments you handled better than you thought", d: "Give yourself credit for quiet wins nobody else saw." },
-            { t: "Friday kindness: small food share", d: "Give a mandazi, banana, or snack to someone in need nearby." },
-            { t: "Join a clean community walk, yoga, or art meetup", d: "Check the Events tab for an alcohol- and drug-free local gathering." }
+            { t: "Watch stand-up comedy or a hilarious clip", d: "Give yourself 20 minutes of real, out-loud laughter—it resets stress faster than almost anything." },
+            { t: "Cook a brand-new recipe on a budget", d: "Try making something you have never cooked before using simple everyday ingredients." },
+            { t: "5-song bedroom or living-room dance break", d: "Play your favourite upbeat tracks and move around until your energy shifts." },
+            { t: "Wednesday Giving: Share what you can afford with the poor", d: "Offer warm tea, mandazi, bananas, or clean water to someone poor or a child in need today." },
+            { t: "Write a time-capsule letter to future you", d: "Write down 3 things you hope to experience in the next year and tuck it inside your Notebook." },
+            { t: "Friday Giving: Feed or bless a child or neighbour in need", d: "Share something small you can afford with someone hungry nearby before the weekend begins." },
+            { t: "Join a clean local walk, yoga, or art meetup", d: "Check the Events tab for an alcohol- and drug-free community activity in your county." }
           ]
         }
       ];
@@ -1142,7 +1210,8 @@
         "weed", "bhang", "shisha", "drugs", "miraa", "muguka"
       ];
 
-      const BASE_EVENTS = [
+      // Real recurring drug-free community activities across Kenyan counties
+      const COUNTY_EVENTS = [
         {
           id: "ev-nbo-cleanup",
           title: "Nairobi River Clean-Up & Tree Planting",
@@ -1154,7 +1223,7 @@
           minute: 0,
           hours: 3,
           place: "Korogocho People's Park, K.A Village • +254 725 387 869",
-          desc: "Weekly community river clean-up and tree planting."
+          desc: "Weekly Saturday river clean-up and tree planting with local youth groups."
         },
         {
           id: "ev-nbo-yoga",
@@ -1167,7 +1236,124 @@
           minute: 0,
           hours: 2,
           place: "Diamond Plaza, 4th Floor, Parklands • +254 708 372 767",
-          desc: "Open Saturday morning community yoga and breathing session."
+          desc: "Free welcoming community yoga and breathing session every Saturday."
+        },
+        {
+          id: "ev-nbo-karura",
+          title: "Karura Forest Morning Nature Walk & Run",
+          category: "Outdoor & Nature",
+          county: "Nairobi",
+          type: "weekly",
+          weekday: 6,
+          hour: 7,
+          minute: 30,
+          hours: 2,
+          place: "Karura Forest Gate A, Limuru Road, Nairobi",
+          desc: "Fresh forest trails, waterfall loop walk, and outdoor community fitness."
+        },
+        {
+          id: "ev-msa-beach",
+          title: "Nyali & Mama Ngina Beach Clean-Up & Morning Walk",
+          category: "Community & Clean-Up",
+          county: "Mombasa",
+          type: "weekly",
+          weekday: 6,
+          hour: 7,
+          minute: 0,
+          hours: 2,
+          place: "Mama Ngina Waterfront / Nyali Public Beach, Mombasa",
+          desc: "Saturday morning coastal walk and plastic clean-up along the shoreline."
+        },
+        {
+          id: "ev-ksm-lake",
+          title: "Dunga Boardwalk Morning Walk & Lakefront Clean-Up",
+          category: "Outdoor & Nature",
+          county: "Kisumu",
+          type: "weekly",
+          weekday: 6,
+          hour: 8,
+          minute: 0,
+          hours: 2,
+          place: "Dunga Beach & Boardwalk, Kisumu",
+          desc: "Morning walk by Lake Victoria, birdwatching, and community clean-up."
+        },
+        {
+          id: "ev-nkr-run",
+          title: "Menengai Crater Viewpoint Saturday Morning Hike",
+          category: "Outdoor & Nature",
+          county: "Nakuru",
+          type: "weekly",
+          weekday: 6,
+          hour: 7,
+          minute: 30,
+          hours: 3,
+          place: "Menengai Crater Gate, Nakuru",
+          desc: "Group morning hike up Menengai trail with panoramic Rift Valley views."
+        },
+        {
+          id: "ev-kmb-tigoni",
+          title: "Tigoni Tea Fields & Kiambu Forest Trail Walk",
+          category: "Outdoor & Nature",
+          county: "Kiambu",
+          type: "weekly",
+          weekday: 6,
+          hour: 8,
+          minute: 30,
+          hours: 2,
+          place: "Tigoni / Limuru Tea Estate Trail, Kiambu",
+          desc: "Cool highland morning walk through green tea hills—alcohol- and drug-free."
+        },
+        {
+          id: "ev-ugs-run",
+          title: "Eldoret Arboretum & Kaptagat Forest Morning Run/Walk",
+          category: "Movement & Yoga",
+          county: "Uasin Gishu",
+          type: "weekly",
+          weekday: 6,
+          hour: 7,
+          minute: 0,
+          hours: 2,
+          place: "Eldoret Arboretum Gate, Uasin Gishu",
+          desc: "Open community morning jog, brisk walk, and stretching in the arboretum."
+        },
+        {
+          id: "ev-mch-park",
+          title: "Machakos People's Park Weekend Walk & Sketching",
+          category: "Art & Creativity",
+          county: "Machakos",
+          type: "weekly",
+          weekday: 6,
+          hour: 10,
+          minute: 0,
+          hours: 2,
+          place: "Machakos People's Park Amphitheatre",
+          desc: "Relaxed morning walk, sketching, and outdoor conversation."
+        },
+        {
+          id: "ev-klf-beach",
+          title: "Bofa Beach Sunrise Walk & Reef Care Meetup",
+          category: "Community & Clean-Up",
+          county: "Kilifi",
+          type: "weekly",
+          weekday: 6,
+          hour: 7,
+          minute: 0,
+          hours: 2,
+          place: "Bofa Public Beach Access, Kilifi",
+          desc: "Early morning ocean breeze walk and community beach clean-up."
+        },
+        {
+          id: "ev-nyi-walk",
+          title: "Nyeri Hill & Baden-Powell Grounds Morning Walk",
+          category: "Outdoor & Nature",
+          county: "Nyeri",
+          type: "weekly",
+          weekday: 6,
+          hour: 8,
+          minute: 0,
+          hours: 2,
+          place: "Nyeri Town / Baden-Powell Grounds",
+          desc: "Refreshing morning walk and community wellness circle."
         }
       ];
 
@@ -1198,6 +1384,7 @@
           otherLang: "",
           county: "Nairobi",
           mood: "",
+          talkIdx: 0,
           wonderIdx: 0,
           wonders: DEFAULT_WONDERS,
           reminderTime: "08:00",
@@ -1206,7 +1393,7 @@
           givings: [],
           vents: SEED_VENTS,
           notebook: [],
-          events: BASE_EVENTS
+          events: COUNTY_EVENTS
         };
         try {
           const raw = safeGet(STORE_KEY);
@@ -1234,6 +1421,7 @@
         feelingSearch: document.getElementById("feelingSearch").placeholder,
         unsentInput: document.getElementById("unsentInput").placeholder,
         ventInput: document.getElementById("ventInput").placeholder,
+        nbTitle: document.getElementById("nbTitle").placeholder,
         nbText: document.getElementById("nbText").placeholder
       };
 
@@ -1296,10 +1484,8 @@
         const feelingsOnly = state.langMode === "feelings" && shouldTranslate;
 
         document.documentElement.dir = wholeSite && isRTL ? "rtl" : "ltr";
-
         const banner = document.getElementById("translatingBanner");
 
-        // Reset everything to original English first
         document.querySelectorAll("[data-t]").forEach((el) => {
           const key = el.dataset.t;
           if (ORIGINAL_STRINGS[key]) el.textContent = ORIGINAL_STRINGS[key];
@@ -1317,9 +1503,8 @@
         banner.classList.remove("is-hidden");
         banner.textContent = wholeSite
           ? `Translating website into ${langObj.label}...`
-          : `Translating feelings & writing sections into ${langObj.label}...`;
+          : `Translating feelings, talks & writing sections into ${langObj.label}...`;
 
-        // If wholeSite: translate all [data-t]. If feelingsOnly: translate only [data-expr="1"]
         const targets = wholeSite
           ? Array.from(document.querySelectorAll("[data-t]"))
           : Array.from(document.querySelectorAll('[data-expr="1"]'));
@@ -1332,7 +1517,6 @@
           })
         );
 
-        // Translate expression placeholders in both modes
         for (const id of Object.keys(ORIGINAL_PLACEHOLDERS)) {
           const el = document.getElementById(id);
           if (el) {
@@ -1340,7 +1524,12 @@
           }
         }
 
-        // If wholeSite, also translate the Today Activity card & Mark Done button
+        // Translate dynamic Heart-to-Heart Talk in both modes
+        const talk = HEART_TALKS[state.talkIdx % HEART_TALKS.length];
+        document.getElementById("talkTitle").textContent = await translateText(talk.title, langObj.code);
+        document.getElementById("talkBody").textContent = await translateText(talk.body, langObj.code);
+        document.getElementById("talkTakeaway").textContent = await translateText("Takeaway: " + talk.takeaway, langObj.code);
+
         if (wholeSite) {
           const todayTitleEl = document.getElementById("todayTitle");
           const todayDescEl = document.getElementById("todayDesc");
@@ -1353,7 +1542,6 @@
         banner.classList.add("is-hidden");
       }
 
-      // Automatically rotates every week across all WEEKLY_PACKS
       function activePackIndex() {
         return weekNumber(new Date()) % WEEKLY_PACKS.length;
       }
@@ -1384,34 +1572,31 @@
         if (state.events.length !== before) persist();
       }
 
-      async function syncOnlineEvents() {
-        const statusEl = document.getElementById("eventSyncStatus");
-        if (statusEl) statusEl.textContent = "Checking live public community feeds...";
-        cleanExpiredEvents();
-
-        try {
-          const res = await fetch("https://en.wikipedia.org/api/rest_v1/feed/featured/" + new Date().toISOString().slice(0, 10).replace(/-/g, "/"));
-          if (res.ok && statusEl) {
-            statusEl.textContent = "Synced • Finished events are cleared automatically.";
-          }
-        } catch (e) {
-          if (statusEl) statusEl.textContent = "Showing active upcoming listings • Finished events clear automatically.";
-        }
-        renderEvents();
-      }
-
-      function triggerDailyNotification(manual) {
+      // Automatic notification combining Today's exciting activity + Wednesday/Friday giving + available events in user's county
+      function triggerAutomaticNotification(manual) {
+        const now = new Date();
+        const todayIdx = now.getDay();
         const pack = WEEKLY_PACKS[activePackIndex()];
-        const todayIdx = new Date().getDay();
         const act = pack.days[todayIdx];
-        const msg = `${DAYS_EN[todayIdx]}: ${act.t} — ${act.d}`;
 
+        const countyEvents = state.events
+          .map((ev) => ({ ev, occ: nextOccurrence(ev, now) }))
+          .filter((x) => x.occ !== null && x.ev.county === state.county);
+
+        let eventPart = "";
+        if (countyEvents.length > 0) {
+          const nextEv = countyEvents[0];
+          const whenStr = nextEv.occ.start.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
+          eventPart = ` | Upcoming in ${state.county}: ${nextEv.ev.title} (${whenStr})`;
+        }
+
+        const msg = `${DAYS_EN[todayIdx]} Activity: ${act.t} — ${act.d}${eventPart}`;
         const banner = document.getElementById("liveReminderBanner");
         banner.classList.remove("is-hidden");
         banner.textContent = msg;
 
         if ("Notification" in window && Notification.permission === "granted") {
-          try { new Notification("Safe Space — Daily Reminder", { body: msg }); } catch (e) {}
+          try { new Notification(`Safe Space • ${state.county}`, { body: msg }); } catch (e) {}
         } else if (manual) {
           alert(msg);
         }
@@ -1426,7 +1611,7 @@
         if (state.reminderTime && nowHM >= state.reminderTime && state.lastNotifiedDate !== todayISO) {
           state.lastNotifiedDate = todayISO;
           persist();
-          triggerDailyNotification(false);
+          triggerAutomaticNotification(false);
         }
       }
 
@@ -1448,7 +1633,6 @@
         const query = (document.getElementById("feelingSearch").value || "").trim().toLowerCase();
         const grid = document.getElementById("feelingsGrid");
         const langObj = activeLanguageObj();
-        // Translate feeling buttons in BOTH "site" and "feelings" modes
         const translateFeelings = Boolean(langObj.code && langObj.code !== "en");
 
         const filtered = ALL_FEELINGS.filter((f) => {
@@ -1478,6 +1662,13 @@
             ? await translateText(ORIGINAL_STRINGS.moodDefaultNote, langObj.code)
             : ORIGINAL_STRINGS.moodDefaultNote;
         }
+      }
+
+      function renderTalk() {
+        const talk = HEART_TALKS[state.talkIdx % HEART_TALKS.length];
+        document.getElementById("talkTitle").textContent = talk.title;
+        document.getElementById("talkBody").textContent = talk.body;
+        document.getElementById("talkTakeaway").textContent = "Takeaway: " + talk.takeaway;
       }
 
       function renderWonders() {
@@ -1551,13 +1742,14 @@
 
         const todayIdx = new Date().getDay();
         const isWedFri = todayIdx === 3 || todayIdx === 5;
-        document.getElementById("wedFriBadge").textContent = isWedFri ? `${DAYS_EN[todayIdx]} ★` : "Wednesday & Friday";
+        document.getElementById("wedFriBadge").textContent = isWedFri ? `${DAYS_EN[todayIdx]} Giving Day ★` : "Wednesday & Friday Giving";
         document.getElementById("givingTotal").textContent = `${state.givings.length} shared`;
         document.getElementById("jarStones").innerHTML = state.givings.slice(0, 12).map((g) =>
           `<span class="stone">${esc(g.text)}</span>`
         ).join("");
 
         updateTodayCard();
+        renderTalk();
 
         const pack = WEEKLY_PACKS[activePackIndex()];
         const todayAct = pack.days[todayIdx];
@@ -1621,22 +1813,29 @@
       }
 
       function renderNotebook() {
+        const q = (document.getElementById("nbSearch").value || "").trim().toLowerCase();
+        const filtered = state.notebook.filter((e) =>
+          !q || (e.title || "").toLowerCase().includes(q) || (e.text || "").toLowerCase().includes(q) || (e.mood || "").toLowerCase().includes(q)
+        );
+        document.getElementById("nbCountBadge").textContent = `${state.notebook.length} ${state.notebook.length === 1 ? "page" : "pages"}`;
+
         const wrap = document.getElementById("nbList");
-        if (!state.notebook.length) {
-          wrap.innerHTML = `<p class="subcopy" style="margin-top:10px;">No saved notes yet.</p>`;
+        if (!filtered.length) {
+          wrap.innerHTML = `<p class="subcopy" style="margin-top:10px;">No saved pages yet. Write your first note on the left.</p>`;
           return;
         }
-        wrap.innerHTML = state.notebook.map((e) => `
+        wrap.innerHTML = filtered.map((e) => `
           <article class="entry-card">
             <div class="meta-line">
               <strong>${esc(e.date)}</strong>
               ${e.mood ? `<span class="badge">${esc(e.mood)}</span>` : ""}
               ${e.lang ? `<span class="badge">${esc(e.lang)}</span>` : ""}
             </div>
+            ${e.title ? `<h3>${esc(e.title)}</h3>` : ""}
             <p>${esc(e.text)}</p>
             ${e.photo ? `<img src="${e.photo}" class="attached-img" alt="Saved note" />` : ""}
             <div style="margin-top:10px;">
-              <button type="button" class="btn btn-outline btn-sm" data-action="del-nb" data-id="${esc(e.id)}">Remove</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="del-nb" data-id="${esc(e.id)}">Delete Page</button>
             </div>
           </article>
         `).join("");
@@ -1650,6 +1849,20 @@
         document.getElementById("eventsTitle").textContent =
           county === "ALL" ? "Upcoming events across Kenya" : `Upcoming events in ${county}`;
 
+        // Live external search link for any Kenyan county so users can also browse live public listings
+        const searchBox = document.getElementById("liveCountyWebSearch");
+        if (county !== "ALL") {
+          const query = encodeURIComponent(`${county} Kenya community events outdoor walk clean up yoga`);
+          searchBox.innerHTML = `
+            <div class="notice notice-info" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:0;">
+              <span>Want even more live public gatherings in <strong>${esc(county)}</strong>?</span>
+              <a href="https://www.google.com/search?q=${query}" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">Browse Live ${esc(county)} Listings</a>
+            </div>
+          `;
+        } else {
+          searchBox.innerHTML = "";
+        }
+
         const items = state.events
           .map((ev) => ({ ev, occ: nextOccurrence(ev, now) }))
           .filter((x) => x.occ !== null)
@@ -1659,7 +1872,7 @@
 
         const wrap = document.getElementById("eventsList");
         if (!items.length) {
-          wrap.innerHTML = `<div class="notice notice-info">No upcoming gatherings listed in <strong>${esc(county)}</strong> right now. Switch to <strong>All Counties</strong> or post an upcoming meetup below.</div>`;
+          wrap.innerHTML = `<div class="notice notice-info">No scheduled community gatherings under this filter in <strong>${esc(county)}</strong> yet. Try <strong>All Counties</strong>, tap <strong>Browse Live ${esc(county)} Listings</strong> above, or post an upcoming gathering below.</div>`;
           return;
         }
 
@@ -1678,13 +1891,14 @@
               <p class="subcopy" style="margin-bottom:6px;">${esc(ev.place)}</p>
               <p style="font-size:0.92rem; margin-bottom:12px;">${esc(ev.desc)}</p>
               <button type="button" class="btn ${ev.going ? "btn-soft" : "btn-primary"} btn-sm" data-action="toggle-going" data-id="${esc(ev.id)}">
-                ${ev.going ? "Going" : "I Want to Go"}
+                ${ev.going ? "Going ✓" : "I Want to Go"}
               </button>
             </article>
           `;
         }).join("");
       }
 
+      // 1-Minute Guided Breathing (auto-stops at 60 seconds)
       function stopBreathing(completed) {
         if (breathTimer) { clearInterval(breathTimer); breathTimer = null; }
         document.getElementById("breathOrb").classList.remove("expand");
@@ -1742,6 +1956,7 @@
         }, 1000);
       }
 
+      // Populate select menus
       const langSelect = document.getElementById("langSelect");
       const countySelect = document.getElementById("countySelect");
       const evCountyFilter = document.getElementById("evCountyFilter");
@@ -1788,8 +2003,6 @@
 
         if (action === "nav") {
           showView(btn.dataset.view);
-        } else if (action === "toggle-discreet") {
-          document.getElementById("discreetCover").classList.toggle("is-hidden");
         } else if (action === "set-lang-mode") {
           state.langMode = btn.dataset.mode;
           persist();
@@ -1802,6 +2015,11 @@
           state.mood = btn.dataset.feeling;
           persist();
           renderFeelings();
+        } else if (action === "next-talk") {
+          state.talkIdx = (state.talkIdx + 1) % HEART_TALKS.length;
+          persist();
+          renderTalk();
+          applyLanguageTranslations();
         } else if (action === "toggle-setup") {
           document.getElementById("setupBody").classList.toggle("is-hidden");
         } else if (action === "save-setup") {
@@ -1815,17 +2033,17 @@
           renderAll();
           const notice = document.getElementById("setupNotice");
           notice.classList.remove("is-hidden");
-          notice.textContent = `Saved: ${activeLanguageLabel()} (${state.langMode === "feelings" ? "Feelings & writing only" : "Whole site"}) • ${state.county}`;
+          notice.textContent = `Saved: ${activeLanguageLabel()} • ${state.county}`;
         } else if (action === "enable-notify") {
           state.reminderTime = document.getElementById("reminderTime").value || "08:00";
           persist();
           if ("Notification" in window && Notification.permission !== "granted") {
-            Notification.requestPermission().then(() => triggerDailyNotification(true));
+            Notification.requestPermission().then(() => triggerAutomaticNotification(true));
           } else {
-            triggerDailyNotification(true);
+            triggerAutomaticNotification(true);
           }
         } else if (action === "remind-now") {
-          triggerDailyNotification(true);
+          triggerAutomaticNotification(true);
         } else if (action === "done-today") {
           const todayISO = new Date().toISOString().slice(0, 10);
           const idx = state.doneDates.indexOf(todayISO);
@@ -1939,18 +2157,27 @@
           persist();
           renderVents();
         } else if (action === "save-nb") {
+          const titleInp = document.getElementById("nbTitle");
           const inp = document.getElementById("nbText");
           const text = inp.value.trim();
+          const title = titleInp.value.trim();
           const n = document.getElementById("nbNotice");
-          if (!text && !photoData) return;
+          if (!text && !photoData) {
+            n.className = "notice notice-warn";
+            n.classList.remove("is-hidden");
+            n.textContent = "Write a note or attach a photo first.";
+            return;
+          }
           state.notebook.unshift({
             id: "nb-" + Date.now(),
             date: document.getElementById("nbDate").value || new Date().toISOString().slice(0, 10),
+            title,
             mood: state.mood || "",
             lang: activeLanguageLabel(),
             text: text || "Handwritten note photo",
             photo: photoData
           });
+          titleInp.value = "";
           inp.value = "";
           document.getElementById("nbPhoto").value = "";
           photoData = "";
@@ -1959,8 +2186,9 @@
           renderNotebook();
           n.className = "notice notice-ok";
           n.classList.remove("is-hidden");
-          n.textContent = "Saved on your device.";
+          n.textContent = "Saved in your Notebook.";
         } else if (action === "clear-nb") {
+          document.getElementById("nbTitle").value = "";
           document.getElementById("nbText").value = "";
           document.getElementById("nbPhoto").value = "";
           photoData = "";
@@ -1970,7 +2198,7 @@
           persist();
           renderNotebook();
         } else if (action === "sync-online-events") {
-          syncOnlineEvents();
+          renderEvents();
         } else if (action === "toggle-going") {
           const ev = state.events.find((x) => x.id === btn.dataset.id);
           if (!ev) return;
@@ -2033,6 +2261,7 @@
       });
 
       document.getElementById("feelingSearch").addEventListener("input", renderFeelings);
+      document.getElementById("nbSearch").addEventListener("input", renderNotebook);
       langSelect.addEventListener("change", () => {
         state.lang = langSelect.value;
         persist();
@@ -2081,7 +2310,6 @@
       }, 30000);
 
       renderAll();
-      syncOnlineEvents();
       checkScheduledReminder();
     })();
   </script>
